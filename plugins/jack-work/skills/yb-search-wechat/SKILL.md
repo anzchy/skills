@@ -40,7 +40,7 @@ Later runs load that file before searching. If the saved cookies have expired th
 
 ## Notes
 
-- Multi-word or specific keywords (e.g. `芯动联科 IMU`) are sometimes served without a login when a bare single term hits the wall. Searching through the page's search box, which the script does, is more reliable than a `?query=` URL.
+- The login wall is intermittent: the same keyword may load fine on one run and show the wall on the next. The script opens the keyword's result URL; if the wall (or an unrendered page) appears it retries once by typing the keyword into the page's search box, and only exits with code 3 if the wall survives that retry.
 - Cookies live outside the repo. Never commit or print `state.json`.
 - The result list can end with "已经到底啦"; that is the full result set for the keyword.
 - Tests: `python3 -I -m unittest discover -s "${CLAUDE_SKILL_DIR}/tests"`.

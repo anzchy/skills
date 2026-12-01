@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -15,7 +16,7 @@ FAKE = HERE / "fake_playwright_cli.py"
 class Run:
     """Run the CLI against the fake playwright-cli and expose what it did."""
 
-    def __init__(self, args, seq, state=None):
+    def __init__(self, args, seq, state=None, inline=False):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         bin_dir = root / "bin"
@@ -40,6 +41,8 @@ class Run:
             FAKE_PW_FIXTURES=str(FIXTURES),
             YB_SEARCH_NO_SLEEP="1",
         )
+        if inline:
+            env["FAKE_PW_INLINE"] = "1"
         self.proc = subprocess.run(
             [sys.executable, "-I", str(SCRIPT), *args],
             cwd=work, env=env, capture_output=True, text=True, timeout=60,
@@ -63,7 +66,23 @@ class SearchResultsTests(unittest.TestCase):
         self.assertIn("--headed", opens[0])
         self.assertIn("1. [2025-02-26] 好股研习所 | 芯动联科---机器人IMU芯片龙头", r.proc.stdout)
         self.assertIn("27. [", r.proc.stdout)
-        self.assertTrue(any(c.startswith("fill") and "芯动联科 IMU" in c for c in r.calls))
+        self.assertIn("query=" + urllib.parse.quote("芯动联科 IMU"), opens[0])
+        self.assertFalse(any(c.startswith("fill") for c in r.calls))
+
+    def test_inline_snapshot_output_is_understood(self):
+        r = Run(["光纤陀螺"], seq="results_imu.yml", inline=True)
+        self.addCleanup(r.close)
+        self.assertEqual(r.proc.returncode, 0, r.proc.stderr)
+        self.assertIn("1. [2025-02-26] 好股研习所", r.proc.stdout)
+
+    def test_wall_on_first_load_is_retried_once_through_the_search_box(self):
+        r = Run(["光纤陀螺"], seq="login_wall.yml,results_imu.yml")
+        self.addCleanup(r.close)
+        self.assertEqual(r.proc.returncode, 0, r.proc.stderr)
+        fills = [c for c in r.calls if c.startswith("fill")]
+        self.assertEqual(len(fills), 1)
+        self.assertIn("光纤陀螺", fills[0])
+        self.assertIn("1. [2025-02-26]", r.proc.stdout)
 
     def test_headless_flag_opts_out_of_headed(self):
         r = Run(["--headless", "光纤陀螺"], seq="results_imu.yml")
@@ -115,8 +134,8 @@ class AfterLoginTests(unittest.TestCase):
         saves = [i for i, c in enumerate(r.calls) if c.startswith("state-save")]
         self.assertEqual(len(saves), 1)
         self.assertIn(str(r.state_file), r.calls[saves[0]])
-        fill = next(i for i, c in enumerate(r.calls) if c.startswith("fill"))
-        self.assertLess(saves[0], fill)
+        last_snapshot = max(i for i, c in enumerate(r.calls) if c == "snapshot")
+        self.assertLess(saves[0], last_snapshot)
         self.assertIn("1. [2025-02-26]", r.proc.stdout)
 
     def test_after_login_while_still_walled_does_not_save_state(self):

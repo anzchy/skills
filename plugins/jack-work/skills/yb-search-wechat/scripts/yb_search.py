@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 
@@ -57,9 +58,14 @@ def parse_snapshot(text):
     return {"state": "empty", "items": []}
 
 
-BASE_URL = "https://so.qq.com/isearch?tab=weixin_article"
+SEARCH_URL = "https://so.qq.com/isearch?tab=weixin_article&query="
 _SNAP_PATH = re.compile(r"\[Snapshot\]\((.+?)\)")
+_SNAP_INLINE = re.compile(r"```yaml\n(.*?)\n```", re.S)
 _SEARCH_BOX = re.compile(r'textbox "搜索关键词" \[ref=(e\d+)\]')
+
+
+def search_url(keyword):
+    return SEARCH_URL + urllib.parse.quote(keyword)
 
 
 def _pw(*args):
@@ -68,10 +74,14 @@ def _pw(*args):
 
 
 def _snapshot():
+    """`playwright-cli snapshot` prints the page yaml inline; other commands link a file."""
     out = _pw("snapshot")
+    inline = _SNAP_INLINE.search(out)
+    if inline:
+        return inline.group(1)
     m = _SNAP_PATH.search(out)
     if not m:
-        raise RuntimeError("playwright-cli gave no snapshot path:\n" + out)
+        raise RuntimeError("playwright-cli gave no snapshot:\n" + out[:500])
     return Path(m.group(1)).read_text(encoding="utf-8")
 
 
@@ -87,19 +97,21 @@ class LoginRequired(Exception):
     pass
 
 
-def _run_search(keyword, on_logged_in=None):
-    page = _snapshot()
-    if parse_snapshot(page)["state"] == "login_wall":
-        raise LoginRequired()
-    if on_logged_in:
-        on_logged_in()
+def _collect(keyword, page):
+    """Turn the freshly loaded page into results.
+
+    A wall (or a page that has not rendered) is retried once by typing the keyword
+    into the page's own search box; a wall that survives the retry needs a login.
+    """
+    result = parse_snapshot(page)
+    if result["state"] == "results":
+        return result
     box = _SEARCH_BOX.search(page)
-    if not box:
-        raise RuntimeError("search box not found on the page")
-    _pw("fill", box.group(1), keyword)
-    _pw("press", "Enter")
-    _settle(4)
-    result = parse_snapshot(_snapshot())
+    if box:
+        _pw("fill", box.group(1), keyword)
+        _pw("press", "Enter")
+        _settle(4)
+        result = parse_snapshot(_snapshot())
     if result["state"] == "login_wall":
         raise LoginRequired()
     return result
@@ -117,18 +129,20 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     store = StateStore()
-    save = None
-    if args.after_login:
-        save = lambda: _pw("state-save", str(store.path))  # noqa: E731
-    else:
-        open_args = ["open"] + ([] if args.headless else ["--headed"]) + [BASE_URL]
-        _pw(*open_args)
-        if store.has_state():
-            _pw("state-load", str(store.path))
-            _pw("goto", BASE_URL)
-        _settle(3)
+    url = search_url(args.keyword)
     try:
-        result = _run_search(args.keyword, on_logged_in=save)
+        if args.after_login:
+            if parse_snapshot(_snapshot())["state"] == "login_wall":
+                raise LoginRequired()
+            _pw("state-save", str(store.path))
+            _pw("goto", url)
+        else:
+            _pw("open", *([] if args.headless else ["--headed"]), url)
+            if store.has_state():
+                _pw("state-load", str(store.path))
+                _pw("goto", url)
+        _settle(4)
+        result = _collect(args.keyword, _snapshot())
     except LoginRequired:
         store.discard()
         print(

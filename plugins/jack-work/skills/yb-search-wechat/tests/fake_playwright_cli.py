@@ -26,4 +26,10 @@ if args and args[0] == "snapshot":
     dest = out / f"page-{n}.yml"
     shutil.copy(Path(os.environ["FAKE_PW_FIXTURES"]) / name, dest)
     print("### Snapshot")
-    print(f"- [Snapshot]({dest})")
+    if os.environ.get("FAKE_PW_INLINE"):
+        # Real `playwright-cli snapshot` prints the yaml inline, not a file link.
+        print("```yaml")
+        print(dest.read_text(encoding="utf-8").rstrip("\n"))
+        print("```")
+    else:
+        print(f"- [Snapshot]({dest})")
