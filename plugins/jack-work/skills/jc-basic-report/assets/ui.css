@@ -106,6 +106,14 @@
   .dir.up { background: var(--tag-bg); color: var(--brand); }
   .dir.down { background: var(--wash); color: var(--olive); }
   .dir.mid { background: var(--tint-mid); color: var(--brand-mid); }
+  /* 突破状态标签：标签文字始终显示，颜色只是冗余提示（不用红绿黄交通灯色，不用 rgba）。
+     已量产供货 = 实色墨蓝；已送样/验证中 = 浅墨蓝；已披露研发 = 象牙底加细边；公开证据不足 / 未突破 = 缺口色 */
+  .st { text-indent: 0; display: inline-block; font-size: 8.5pt; font-weight: 500; padding: 0 5pt; border-radius: 3pt; white-space: nowrap; }
+  .st-prod { background: var(--tag-bg); color: var(--brand); }
+  .st-sample { background: var(--tint-mid); color: var(--brand-mid); }
+  .st-rd { background: var(--ivory); color: var(--stone); box-shadow: inset 0 0 0 0.6pt var(--border); }
+  .st-gap { background: var(--wash); color: var(--olive); }
+  .st-none { background: var(--wash); color: var(--olive); font-weight: 700; }
   table.spec td { line-height: 1.45; }
   @media print {
     .side, .ann-pop, .ann-tip { display: none !important; }

@@ -21,6 +21,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 from chart import palette_css, palette_declarations, render_chart  # noqa: E402  (kami chart generator, MIT)
 from settings import SettingsError, load_settings, settings_block  # noqa: E402
 from verify_resources import check_evidence, has_resources_appendix  # noqa: E402  (offline only; no network in build)
+from track_check import check_track  # noqa: E402  (offline structure check of the track-positioning tables)
 
 CHART_MARKER = re.compile(r"<!--CHART:([\w-]+)-->")
 PLACEHOLDER = re.compile(r"\{\{[^{}]*\}\}")
@@ -146,6 +147,13 @@ def build(src: Path, out: Path, draft: bool = False) -> int:
         if errs:
             print(f"ERROR: 附录 C 证据清单检查失败（{len(errs)} 处）：", file=sys.stderr)
             for e in errs:
+                print("  " + e, file=sys.stderr)
+            return 1
+        # 赛道定位部分：只有带 data-kind 的结构化表格才检查，旧报告不受影响
+        terrs = check_track(html)
+        if terrs:
+            print(f"ERROR: 赛道定位部分检查失败（{len(terrs)} 处）：", file=sys.stderr)
+            for e in terrs:
                 print("  " + e, file=sys.stderr)
             return 1
     html = embed_images(html, src.parent)

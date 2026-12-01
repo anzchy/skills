@@ -82,6 +82,12 @@ TRANSFORM = r"""
   q('span.dir').forEach(s => {
     s.dataset.customStyle = s.classList.contains('up') ? 'DirUp' : s.classList.contains('down') ? 'DirDown' : 'DirMid';
   });
+  // 突破状态标签：文字照常导出，样式映射到字符样式
+  const stMap = {'st-prod': 'StProd', 'st-sample': 'StSample', 'st-rd': 'StRd', 'st-gap': 'StGap', 'st-none': 'StNone'};
+  q('span.st').forEach(s => {
+    const cls = [...s.classList].find(c => stMap[c]);
+    if (cls) s.dataset.customStyle = stMap[cls];
+  });
   // 5. paragraph-level named styles
   const wrap = (el, style) => { const d = document.createElement('div'); d.dataset.customStyle = style; el.replaceWith(d); d.appendChild(el); };
   q('p.note').forEach(p => wrap(p, 'Note'));
