@@ -54,7 +54,7 @@
 <h2 id="s0" class="with-rating">〇、投资要点<span class="h2-rating">建议<b>继续尽调</b></span></h2>
 <p>示例幅相科技（虚构）做的是相控阵天线里<span class="hl">每个通道的幅相控制芯片</span>：对信号做移相和幅度调节，把一块天线阵“拧”向想要的方向〔S1〕。本样例只演示报告如何让读者对这类产品建立直观印象。</p>
 <ul class="thesis">
-  <li><strong>形态可见。</strong>同类商用芯片是 LGA 或 WLCSP 封装的 4 通道器件，每通道 6 位移相、5–6 位增益控制，贴在平面相控阵板上〔S12〕〔S15〕。</li>
+  <li><strong>形态可见。</strong>同类商用芯片是 LGA 或 WLCSP 封装的 4 通道器件，每通道 6 位移相、5–6 位增益控制，用在平面相控阵板上〔S12〕〔S15〕。</li>
   <li><strong>需澄清的事实偏差。</strong>示例公司的通道数、封装、移相位数全部来自 BP，尚未与规格书核对〔S1〕。<span class="gap">[DATA NEEDED: 示例公司型号规格书]</span></li>
 </ul>
 
@@ -62,44 +62,47 @@
 <h2 id="s3">三、业务与产品</h2>
 <p>示例幅相科技（虚构）向卫星通信终端厂商销售相控阵幅相控制芯片，BP 口径〔S1〕。</p>
 <h3>3.1 产品形态与工艺流程</h3>
-<p>示例公司的交付物是一颗 4 通道幅相控制芯片，BP 口径：封装形态、通道数与移相位数均以 BP 为准〔S1〕。同类商用器件可作形态参照：ADI 的 ADAR1000 是 4 通道 X/Ku 波段波束成形芯片，LGA 封装，6 位移相、6 位增益调节〔S15〕；Qorvo 的 Ku 波段 4x2 收发波束成形芯片每通道 6 位移相、5 位增益控制，采用 WLCSP 封装直接贴在平面相控阵天线上〔S12〕。它们不是示例公司的产品，只用来帮助读者认出这类芯片的样子。芯片本身很小，真正“看得见”的是它和前端芯片、天线一起排布在相控阵板上的样子〔S10〕〔S11〕。</p>
+<p>示例公司的交付物是一颗 4 通道幅相控制芯片，BP 口径：封装形态、通道数与移相位数均以 BP 为准〔S1〕。同类商用器件可作形态参照：ADI 的 ADAR1000 是 4 通道 X/Ku 波段波束成形芯片，LGA 封装，6 位移相、6 位增益调节〔S15〕；Qorvo 的 Ku 波段 4x2 收发波束成形芯片每通道 6 位移相、5 位增益控制，采用 WLCSP 封装，便于装进平面相控阵天线〔S12〕。它们不是示例公司的产品，只用来帮助读者认出这类芯片的样子。芯片本身很小，真正“看得见”的是它和前端芯片、天线一起排布在相控阵板上的样子〔S10〕〔S11〕。</p>
 <figure>
-  <svg viewBox="0 0 660 232" width="100%" role="img" aria-label="幅相控制芯片在相控阵通道中的位置示意图" xmlns="http://www.w3.org/2000/svg" font-family="TsangerJinKai02, 'Source Han Serif SC', 'Songti SC', serif">
-    <rect x="0" y="0" width="660" height="232" fill="var(--chart-parchment, #f5f4ed)"/>
+  <svg viewBox="0 0 660 240" width="100%" role="img" aria-label="幅相控制芯片在相控阵通道中的位置示意图" xmlns="http://www.w3.org/2000/svg" font-family="TsangerJinKai02, 'Source Han Serif SC', 'Songti SC', serif">
+    <rect x="0" y="0" width="660" height="240" fill="var(--chart-parchment, #f5f4ed)"/>
     <defs>
       <marker id="pf-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--chart-stone, #6b6a64)"/></marker>
     </defs>
-    <!-- 虚线框 = 行业典型示意（依据公开资料）；实线框 = BP 口径披露的目标产品 -->
-    <rect x="16" y="64" width="116" height="76" rx="6" fill="var(--ivory, #faf9f5)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="74" y="98" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">分路 / 合路</text>
-    <text x="74" y="118" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S10〕03:10</text>
-    <rect x="170" y="52" width="150" height="100" rx="6" fill="var(--chart-brand, #1B365D)" stroke="var(--chart-brand, #1B365D)" stroke-width="2"/>
-    <text x="245" y="88" text-anchor="middle" font-size="15" fill="var(--chart-parchment, #f5f4ed)">幅相控制芯片</text>
-    <text x="245" y="110" text-anchor="middle" font-size="12" fill="var(--chart-parchment, #f5f4ed)">移相器 + 衰减器</text>
-    <text x="245" y="132" text-anchor="middle" font-size="11" fill="var(--chart-parchment, #f5f4ed)">目标产品 · BP 口径〔S1〕</text>
-    <rect x="358" y="64" width="124" height="76" rx="6" fill="var(--ivory, #faf9f5)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="420" y="94" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">前端芯片</text>
-    <text x="420" y="113" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">功放 · 低噪放 · 开关</text>
-    <text x="420" y="130" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S10〕07:28</text>
-    <rect x="520" y="64" width="124" height="76" rx="6" fill="var(--ivory, #faf9f5)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="582" y="94" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">天线单元</text>
-    <text x="582" y="113" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">贴片天线，与模块同板</text>
-    <text x="582" y="130" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S11〕01:32</text>
-    <line x1="132" y1="102" x2="168" y2="102" stroke="var(--chart-stone, #6b6a64)" stroke-width="1.5" marker-end="url(#pf-arrow)"/>
-    <line x1="320" y1="102" x2="356" y2="102" stroke="var(--chart-stone, #6b6a64)" stroke-width="1.5" marker-end="url(#pf-arrow)"/>
-    <line x1="482" y1="102" x2="518" y2="102" stroke="var(--chart-stone, #6b6a64)" stroke-width="1.5" marker-end="url(#pf-arrow)"/>
-    <text x="74" y="162" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">发射方向：左 → 右</text>
-    <rect x="16" y="196" width="26" height="14" rx="3" fill="var(--chart-parchment, #f5f4ed)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="50" y="207" font-size="11" fill="var(--chart-stone, #6b6a64)">虚线框：行业典型示意，依据公开资料</text>
-    <rect x="318" y="196" width="26" height="14" rx="3" fill="var(--chart-brand, #1B365D)"/>
-    <text x="352" y="207" font-size="11" fill="var(--chart-stone, #6b6a64)">实心：目标产品，BP 口径（待与规格书核对）</text>
+    <!-- 芯片边界（实心）= 目标产品，BP 口径；其内的虚线框 = 同类商用器件把分路/合路也集成在片内（依据公开资料）；
+         芯片之外的虚线框 = 行业典型示意（依据公开资料） -->
+    <rect x="16" y="32" width="330" height="152" rx="6" fill="var(--chart-brand, #1B365D)" stroke="var(--chart-brand, #1B365D)" stroke-width="2"/>
+    <text x="181" y="56" text-anchor="middle" font-size="14" fill="var(--chart-parchment, #f5f4ed)">幅相控制芯片 · 目标产品，BP 口径〔S1〕</text>
+    <rect x="30" y="76" width="142" height="92" rx="5" fill="var(--ivory, #faf9f5)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="101" y="106" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">分路 / 合路</text>
+    <text x="101" y="126" text-anchor="middle" font-size="10.5" fill="var(--chart-stone, #6b6a64)">同类商用芯片内集成</text>
+    <text x="101" y="146" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S10〕03:10</text>
+    <rect x="188" y="76" width="144" height="92" rx="5" fill="var(--chart-parchment, #f5f4ed)" stroke="var(--chart-parchment, #f5f4ed)" stroke-width="1.5"/>
+    <text x="260" y="106" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">移相器 + 衰减器</text>
+    <text x="260" y="126" text-anchor="middle" font-size="10.5" fill="var(--chart-stone, #6b6a64)">逐通道调相、调幅</text>
+    <text x="260" y="146" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S12〕〔S15〕</text>
+    <rect x="384" y="68" width="118" height="80" rx="6" fill="var(--ivory, #faf9f5)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="443" y="98" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">前端芯片</text>
+    <text x="443" y="117" text-anchor="middle" font-size="10.5" fill="var(--chart-stone, #6b6a64)">功放 · 低噪放 · 开关</text>
+    <text x="443" y="134" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S10〕07:28</text>
+    <rect x="540" y="68" width="104" height="80" rx="6" fill="var(--ivory, #faf9f5)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="592" y="98" text-anchor="middle" font-size="14" fill="var(--chart-near-black, #141413)">天线单元</text>
+    <text x="592" y="117" text-anchor="middle" font-size="10.5" fill="var(--chart-stone, #6b6a64)">贴片天线，同板</text>
+    <text x="592" y="134" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">〔S11〕01:32</text>
+    <line x1="346" y1="108" x2="382" y2="108" stroke="var(--chart-stone, #6b6a64)" stroke-width="1.5" marker-end="url(#pf-arrow)"/>
+    <line x1="502" y1="108" x2="538" y2="108" stroke="var(--chart-stone, #6b6a64)" stroke-width="1.5" marker-end="url(#pf-arrow)"/>
+    <text x="181" y="204" text-anchor="middle" font-size="11" fill="var(--chart-stone, #6b6a64)">发射方向：左 → 右</text>
+    <rect x="16" y="216" width="26" height="14" rx="3" fill="var(--chart-parchment, #f5f4ed)" stroke="var(--chart-mist, #d4d3cd)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="50" y="227" font-size="11" fill="var(--chart-stone, #6b6a64)">虚线框：行业典型示意，依据公开资料</text>
+    <rect x="318" y="216" width="26" height="14" rx="3" fill="var(--chart-brand, #1B365D)"/>
+    <text x="352" y="227" font-size="11" fill="var(--chart-stone, #6b6a64)">实心：目标产品，BP 口径（待与规格书核对）</text>
   </svg>
-  <figcaption>图 3-1 · 幅相控制芯片夹在分路/合路网络与前端芯片之间，逐通道调整信号的相位和幅度（示意图，依据〔S10〕〔S11〕〔S15〕/BP 口径绘制；示例公司规格已标注“待核对”；不按比例）</figcaption>
+  <figcaption>图 3-1 · 幅相控制芯片在每个通道里调整信号的相位和幅度；同类商用器件把分路/合路也集成在片内，所以画在芯片边界之内（示意图，依据〔S10〕〔S11〕〔S12〕〔S15〕/BP 口径绘制；示例公司规格已标注“待核对”；不按比例）</figcaption>
 </figure>
 <table class="compact">
   <thead><tr><th style="width:15%">环节 / 节点</th><th style="width:19%">与目标产品的关系</th><th>说明</th><th style="width:15%">依据</th></tr></thead>
   <tbody>
-    <tr><td>分路 / 合路</td><td>上游：发射时把一路信号分给各通道，接收时合成</td><td>ADAR1000 的内部框图里，分路与每通道的收发开关、幅相调节在同一颗芯片内</td><td>〔S10〕03:10</td></tr>
+    <tr><td>分路 / 合路</td><td>同类商用器件内集成：发射时把一路信号分给各通道，接收时合成</td><td>ADAR1000 的内部框图里，分路与每通道的收发开关、幅相调节在同一颗芯片内，所以图 3-1 把它画在芯片边界之内；示例公司型号是否同样集成，待规格书核对</td><td>〔S10〕03:10</td></tr>
     <tr><td><strong>幅相控制芯片</strong></td><td>目标产品</td><td>逐通道移相与调幅；同类商用器件 4 通道，每通道 6 位移相、5–6 位增益控制。示例公司型号的指标为 BP 口径，<span class="gap">[DATA NEEDED: 规格书]</span></td><td>〔S1〕〔S12〕〔S15〕</td></tr>
     <tr><td>前端芯片</td><td>相邻：与波束成形芯片成对使用</td><td>ADI 的 Stingray 原型板把 ADAR1000 与前端芯片配成一组排布在相控阵板上</td><td>〔S10〕07:28</td></tr>
     <tr><td>天线单元</td><td>下游：射频端口</td><td>平面相控阵的辐射单元；贴片天线可与波束成形模块同板集成</td><td>〔S11〕01:32</td></tr>
@@ -132,8 +135,9 @@
   <li id="S12">〔S12〕Qorvo K-/KU-Band 4x2 Tx/Rx Beamformer ICs: This Just In | Mouser Electronics，Mouser（YouTube），2025-10-03，核验 2026-11-30，https://www.youtube.com/watch?v=6cgXtB2vKlQ</li>
   <li id="S13">〔S13〕Hu, Kazan, Rebeiz，A Quad-Band RX Phased-Array Receive Beamformer …，IEEE RFIC 2023，pp. 281–284，核验 2026-11-30，https://doi.org/10.1109/rfic54547.2023.10186157</li>
   <li id="S14">〔S14〕Kazan, Hu, Alhamed, Rebeiz，A Wideband X/Ku/Ka-band SATCOM 8-Channel SiGe Transmit Beamformer Chip in a 16-Element Phased-Array，EuCAP 2023，核验 2026-11-30，https://doi.org/10.23919/eucap57121.2023.10133001</li>
-  <li id="S15">〔S15〕ADAR1000 Datasheet and Product Info，Analog Devices，数据手册 Rev. B 2018-04-06，核验 2026-11-30，https://www.analog.com/en/products/adar1000.html</li>
+  <li id="S15">〔S15〕ADAR1000 Datasheet and Product Info，Analog Devices（产品页，页面列出数据手册 Rev. B 2018-04-06，数据手册 PDF 未读），核验 2026-11-30，https://www.analog.com/en/products/adar1000.html</li>
   <li id="S16">〔S16〕浙江铖昌科技股份有限公司首次公开发行股票招股说明书摘要，巨潮资讯公告原文，2022-05-23，核验 2026-11-30，http://static.cninfo.com.cn/finalpage/2022-05-23/1213447233.PDF</li>
+  <li id="S17">〔S17〕US20230378642A1 - Ka-band 2d phased-array antenna in package - Google Patents，申请人 C-Com Satellite Systems Inc.，2023-11-23，核验 2026-11-30，https://patents.google.com/patent/US20230378642A1/en</li>
 </ol>
 <p class="note">数据说明：标注“BP 口径”的数字来自示例 BP（虚构）；<span class="gap legend">[DATA NEEDED]</span> 表示信息缺口，需在尽调中补齐。</p>
 
@@ -153,20 +157,21 @@
 <h3>C.2 学者与代表作</h3>
 <p class="note">检索范围：Crossref 与 OpenAlex，关键词含 Ku-band SATCOM phased array beamformer SiGe、millimeter-wave beamformer phase shifter；截止 2026-11-30。只收与幅相控制直接相关、作者经 DOI 记录核对的作品。</p>
 <table class="compact">
-  <thead><tr><th style="width:22%">学者 · 单位</th><th style="width:32%">代表作</th><th>解释了哪个部件或工序</th><th style="width:15%">出版 · 核验</th></tr></thead>
+  <thead><tr><th style="width:22%">学者 · 单位</th><th style="width:32%">代表作</th><th>解释了哪个部件或工序</th><th style="width:18%">出版 · 访问 · 核验</th></tr></thead>
   <tbody>
-    <tr><td>Gabriel M. Rebeiz · UC San Diego〔S13〕</td><td><a href="https://doi.org/10.1109/rfic54547.2023.10186157">A Quad-Band RX Phased-Array Receive Beamformer with Two Simultaneous Beams, Polarization Diversity, and 2.1–2.3 dB NF for C/X/Ku/Ka-Band SATCOM</a>（RFIC 2023，pp. 281–284）</td><td>卫星通信接收波束成形芯片里，每通道移相（5 位）与增益控制（25 dB）、低噪声如何在一颗 SiGe 芯片内实现</td><td>2023 · 2026-11-30</td></tr>
-    <tr><td>Gabriel M. Rebeiz · UC San Diego〔S14〕</td><td><a href="https://doi.org/10.23919/eucap57121.2023.10133001">A Wideband X/Ku/Ka-band SATCOM 8-Channel SiGe Transmit Beamformer Chip in a 16-Element Phased-Array</a>（EuCAP 2023）</td><td>发射波束成形芯片每通道由功放、移相器和可变增益放大器构成，并接 16 单元天线阵实测波束扫描</td><td>2023 · 2026-11-30</td></tr>
+    <tr><td>Gabriel M. Rebeiz · UC San Diego〔S13〕</td><td><a href="https://doi.org/10.1109/rfic54547.2023.10186157">A Quad-Band RX Phased-Array Receive Beamformer with Two Simultaneous Beams, Polarization Diversity, and 2.1–2.3 dB NF for C/X/Ku/Ka-Band SATCOM</a>（RFIC 2023，pp. 281–284）</td><td>卫星通信接收波束成形芯片里，每通道移相（5 位）与增益控制（25 dB）、低噪声如何在一颗 SiGe 芯片内实现（依据摘要）</td><td>2023 · 需机构权限 · 2026-11-30</td></tr>
+    <tr><td>Gabriel M. Rebeiz · UC San Diego〔S14〕</td><td><a href="https://doi.org/10.23919/eucap57121.2023.10133001">A Wideband X/Ku/Ka-band SATCOM 8-Channel SiGe Transmit Beamformer Chip in a 16-Element Phased-Array</a>（EuCAP 2023）</td><td>发射波束成形芯片每通道由功放、移相器和可变增益放大器构成，并接 16 单元天线阵实测波束扫描（依据摘要，全文与 IEEE 页面未读）</td><td>2023 · 需机构权限 · 2026-11-30</td></tr>
   </tbody>
 </table>
 <p class="note"><span class="gap">[DATA NEEDED: 两条代表作同属一个学者团队，缺少第二位学者；未找到直接讲毫米波相控阵封装或测试、且作者可核验的 IEEE DOI。建议检索：“millimeter-wave phased array packaging” + OpenAlex]</span></p>
 <h3>C.3 工艺图与官方资料</h3>
-<p class="note">检索范围：analog.com 产品页、Google Patents、巨潮资讯公告；截止 2026-11-30。只引用原页面与页码，不转存图片。另有 ADI wiki 的 Satcom 参考设计页（页面没有发布日期）和一份专利页（Google Patents 返回 503，环境不可达）未采用。</p>
+<p class="note">检索范围：analog.com 产品页、Google Patents、巨潮资讯公告；截止 2026-11-30。只引用原页面与页码，不转存图片。另有 ADI wiki 的 Satcom 参考设计页（页面没有发布日期）未采用。</p>
 <table class="compact">
   <thead><tr><th style="width:27%">资料</th><th style="width:15%">类型 · 访问条件</th><th>看点（页码或图号）</th><th style="width:15%">发布 · 核验</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://www.analog.com/en/products/adar1000.html">ADAR1000 Datasheet and Product Info</a>（Analog Devices）〔S15〕</td><td>产品页与数据手册 · 公开</td><td>一颗商用 4 通道 X/Ku 波束成形芯片的功能框图、6 位移相与 6 位增益调节指标、LGA 封装与评估板</td><td>2018-04-06 · 2026-11-30</td></tr>
+    <tr><td><a href="https://www.analog.com/en/products/adar1000.html">ADAR1000 Datasheet and Product Info</a>（Analog Devices）〔S15〕</td><td>产品页与数据手册 · 公开</td><td>一颗商用 4 通道 X/Ku 波束成形芯片的功能框图、6 位移相与 6 位增益调节指标、LGA 封装与评估板</td><td>2018-04-06（页面所列数据手册日期） · 2026-11-30</td></tr>
     <tr><td><a href="http://static.cninfo.com.cn/finalpage/2022-05-23/1213447233.PDF">浙江铖昌科技股份有限公司首次公开发行股票招股说明书摘要</a>（巨潮资讯）〔S16〕</td><td>招股书 · 公开</td><td>PDF 第 74 页 T/R 组件框图；第 75–76 页幅相控制类芯片（数控移相器、数控衰减器）的定义、GaAs 与硅基工艺取舍</td><td>2022-05-23 · 2026-11-30</td></tr>
+    <tr><td><a href="https://patents.google.com/patent/US20230378642A1/en">US20230378642A1 - Ka-band 2d phased-array antenna in package - Google Patents</a>（申请人 C-Com Satellite Systems Inc.）〔S17〕</td><td>专利 · 公开</td><td>FIG. 1A：T/R 波束成形模块里移相器、LNA、PA、VGA 或衰减器与开关的典型搭法，及卫星通信 Ka 波段天线封装（图号依据正文，附图未目视）</td><td>2023-11-23 · 2026-11-30</td></tr>
   </tbody>
 </table>
 <p class="note"><span class="gap">[DATA NEEDED: 未找到纯卫星通信或 5G 的 A 股相控阵芯片招股页（S16 的应用背景偏雷达）；ADAR1000 数据手册 PDF 未读，只读了产品页]</span></p>

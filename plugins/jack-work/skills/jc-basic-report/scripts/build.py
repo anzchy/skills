@@ -20,7 +20,7 @@ VENDOR = ASSETS / "vendor"
 sys.path.insert(0, str(SKILL / "scripts"))
 from chart import palette_css, palette_declarations, render_chart  # noqa: E402  (kami chart generator, MIT)
 from settings import SettingsError, load_settings, settings_block  # noqa: E402
-from verify_resources import check_evidence  # noqa: E402  (offline structure check only; no network in build)
+from verify_resources import check_evidence, has_resources_appendix  # noqa: E402  (offline only; no network in build)
 
 CHART_MARKER = re.compile(r"<!--CHART:([\w-]+)-->")
 PLACEHOLDER = re.compile(r"\{\{[^{}]*\}\}")
@@ -109,12 +109,16 @@ def scripts() -> str:
 
 
 def evidence_errors(base: Path, html: str) -> list[str]:
-    """附录 C 与 evidence.json 必须同时存在且结构合格；没有附录 C 的旧报告不受影响。"""
-    has_appendix_c = '<h2 id="sr"' in html
+    """附录 C 与 evidence.json 必须同时存在且结构合格。
+
+    没有附录 C 的旧报告一律放行：源文件旁恰好有别的工具留下的 evidence.json 也不受影响。
+    识别附录 C 与校验用同一个 HTML 解析器，所以引号、属性顺序、空白怎么写都绕不过门禁。
+    """
+    if not has_resources_appendix(html):
+        return []
     ev = base / "evidence.json"
     if not ev.exists():
-        return ["报告含附录 C（<h2 id=\"sr\">），但源文件旁没有 evidence.json（用 scripts/verify_resources.py verify 生成）"] \
-            if has_appendix_c else []
+        return ["报告含附录 C（<h2 id=\"sr\">），但源文件旁没有 evidence.json（用 scripts/verify_resources.py verify 生成）"]
     try:
         data = json.loads(ev.read_text(encoding="utf-8"))
     except ValueError as e:

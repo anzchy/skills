@@ -54,18 +54,37 @@ def test_every_category_has_a_verified_recommendation(evidence):
     assert included == {"video", "scholar", "official"}
 
 
-def test_the_sample_keeps_a_rejected_candidate_with_its_reason_and_an_unreachable_one(evidence):
+def test_the_sample_keeps_rejected_candidates_with_their_reasons(evidence):
+    """Environment failures (`unreachable`) are covered by unit tests; a real run decides whether the sample has one."""
     rejected = [r for r in evidence["records"] if r["status"] == "rejected"]
     assert rejected and all(r["reject_reason"] for r in rejected)
-    assert any(r["identity"] == "unreachable" for r in rejected), "environment failure is recorded, never passed"
     assert any("字幕或章节" in r["reject_reason"] for r in rejected), "a video known only by its description"
     assert any("发布日期" in r["reject_reason"] for r in rejected), "an official page with no date"
+    assert all(r["identity"] != "pass" or "审核" in r["reject_reason"] or r["content"] == "pending" or r["reject_reason"]
+               for r in rejected)
 
 
-def test_included_records_were_verified_on_identity_and_on_content(evidence):
+def test_included_records_were_verified_on_identity_and_carry_an_accountable_review(evidence):
     for r in (r for r in evidence["records"] if r["status"] == "included"):
         assert r["identity"] == "pass" and r["content"] == "pass" and r["content_basis"], r["id"]
         assert r["verified_at"] == "2026-11-30" and r["locator"] and r["source_id"], r["id"]
+        assert r["reviewed_by"] and r["reviewed_at"] == "2026-11-30", r["id"]
+        assert "未经第二人复核" in r["reviewed_by"], "the sample says plainly that no second person reviewed it"
+
+
+def test_every_included_resource_has_a_stable_identity_reference_where_the_platform_gives_one(evidence):
+    by_kind = {k: [r for r in evidence["records"] if r["status"] == "included" and r["kind"] == k]
+               for k in ("youtube", "bilibili", "doi", "page")}
+    assert by_kind["youtube"] and all(r["author_ref"].startswith("https://www.youtube.com/") for r in by_kind["youtube"])
+
+
+def test_the_sample_wording_stays_inside_what_the_evidence_says(evidence, source_html):
+    """Audit #13: claims in 3.1 must not go beyond the cited material."""
+    assert "直接贴在" not in source_html, "S12 says 'easy installation in planar phased array antennas', not 'attached directly'"
+    s15 = next(r for r in evidence["records"] if r.get("source_id") == "S15")
+    assert "数据手册 PDF 未读" in s15["locator"] and "数据手册 PDF 未读" in source_html
+    s14 = next(r for r in evidence["records"] if r.get("source_id") == "S14")
+    assert "摘要" in s14["locator"] and "依据摘要" in source_html, "only the abstract was read, and the report says so"
 
 
 def test_no_rejected_resource_leaks_into_the_report_as_a_link(evidence, source_html):
@@ -100,6 +119,18 @@ def test_the_diagram_uses_theme_variables_only(source_html):
     bare = re.findall(r'(?:fill|stroke)="(#[0-9A-Fa-f]{3,8})"', svg)
     assert not bare, f"bare colours break the dark theme: {bare}"
     assert "var(--chart-brand" in svg and 'stroke-dasharray' in svg, "target solid, industry-typical dashed"
+
+
+def test_the_splitter_is_drawn_inside_the_chip_boundary_as_the_table_and_the_cited_diagram_say(source_html):
+    """Audit #13: the table says the splitter is integrated in the chip, so the figure must draw it inside."""
+    svg = source_html.split("<svg", 1)[1].split("</svg>", 1)[0]
+    rects = [tuple(float(re.search(rf'{k}="([\d.]+)"', m).group(1)) for k in ("x", "y", "width", "height")) + (m,)
+             for m in re.findall(r"<rect [^>]*>", svg) if 'width="660"' not in m]
+    chip = next(r for r in rects if "chart-brand" in r[4] and r[2] > 200)
+    split = next(r for r in rects if "stroke-dasharray" in r[4] and r[0] < chip[0] + chip[2])
+    assert chip[0] <= split[0] and split[0] + split[2] <= chip[0] + chip[2], "inside the chip horizontally"
+    assert chip[1] <= split[1] and split[1] + split[3] <= chip[1] + chip[3], "inside the chip vertically"
+    assert "芯片边界之内" in source_html and "同类商用器件内集成" in source_html
 
 
 def test_every_diagram_node_has_a_source_and_a_row_in_the_table(source_html):
@@ -173,12 +204,23 @@ def test_the_diagram_is_legible_in_every_theme(context, pf_report, theme):
     page.evaluate("t => { document.documentElement.dataset.theme = t; }", theme)
     got = page.evaluate("""() => {
         const svg = document.querySelector('#report figure svg');
-        const bg = getComputedStyle(svg.querySelector('rect')).fill;
-        const brand = [...svg.querySelectorAll('rect')].find(r => /chart-brand/.test(r.getAttribute('fill') || ''));
-        const text = [...svg.querySelectorAll('text')].find(t => t.textContent.includes('幅相控制芯片'));
-        return {bg, brandFill: getComputedStyle(brand).fill, textFill: getComputedStyle(text).fill}; }""")
-    assert got["brandFill"] != got["textFill"], (theme, got)
-    assert got["bg"] != got["brandFill"], (theme, got)
+        const rects = [...svg.querySelectorAll('rect')];
+        const rgb = s => s.match(/[\\d.]+/g).slice(0, 3).map(Number);
+        const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+                           return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+        return [...svg.querySelectorAll('text')].map(t => {
+            const b = t.getBoundingClientRect(), cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2;
+            const under = rects.filter(r => { const q = r.getBoundingClientRect();
+                                              return q.left <= cx && cx <= q.right && q.top <= cy && cy <= q.bottom; });
+            const bg = under[under.length - 1];
+            return {text: t.textContent, size: parseFloat(getComputedStyle(t).fontSize),
+                    ratio: ratio(rgb(getComputedStyle(t).fill), rgb(getComputedStyle(bg).fill))}; }); }""")
+    assert len(got) >= 12, "every label was measured"
+    for t in got:
+        # WCAG: 4.5:1 for body-size text, 3:1 for the small captions
+        need = 4.5 if t["size"] >= 13 else 3.0
+        assert t["ratio"] >= need, f"{theme}: 「{t['text']}」 contrast {t['ratio']:.2f} < {need}"
 
 
 # ---------- Word 层 ----------
@@ -202,11 +244,25 @@ def test_word_keeps_the_relationships_as_an_editable_table_not_only_in_the_pictu
         assert any(want in c for c in cells), want
 
 
-def test_word_resource_tables_carry_locators_dates_and_source_numbers(pf_docx, evidence):
-    cells = "\n".join(c.text for t in pf_docx.tables for r in t.rows for c in r.cells)
+LOCATOR_TOKEN = {"S10": "03:10", "S11": "01:32", "S12": "00:19", "S13": "281", "S14": "摘要", "S15": "功能框图",
+                 "S16": "第 74 页", "S17": "FIG. 1A"}
+
+
+def test_word_resource_rows_carry_their_own_locator_date_and_source_number(pf_docx, evidence):
+    """Each resource row, read back from Word, has its source number, its locator and the verification date together."""
+    resource_tables = [t for t in pf_docx.tables if "核验" in " ".join(c.text for c in t.rows[0].cells)]
+    assert len(resource_tables) == 3, "C.1, C.2 and C.3"
+    rows = [" | ".join(c.text for c in r.cells) for t in resource_tables for r in t.rows[1:]]
     for r in (r for r in evidence["records"] if r["status"] == "included"):
-        assert f"〔{r['source_id']}〕" in cells, r["id"]
-        assert r["verified_at"] in cells, r["id"]
+        row = next((x for x in rows if f"〔{r['source_id']}〕" in x), None)
+        assert row is not None, f"{r['id']} has no row of its own in Word"
+        assert LOCATOR_TOKEN[r["source_id"]] in row, f"{r['id']}: locator {LOCATOR_TOKEN[r['source_id']]!r} missing in {row[:80]}"
+        assert r["verified_at"] in row, r["id"]
+
+
+def test_every_included_record_is_covered_by_the_locator_table(evidence):
+    ids = {r["source_id"] for r in evidence["records"] if r["status"] == "included"}
+    assert ids == set(LOCATOR_TOKEN), "a new or removed resource needs its Word locator checked here"
 
 
 def test_word_external_links_point_at_the_verified_urls(pf_docx, evidence):

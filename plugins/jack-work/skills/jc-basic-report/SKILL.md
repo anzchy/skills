@@ -61,23 +61,29 @@ BP 只是一方说法，至少派三个子代理并行查证，要求每个事�
 
 附录 C 的原则是**失败即关闭**：身份和用途都有证据的条目才写进报告，其余一律剔除，没有“标注未验证也可写入”的口子。
 
-1. 子代理把**实际检索到**的候选写成 `candidates.json`：`cutoff`、`scope`（每类的 `search_scope` 检索范围、`cutoff` 截止日期、`gaps` 缺口列表）和 `candidates` 列表。每条候选含 `category`（video / scholar / official）、`kind`（youtube / bilibili / doi / page）、`ref`（视频 ID、BV 号、DOI 或网址）、`claimed_title`、`claimed_author`、`learn`（看点）、`locator`（时间点、图号或页码）、`access`（公开 / 需机构权限 / 海外平台），以及用途证据 `content_evidence`（`{"basis": "字幕|章节|页码", "note": "…"}`，或 page 类型的 `expect_terms` 关键词）。
+1. 先在附录 B 给每条候选分配来源编号 `Sx`。子代理把**实际检索到**的候选写成 `candidates.json`：`cutoff`、`scope`（每类的 `search_scope` 检索范围、`cutoff` 截止日期、`gaps` 缺口列表）和 `candidates` 列表。每条候选含：
+   - `category` 与 `kind` 只能成对出现：video 配 youtube 或 bilibili，scholar 配 doi，official 配 page；
+   - `ref`（视频 ID、BV 号、DOI 或网址）、`source_id`（`Sx`）、`claimed_title`、`claimed_author`（论文可写多位作者，须全是该作品的作者；只写姓氏时姓氏须唯一）；
+   - `learn`（看点）、`locator`（视频须含时间点，论文、官方资料写页码、图号，只读了摘要就写“摘要”）、`access`（公开 / 需机构权限 / 海外平台）；
+   - **`content_evidence`**（用途的审核记录）：`basis`（字幕 / 章节 / 页码 / 摘要…；视频只接受字幕或章节）、`note`（要点和关键原话，12 到 400 字，不粘贴大段原文）、`reviewer`（谁看过）、`reviewed_at`（何时，YYYY-MM-DD）。page 类型可再给 `expect_terms` 作为辅助，但关键词命中**不能代替**审核。
 2. 联网核对身份：
 
    ```bash
    python3 <skill>/scripts/verify_resources.py verify candidates.json -o evidence.json
    ```
 
-   - YouTube 走 oEmbed，B 站走公开 view 接口，论文走 Crossref，普通网页比对标题并排除软 404 与登录页。标题和作者须与候选一致，同名作者无法消歧就剔除。
-   - HTTP 200 不代表资源存在：下架视频、登录页都会返回 200，所以不以状态码为凭。
-   - 登录墙、地区限制、反爬（B 站常返回 412）、限流、超时一律记为 `unreachable`，**不当作通过**；有限次重试后，改用已验证的替代项或留缺口。
-   - 没有稳定接口时，可以人工核对公开原页面，但必须留下同样的证据字段（`content_evidence`）。
-   - 脚本只对“身份”给出自动结论；视频内容是否真的讲了推荐的那段，靠 `content_evidence` 里可定位的字幕、章节或页码，并由人复核。
+   - YouTube 走 oEmbed，B 站走公开 view 接口，论文走 Crossref。普通网页和 PDF 比对标题、取**可见文字**（不含脚本和隐藏元素）、排除软 404 与登录页；PDF 按内容（`%PDF-`）而非后缀识别，用 `pdftotext` 取文，封面须带候选标题。标题和作者须与候选一致，同名作者无法消歧就剔除。
+   - HTTP 200 不代表资源存在：下架视频、登录页都会返回 200，所以不以状态码为凭；登录页即使标题和关键词都对也不通过。
+   - 登录墙、地区限制、反爬（B 站常返回 412）、限流、超时、被拒绝的请求一律记为 `unreachable`，**不当作通过**；超时、连接错误和 429/5xx 有限次重试，之后改用已验证的替代项或留缺口。
+   - **出站请求只发往公开网址**：拒绝内网和保留地址、非标准端口、带账号密码的网址，并逐跳检查重定向；带签名或令牌参数的网址不得写入。代理工具的 fake-ip 模式会把域名解析到 `198.18.0.0/15`，对 DNS 解析出的这一段放行（此时真实目的地由代理解析，出站策略靠代理本身）。
+   - 脚本只能证明**身份**。内容是否真的支撑推荐理由，脚本无法判断：它只保证必须有一条可追责的审核记录（谁、何时、看了哪一段），不通过关键词命中，也不会因为备注写得像样就替你确认。没有第二人复核时，`reviewer` 就如实写“检索子代理，未经第二人复核”。
+   - 没有稳定接口时，可以人工核对公开原页面，但必须留下同样的证据字段。
+   - 账号和学者另记稳定标识：YouTube 频道网址、B 站 UP 主 ID、Crossref 里有的 ORCID（`author_ref`）。
 3. `evidence.json` 里 `status: included` 的条目才可写进报告；`rejected` 的留在项目里作工作底稿，报告里写 `[DATA NEEDED: …]`，只给“检索关键词 + 平台入口”，不写具体网址、视频 ID 或文献题录。
-4. 报告里每条资源带〔Sx〕来源编号，并在附录 B 有对应条目（`<li id="Sx">`）；网址只用规范持久形式（`bilibili.com/video/BV…`、`youtube.com/watch?v=…`、`doi.org/…`、交易所公告原文、专利公开号），禁止 `b23.tv` 短链、微信临时链接和搜索跳转链接。
-5. 构建时 `build.py` 离线检查 `evidence.json`：报告有附录 C 就必须有它；缺字段、状态不合格、来源编号悬空、没有合格条目却没写缺口，都会让构建失败并逐条列出原因。联网验证**不进 pytest 和构建**，所以报告可以离线重放。
+4. 报告里每条资源是附录 C 某个 `h3` 小节下表格里的**一行**：链接的 `href` 就是核验过的规范网址，该行恰好引用自己的〔Sx〕，并在附录 B 的 `ol.sources` 里有 `<li id="Sx">`，条目里写出该网址。网址只用规范持久形式（`bilibili.com/video/BV…`、`youtube.com/watch?v=…`、`doi.org/…`、交易所公告原文、专利公开号），禁止 `b23.tv` 短链、微信临时链接和搜索跳转链接。
+5. 构建时 `build.py` 离线检查 `evidence.json`，并用 HTML 解析器与报告逐行对照：附录 C 的标题怎么写（引号、属性顺序、空白）都能识别；链接被改、多出未核验的行、同一网址出现两次、引用别的来源编号、条目放错小节、附录 B 缺条目或没写网址，都会让构建失败并逐条列出原因。清单自身的结构（类型、枚举、日期是否真实存在、编号唯一、签名参数）同样检查。**没有附录 C 的旧报告不受影响**，旁边有无关的 `evidence.json` 也不影响。联网验证**不进 pytest 和构建**，所以报告可以离线重放；`--draft` 预览不做这项检查，不得用 draft 产物导出 Word。
 6. `evidence.json` 与 `candidates.json` 放在 `report.src.html` 旁，不得含 BP 原文、cookie、令牌、签名链接或私密联系方式；检索只用可公开的名称和信息。重建默认读已有的 `evidence.json`，只有重新跑 `verify` 才产生新记录。
-7. 发布日期、最近核验日期、报告截止日期分开显示（附录 C 表格里写前两项，截止日期写在各小节检索范围里）。
+7. 发布日期、最近核验日期、报告截止日期分开显示（附录 C 表格里写前两项，截止日期写在各小节检索范围里）。论文常只有出版年份，`published` 可以是 YYYY、YYYY-MM 或 YYYY-MM-DD；核验日期和截止日期必须是真实存在的完整日期。
 
 ### 3. 写源文件
 

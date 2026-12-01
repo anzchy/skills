@@ -41,7 +41,8 @@ def company_of(html: str) -> str:
     Generic page-chrome assertions derive their expected text from the report under test, so
     `--report` works for any company; assertions about a specific fixture's wording stay in the fixture tests.
     """
-    title = html.split("<title>", 1)[1].split("</title>", 1)[0]
+    import html as htmllib
+    title = htmllib.unescape(html.split("<title>", 1)[1].split("</title>", 1)[0])  # as the browser decodes it
     return title.split("·", 1)[0].strip()
 
 

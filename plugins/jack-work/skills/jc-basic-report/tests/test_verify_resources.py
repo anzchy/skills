@@ -3,6 +3,8 @@
 All offline: the network is replaced by a fake `fetch(url) -> (status, body)`.
 The three counter-examples from issue #26 must fail: a login page answering 200,
 a same-name different-author work, and a real video about another product level.
+(The last one cannot be told apart by the script from metadata alone; it is stopped by requiring an
+accountable review record — see test_verify_resources_audit.py.)
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import verify_resources as vr  # noqa: E402
 
 TODAY = "2026-11-30"
+YT_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
 
 def yt(title="CMOS 波束成形芯片原理", channel="某某大学微波实验室"):
@@ -43,11 +46,17 @@ def make_fetch(routes: dict, default=(404, "")):
     return fetch
 
 
+def review(basis="字幕", note="02:10-04:30 讲通道内移相器与衰减器", **kw):
+    ev = {"basis": basis, "note": note, "reviewer": "search-agent", "reviewed_at": TODAY}
+    ev.update(kw)
+    return ev
+
+
 def cand(**kw):
     base = {"category": "video", "kind": "youtube", "ref": "dQw4w9WgXcQ",
             "claimed_title": "CMOS 波束成形芯片原理", "claimed_author": "某某大学微波实验室",
-            "learn": "看 02:10 起的内部组成", "locator": "02:10", "access": "海外平台",
-            "content_evidence": {"basis": "字幕", "note": "02:10-04:30 讲通道内移相器与衰减器"}}
+            "learn": "看 02:10 起的内部组成", "locator": "02:10", "access": "海外平台", "source_id": "S9",
+            "content_evidence": review()}
     base.update(kw)
     return base
 
@@ -58,10 +67,10 @@ def run(c, fetch):
 
 # ---------- 通过路径 ----------
 
-def test_youtube_with_matching_metadata_and_content_evidence_is_included():
+def test_youtube_with_matching_metadata_and_a_review_record_is_included():
     r = run(cand(published="2024-05-01"), make_fetch({"youtube.com/oembed": (200, yt())}))
     assert r["status"] == "included" and r["identity"] == "pass" and r["content"] == "pass"
-    assert r["url"] == "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    assert r["url"] == YT_URL and r["reviewed_by"] == "search-agent" and r["reviewed_at"] == TODAY
 
 
 def test_bilibili_publication_date_comes_from_the_platform():
@@ -73,7 +82,7 @@ def test_bilibili_publication_date_comes_from_the_platform():
 def test_paper_is_matched_by_doi_title_and_author():
     c = cand(category="scholar", kind="doi", ref="10.1109/JSSC.2021.123456",
              claimed_title="A 4-channel beamformer IC", claimed_author="Jane Smith", access="需机构权限",
-             locator="Fig. 3", content_evidence={"basis": "论文正文", "note": "Fig. 3 给出单通道框图"})
+             locator="Fig. 3", content_evidence=review("论文正文", "Fig. 3 给出单通道框图"))
     r = run(c, make_fetch({"api.crossref.org/works/": (200, crossref())}))
     assert r["status"] == "included" and r["published"] == "2021"
 
@@ -103,9 +112,10 @@ def test_real_video_about_another_product_level_is_rejected():
     assert r["status"] == "rejected" and "标题与候选不一致" in r["reject_reason"]
 
 
-def test_identity_ok_but_no_content_evidence_is_rejected_not_included():
+def test_identity_ok_but_no_review_record_is_rejected_not_included():
     r = run(cand(content_evidence=None), make_fetch({"youtube.com/oembed": (200, yt())}))
     assert r["status"] == "rejected" and r["identity"] == "pass" and r["content"] == "pending"
+    assert "审核记录" in r["reject_reason"]
 
 
 # ---------- 环境与反爬 ----------
@@ -149,10 +159,12 @@ def good_scope():
 
 
 def included_record(**kw):
-    r = {"id": "R1", "category": "video", "kind": "youtube", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    r = {"id": "R1", "category": "video", "kind": "youtube", "url": YT_URL,
          "title": "CMOS 波束成形芯片原理", "author": "某某大学微波实验室", "platform": "YouTube",
          "learn": "看内部组成", "locator": "02:10", "access": "海外平台", "published": "2024-05-01",
-         "verified_at": TODAY, "source_id": "S9", "identity": "pass", "content": "pass", "status": "included"}
+         "verified_at": TODAY, "source_id": "S9", "identity": "pass", "content": "pass",
+         "content_basis": "字幕：02:10-04:30 讲通道内移相器与衰减器", "reviewed_by": "search-agent",
+         "reviewed_at": TODAY, "status": "included"}
     r.update(kw)
     return r
 
@@ -161,19 +173,29 @@ def evidence(records, scope=None):
     return {"version": 1, "cutoff": TODAY, "scope": scope or good_scope(), "records": records}
 
 
-def html_with(sc_body: str, sources=("S9",)):
-    lis = "".join(f'<li id="{s}">〔{s}〕来源</li>' for s in sources)
-    return (f'<main id="report"><h2 id="sr">附录 C：直观认知资源</h2>{sc_body}'
+def row(url=YT_URL, cite="S9", label="视频"):
+    return f'<tr><td><a href="{url}">{label}</a>〔{cite}〕</td><td>平台</td></tr>'
+
+
+GAP = '<p class="note"><span class="gap">[DATA NEEDED: 未找到]</span></p>'
+
+
+def sc_body(video_rows=None, scholar=GAP, official=GAP):
+    rows = row() if video_rows is None else video_rows
+    return (f'<h3>C.1 视频与博主</h3><table><tbody>{rows}</tbody></table>'
+            f'<h3>C.2 学者与代表作</h3>{scholar}<h3>C.3 工艺图与官方资料</h3>{official}')
+
+
+def html_with(body: str = None, sources: "dict | None" = None, heading='<h2 id="sr">附录 C：直观认知资源</h2>'):
+    """A report fragment: appendix C as a reader's source writes it, then appendix B."""
+    sources = {"S9": f"〔S9〕某来源 {YT_URL}"} if sources is None else sources
+    lis = "".join(f'<li id="{k}">{v}</li>' for k, v in sources.items())
+    return (f'<main id="report">{heading}{sc_body() if body is None else body}'
             f'<h2 id="sb">附录 B</h2><ol class="sources">{lis}</ol></main>')
 
 
-SC_OK = ('<h3>C.1 视频与博主</h3><p><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">x</a>〔S9〕</p>'
-         '<h3>C.2 学者与代表作</h3><p><span class="gap">[DATA NEEDED: 未找到]</span></p>'
-         '<h3>C.3 工艺图与官方资料</h3><p><span class="gap">[DATA NEEDED: 未找到]</span></p>')
-
-
 def test_a_well_formed_evidence_list_passes():
-    assert vr.check_evidence(evidence([included_record()]), html_with(SC_OK)) == []
+    assert vr.check_evidence(evidence([included_record()]), html_with()) == []
 
 
 def test_included_record_missing_fields_or_not_passing_is_reported():
@@ -187,17 +209,16 @@ def test_scope_must_state_search_range_cutoff_and_gaps_for_every_category():
     scope["official"]["gaps"] = "无"
     errs = vr.check_evidence(evidence([], scope))
     assert any("scope.scholar：缺少 search_scope" in e for e in errs)
-    assert any("scope.official：gaps 必须是列表" in e for e in errs)
+    assert any("scope.official：gaps 必须是" in e for e in errs)
 
 
 def test_dangling_source_reference_is_reported():
-    errs = vr.check_evidence(evidence([included_record()]), html_with(SC_OK, sources=()))
+    errs = vr.check_evidence(evidence([included_record()]), html_with(sources={}))
     assert any("附录 B 里没有对应条目" in e for e in errs)
 
 
 def test_category_with_no_included_record_must_show_a_gap():
-    sc = SC_OK.replace('<span class="gap">[DATA NEEDED: 未找到]</span>', "没有", 1)
-    errs = vr.check_evidence(evidence([included_record()]), html_with(sc))
+    errs = vr.check_evidence(evidence([included_record()]), html_with(sc_body(scholar="<p>没有</p>")))
     assert any("C.2 学者与代表作：没有合格条目" in e for e in errs)
 
 
