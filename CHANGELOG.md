@@ -6,6 +6,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-01
+
+### Added
+- **jack-work 0.1.6 — `jc-basic-report` 0.1.5: 「产品形态与工艺流程」and appendix C 「直观认知资源」** (closes #26).
+  - 3.1 is expanded in place (outline V 0.0.3): the figure and a same-source table say what the product looks like, where it sits in the system or line, and what it works with. Diagram rules: list nodes first, solid = disclosed for the target, dashed = industry-typical, redraw rather than embed.
+  - New appendix C lists videos and creators, scholars and their works, and process figures and official material (prospectuses, patents, manuals). Every entry is verified, fail-closed: only entries whose identity and purpose both have evidence are written, and a category may honestly have none.
+  - `scripts/verify_resources.py` checks identity over the network (YouTube, Bilibili, Crossref, web pages, PDFs) and records an accountable review (who, when, which excerpt) for the purpose. It cannot judge whether the content supports the recommendation; it only requires a named reviewer.
+  - The build requires a passing `evidence.json` when the report has appendix C, and checks the report against it row by row (the real link target, the source number, the matching appendix B entry). Reports without appendix C build as before.
+  - New sample `sample-product-form` (a fictional company on the 幅相控制芯片 track) with real, verified resources and the full candidate run.
+
+### Fixed
+- **`jc-basic-report`: long `[DATA NEEDED]` markers were clipped at the page edge.** They now wrap in running text and stay on one line in table cells.
+- **`jc-basic-report` tests: header and footer assertions are no longer hard-coded to one company**, so `--report` works for any report.
+
+### Changed
+- The verifier was hardened after an independent Codex audit and real runs: outbound requests only go to public hosts, login pages are rejected even when title and keywords match, multi-author papers and PDF prospectuses are handled, rate limits and timeouts are retried, and proxy fake-IP environments work.
+
+---
+
 ## [0.2.12] - 2026-11-30
 
 ### Fixed
@@ -169,7 +188,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.12...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.13...HEAD
+[0.2.13]: https://github.com/anzchy/skills/compare/v0.2.12...v0.2.13
 [0.2.12]: https://github.com/anzchy/skills/compare/v0.2.11...v0.2.12
 [0.2.11]: https://github.com/anzchy/skills/compare/v0.2.10...v0.2.11
 [0.2.10]: https://github.com/anzchy/skills/compare/v0.2.9...v0.2.10
