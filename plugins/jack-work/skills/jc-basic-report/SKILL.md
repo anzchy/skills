@@ -1,6 +1,6 @@
 ---
 name: jc-basic-report
-description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.2 (投资要点、概念、公司概况与 BP 核验、产品与技术指标、市场与竞品、团队、经营、估值、风险、附录). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
+description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.3 (投资要点、概念、公司概况与 BP 核验、产品形态与技术指标、市场与竞品、团队、经营、估值、风险、附录含经验证的直观认知资源). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
 version: 0.1.4
 ---
 
@@ -14,7 +14,7 @@ version: 0.1.4
 
 | 路径 | 作用 |
 |---|---|
-| `references/outline.md` | 报告大纲与验收标准（V 0.0.2）。动笔前先读 |
+| `references/outline.md` | 报告大纲与验收标准（V 0.0.3）。动笔前先读 |
 | `references/design.md` | 版式规则与组件用法（从 Kami 精简），以及 Theme、Sheet 分页、Page chrome、目录页码、打印的规则 |
 | `references/charts.md` | 图表 JSON 规格与各 Theme 的图表色板 |
 | `references/docx.md` | 导出 docx：依赖、字体、样式与 CSS 的对应、页眉页码、排错 |
@@ -26,6 +26,7 @@ version: 0.1.4
 | `scripts/build.py` | 源文件 + 图表规格 + Settings → 单文件 HTML |
 | `scripts/settings.py` | Settings 的合并与校验规则（`SCHEMA`），由 build.py 调用 |
 | `scripts/chart.py` | Kami 图表生成器（MIT），由 build.py 调用 |
+| `scripts/verify_resources.py` | 附录 C 资源的联网验证（`verify`）与离线结构检查（`check`，build.py 也会调用）；产出并检查项目里的 `evidence.json` |
 | `scripts/docx/` | 报告 HTML → 可编辑 docx（pandoc + python-docx），含 LibreOffice 渲染与逐页对比工具 |
 | `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告 |
 
@@ -39,7 +40,7 @@ version: 0.1.4
 
 ### 2. 查公开资料（并行子代理）
 
-BP 只是一方说法，至少派两个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
+BP 只是一方说法，至少派三个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
 
 - **核验**：
   - 工商信息、历次股权变动。上市公司股东或合资方的公告（巨潮、上交所、深交所）是首要来源。
@@ -50,7 +51,33 @@ BP 只是一方说法，至少派两个子代理并行查证，要求每个事�
   - 第三方市场数据要写明口径。
   - 产品技术指标给出行业典型值和测试条件。
 
+- **产品形态与资源**（对应 3.1 和附录 C）：
+  - 产品形态：交付物与型号、可确认的内部组成、在系统或产线中的位置、与相邻设备怎么配合、典型场景。每个关系附来源页码；区分“目标型号已披露”与“行业典型”。
+  - 资源检索：按附录 C 三类（视频与博主、学者与代表作、招股书/专利/手册的工艺图）**实际检索**，产出候选清单，不得凭模型记忆写任何标题、账号、学者或论文。找不到就如实写缺口。流程见下文「资源验证」。
+
 子代理的结论是输入，不是事实。关键数字回查，矛盾之处写进报告。
+
+#### 资源验证（附录 C）
+
+附录 C 的原则是**失败即关闭**：身份和用途都有证据的条目才写进报告，其余一律剔除，没有“标注未验证也可写入”的口子。
+
+1. 子代理把**实际检索到**的候选写成 `candidates.json`：`cutoff`、`scope`（每类的 `search_scope` 检索范围、`cutoff` 截止日期、`gaps` 缺口列表）和 `candidates` 列表。每条候选含 `category`（video / scholar / official）、`kind`（youtube / bilibili / doi / page）、`ref`（视频 ID、BV 号、DOI 或网址）、`claimed_title`、`claimed_author`、`learn`（看点）、`locator`（时间点、图号或页码）、`access`（公开 / 需机构权限 / 海外平台），以及用途证据 `content_evidence`（`{"basis": "字幕|章节|页码", "note": "…"}`，或 page 类型的 `expect_terms` 关键词）。
+2. 联网核对身份：
+
+   ```bash
+   python3 <skill>/scripts/verify_resources.py verify candidates.json -o evidence.json
+   ```
+
+   - YouTube 走 oEmbed，B 站走公开 view 接口，论文走 Crossref，普通网页比对标题并排除软 404 与登录页。标题和作者须与候选一致，同名作者无法消歧就剔除。
+   - HTTP 200 不代表资源存在：下架视频、登录页都会返回 200，所以不以状态码为凭。
+   - 登录墙、地区限制、反爬（B 站常返回 412）、限流、超时一律记为 `unreachable`，**不当作通过**；有限次重试后，改用已验证的替代项或留缺口。
+   - 没有稳定接口时，可以人工核对公开原页面，但必须留下同样的证据字段（`content_evidence`）。
+   - 脚本只对“身份”给出自动结论；视频内容是否真的讲了推荐的那段，靠 `content_evidence` 里可定位的字幕、章节或页码，并由人复核。
+3. `evidence.json` 里 `status: included` 的条目才可写进报告；`rejected` 的留在项目里作工作底稿，报告里写 `[DATA NEEDED: …]`，只给“检索关键词 + 平台入口”，不写具体网址、视频 ID 或文献题录。
+4. 报告里每条资源带〔Sx〕来源编号，并在附录 B 有对应条目（`<li id="Sx">`）；网址只用规范持久形式（`bilibili.com/video/BV…`、`youtube.com/watch?v=…`、`doi.org/…`、交易所公告原文、专利公开号），禁止 `b23.tv` 短链、微信临时链接和搜索跳转链接。
+5. 构建时 `build.py` 离线检查 `evidence.json`：报告有附录 C 就必须有它；缺字段、状态不合格、来源编号悬空、没有合格条目却没写缺口，都会让构建失败并逐条列出原因。联网验证**不进 pytest 和构建**，所以报告可以离线重放。
+6. `evidence.json` 与 `candidates.json` 放在 `report.src.html` 旁，不得含 BP 原文、cookie、令牌、签名链接或私密联系方式；检索只用可公开的名称和信息。重建默认读已有的 `evidence.json`，只有重新跑 `verify` 才产生新记录。
+7. 发布日期、最近核验日期、报告截止日期分开显示（附录 C 表格里写前两项，截止日期写在各小节检索范围里）。
 
 ### 3. 写源文件
 
@@ -74,7 +101,7 @@ python3 <skill>/scripts/build.py report.src.html -o <公司>-项目基本信息�
 
 - 有未填占位符时构建失败并列出它们；`--draft` 只用于预览。
 - 构建会读取 Settings（见下文），合并后内联进报告。报告仍是单个自包含 HTML。
-- 构建成功后会输出 `GAP n` 和缺口清单，把它们并入附录 A「管理层访谈问题清单」。
+- 构建成功后会输出 `GAP n` 和缺口清单，把它们并入附录 A.1「管理层访谈」问题清单。
 - 打开报告时如果页面顶部出现警告框「Oversized table：……已单独成页、未截断；请拆成多张表。」，按提示拆表后重新构建。
 
 #### Settings
