@@ -29,7 +29,7 @@ version: 0.1.5
 | `scripts/track_check.py` | 赛道定位部分（产业链状态、候选池、Top 10、差距对照、赛道定位、国产替代空间）的构建期结构检查；build.py 会调用，也可单独跑 |
 | `scripts/verify_resources.py` | 附录 C 资源的联网验证（`verify`）与离线结构检查（`check`，build.py 也会调用）；产出并检查项目里的 `evidence.json` |
 | `scripts/docx/` | 报告 HTML → 可编辑 docx（pandoc + python-docx），含 LibreOffice 渲染与逐页对比工具 |
-| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告，`sample-edge` 放极端情形，`sample-product-form` 是虚构标的“示例幅相科技”的产品形态与附录 C 样例（含真实核验过的 `evidence.json` 和完整的 `candidates.json`） |
+| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告，`sample-edge` 放极端情形，`sample-product-form` 是虚构标的“示例幅相科技”的产品形态与附录 C 样例（含真实核验过的 `evidence.json` 和完整的 `candidates.json`），`sample-track-position` 是同一虚构标的的赛道定位样例（产业链状态、国内外候选池、国产替代空间；含来源核对结果 `sources.verified.json`、检索原始输出和核对脚本 `verify_sources.py`） |
 
 ## 流程
 
@@ -75,6 +75,9 @@ BP 只是一方说法，至少派四个子代理并行查证，要求每个事�
 | `gap-compare` | 4.5 | 两边测试条件不同则差距栏必须写“不可比”并标 `data-comparable="no"` |
 
 - **状态四档**（国内外同一尺度）：已量产供货 / 已送样/验证中 / 已披露研发 / 公开证据不足；“未突破”只有带明确检索范围（`data-scope`）和直接支撑来源（`data-src`）才能写。**“查不到”不等于“未突破”**。
+  - 什么算“已量产供货”的一手证据：年报、招股书或公告里写明批量交付，或厂商产品页明确标注的量产状态（如 In Production），**且能对应到具体型号和应用**。只有“大规模量产”的新闻标题、产线投产、公司总收入，或只有媒体转述的，不算：自述量产但无佐证的降级为“已送样/验证中”并注明（见样例里的康希通信）。
+  - 只有产品页、没有标注供货状态的（如样例里的 ADI、Axiro），写“公开证据不足”并写明缺什么，不要推断为量产或未量产。
+  - 来源要核对：`sample-track-position` 的做法是先让检索子代理给出来源与逐字引文，再用程序联网核对页面身份，并确认每条引文真的出现在页面里；找不到的引文一律不用。这只证明“原话在页面上”，不证明“据此写的结论成立”。
 - **一手证据**：附录 B 的来源条目用 `data-tier="primary|secondary|media"` 标档位（规格书、公告、招股书 > 券商、协会 > 媒体）；转载标 `data-origin="Sx"`，按原始来源计。“已量产供货”必须有至少一条一手来源，否则构建失败。档位是作者标注的，脚本只能检查标了没有、对不对得上，**原文是否真的支撑结论仍需人工回查来源**。
 - **时效**：每条状态带 `data-asof`（YYYY-MM），超过 18 个月须写“信息较旧，需访谈核实”；这要求 `<meta name="report-date">`。
 - **缺口计入附录 A**：不同的 `[DATA NEEDED]` 缺口数不得多于附录 A.1 的问题数。

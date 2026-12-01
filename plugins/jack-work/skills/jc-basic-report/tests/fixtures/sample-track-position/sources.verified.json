@@ -1,0 +1,1234 @@
+{
+ "verified_at": "2026-11-30",
+ "sources": [
+  {
+   "id": "T1",
+   "url": "https://www.analog.com/en/products/adar1000.html",
+   "claimed_title": "ADAR1000 Datasheet and Product Info | Analog Devices",
+   "page_title": "ADAR1000 Datasheet and Product Info | Analog Devices",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Analog Devices",
+   "verified_at": "2026-11-30",
+   "text_len": 11911,
+   "report_id": "S5"
+  },
+  {
+   "id": "T2",
+   "url": "https://www.analog.com/en/products/admv4801.html",
+   "claimed_title": "ADMV4801 Datasheet and Product Info | Analog Devices",
+   "page_title": "ADMV4801 Datasheet and Product Info | Analog Devices",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Analog Devices",
+   "verified_at": "2026-11-30",
+   "text_len": 5593,
+   "report_id": "S6"
+  },
+  {
+   "id": "T3",
+   "url": "https://www.anokiwave.com/products/awmf-0197/index.html",
+   "claimed_title": "AWMF-0197 | SATCOM Gen-2 K-Band Rx Beamformer IC",
+   "page_title": "AWMF-0197 | SATCOM Gen-2 K-Band Rx Beamformer IC",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Anokiwave (now Qorvo)",
+   "verified_at": "2026-11-30",
+   "text_len": 2678,
+   "report_id": "S2"
+  },
+  {
+   "id": "T4",
+   "url": "https://www.anokiwave.com/products/awmf-0241/index.html",
+   "claimed_title": "AWMF-0241 | SATCOM Next Gen Ku-Band Rx Beamformer IC",
+   "page_title": "AWMF-0241 | SATCOM Next Gen Ku-Band Rx Beamformer IC",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Anokiwave (now Qorvo)",
+   "verified_at": "2026-11-30",
+   "text_len": 2892,
+   "report_id": "S3"
+  },
+  {
+   "id": "T5",
+   "url": "https://www.anokiwave.com/media/press_releases/index.html",
+   "claimed_title": "Press Releases (Anokiwave)",
+   "page_title": "Press Releases | Anokiwave",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Anokiwave",
+   "verified_at": "2026-11-30",
+   "text_len": 35234,
+   "report_id": "S4"
+  },
+  {
+   "id": "T6",
+   "url": "https://p.qorvo.com/Qorvo-Anokiwave.html",
+   "claimed_title": "SATCOM SOLUTIONS (banner: Anokiwave is Now Qorvo)",
+   "page_title": "Anokiwave is Now Qorvo",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Qorvo",
+   "verified_at": "2026-11-30",
+   "text_len": 3452,
+   "report_id": null
+  },
+  {
+   "id": "T7",
+   "url": "https://www.axiro.com/en/products/phased-array-beamformers/f6521-8-channel-transmit-active-beamforming-ic-for-ku-band-satcom",
+   "claimed_title": "F6521 | 8-Channel Transmit Active Beamforming IC for Ku-Band SATCOM",
+   "page_title": "F6521 | 8-Channel Transmit Active Beamforming IC for Ku-Band SATCOM",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Axiro Semiconductor",
+   "verified_at": "2026-11-30",
+   "text_len": 7318,
+   "report_id": "S7"
+  },
+  {
+   "id": "T8",
+   "url": "https://www.axiro.com/en/about-us",
+   "claimed_title": "About Axiro: High-Performance RF & mmWave Innovators | Axiro",
+   "page_title": "About Axiro: High-Performance RF & mmWave Innovators | Axiro",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Axiro Semiconductor",
+   "verified_at": "2026-11-30",
+   "text_len": 21797,
+   "report_id": "S8"
+  },
+  {
+   "id": "T9",
+   "url": "https://www.sivers-semiconductors.com/wireless/stampede2731-2/",
+   "claimed_title": "STAMPEDE2731 - Sivers Semiconductors",
+   "page_title": "STAMPEDE2731 - Sivers Semiconductors",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "Sivers Semiconductors",
+   "verified_at": "2026-11-30",
+   "text_len": 3850,
+   "report_id": "S9"
+  },
+  {
+   "id": "T10",
+   "url": "https://www.prnewswire.com/news-releases/sivers-semiconductors-announces-new-broad-market-ka-band-satcom-beamforming-ics-and-antenna-panels-302689328.html",
+   "claimed_title": "Sivers Semiconductors Announces New Broad Market Ka-Band SATCOM Beamforming ICs and Antenna Panels",
+   "page_title": "Sivers Semiconductors Announces New Broad Market Ka-Band SATCOM Beamforming ICs and Antenna Panels",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": "2026-02-17",
+   "publisher": "Sivers Semiconductors (PR Newswire)",
+   "verified_at": "2026-11-30",
+   "text_len": 11142,
+   "report_id": "S10"
+  },
+  {
+   "id": "T11",
+   "url": "https://www.nxp.com/products/radio-frequency/5g-mmwave/evaluation-kit-for-the-mmw9002kc-28-ghz-analog-beamforming-integrated-circuit:OM17077_W9002KC",
+   "claimed_title": "Evaluation Kit for the MMW9002KC 28 GHz Analog Beamforming Integrated Circuit",
+   "page_title": "",
+   "state": "fail",
+   "title_ok": false,
+   "note": "HTTP 404",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "NXP Semiconductors",
+   "verified_at": "2026-11-30",
+   "text_len": 0,
+   "report_id": null
+  },
+  {
+   "id": "T12",
+   "url": "https://www.microwavejournal.com/articles/33357-comprehensive-survey-of-commercial-mmwave-phased-array-companies",
+   "claimed_title": "Comprehensive Survey of Commercial mmWave Phased Array Companies",
+   "page_title": "Comprehensive Survey of Commercial mmWave Phased Array Companies | 2020-01-15 | Microwave Journal",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "media",
+   "origin": null,
+   "date": "2020-01-15",
+   "publisher": "Microwave Journal (Pat Hindle)",
+   "verified_at": "2026-11-30",
+   "text_len": 25109,
+   "report_id": null
+  },
+  {
+   "id": "T13",
+   "url": "http://xinpi.zqrb.cn/pdf/SZ/001270/2026/0417/6eff94a60772188f86f56e5dd132ac4d.pdf",
+   "claimed_title": "浙江铖昌科技股份有限公司2025 年年度报告全文",
+   "page_title": "（PDF 封面）",
+   "state": "pass",
+   "title_ok": true,
+   "note": "pdftotext 取文，封面标题比对 [pdf]",
+   "tier": "primary",
+   "origin": null,
+   "date": "2026-04-17",
+   "publisher": "浙江铖昌科技股份有限公司(深交所公告,证券日报镜像)",
+   "verified_at": "2026-11-30",
+   "text_len": 168243,
+   "report_id": "S11"
+  },
+  {
+   "id": "T14",
+   "url": "https://stockmc.xueqiu.com/202604/688270_20260423_RC6X.pdf",
+   "claimed_title": "浙江臻镭科技股份有限公司2025 年年度报告",
+   "page_title": "（PDF 封面）",
+   "state": "pass",
+   "title_ok": true,
+   "note": "pdftotext 取文，封面标题比对 [pdf]",
+   "tier": "primary",
+   "origin": null,
+   "date": "2026-04-23",
+   "publisher": "浙江臻镭科技股份有限公司(上交所公告,雪球镜像)",
+   "verified_at": "2026-11-30",
+   "text_len": 182114,
+   "report_id": "S12"
+  },
+  {
+   "id": "T15",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225090341.PDF",
+   "claimed_title": "南京国博电子股份有限公司2025 年年度报告摘要",
+   "page_title": "（PDF 封面）",
+   "state": "pass",
+   "title_ok": true,
+   "note": "pdftotext 取文，封面标题比对 [pdf]",
+   "tier": "primary",
+   "origin": null,
+   "date": "2026-04-10",
+   "publisher": "南京国博电子股份有限公司(巨潮资讯)",
+   "verified_at": "2026-11-30",
+   "text_len": 10578,
+   "report_id": "S13"
+  },
+  {
+   "id": "T16",
+   "url": "http://www.archiwave.com/product/m134c148",
+   "claimed_title": "卫通波束赋形—上海安其威微电子科技有限公司,安其威微电子,安其威",
+   "page_title": "卫通波束赋形—上海安其威微电子科技有限公司,安其威微电子,安其威",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "上海安其威微电子科技有限公司",
+   "verified_at": "2026-11-30",
+   "text_len": 1381,
+   "report_id": "S14"
+  },
+  {
+   "id": "T17",
+   "url": "https://www.archiwave.com/AboutUs.html",
+   "claimed_title": "公司简介 —上海安其威微电子科技有限公司,安其威微电子,安其威",
+   "page_title": "公司简介 —上海安其威微电子科技有限公司,安其威微电子,安其威",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "上海安其威微电子科技有限公司",
+   "verified_at": "2026-11-30",
+   "text_len": 1922,
+   "report_id": "S15"
+  },
+  {
+   "id": "T18",
+   "url": "https://www.jiemian.com/article/15111966.html",
+   "claimed_title": "卫星互联网射频芯片公司盘点：相控阵 T/R、射频收发、射频前端、星上载荷四类玩家",
+   "page_title": "卫星互联网射频芯片公司盘点：相控阵 T/R、射频收发、射频前端、星上载荷四类玩家|界面新闻",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "media",
+   "origin": null,
+   "date": "2026-09-18",
+   "publisher": "界面新闻(有连云频道)",
+   "verified_at": "2026-11-30",
+   "text_len": 6473,
+   "report_id": null
+  },
+  {
+   "id": "T19",
+   "url": "https://www.163.com/dy/article/LABI0UV50534A4SC.html",
+   "claimed_title": "康希通信布局Ka/Ku频段毫米波相控阵T/R芯片，切入商业航天与卫星互联网",
+   "page_title": "康希通信布局Ka/Ku频段毫米波相控阵T/R芯片，切入商业航天与卫星互联网|千帆_网易订阅",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "media",
+   "origin": null,
+   "date": "2026-10-28",
+   "publisher": "界面新闻(网易号转载页)",
+   "verified_at": "2026-11-30",
+   "text_len": 8204,
+   "report_id": null
+  },
+  {
+   "id": "T20",
+   "url": "https://www.sohu.com/a/1091113484_223785",
+   "claimed_title": "商业航天卫星互联网全景：从制造到终端，产业链四大环节拆解",
+   "page_title": "商业航天卫星互联网全景：从制造到终端，产业链四大环节拆解_芯片",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "media",
+   "origin": null,
+   "date": "2026-10-22",
+   "publisher": "有连云(搜狐号)",
+   "verified_at": "2026-11-30",
+   "text_len": 1994,
+   "report_id": "S16"
+  },
+  {
+   "id": "T21",
+   "url": "https://www.163.com/dy/article/LCDUM1G40534A4SC.html",
+   "claimed_title": "给相控阵T/R芯片算一笔账：卫星产业链里，价值量占多少？",
+   "page_title": "给相控阵T/R芯片算一笔账：卫星产业链里，价值量占多少？|天线|波束|射频_网易订阅",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "media",
+   "origin": null,
+   "date": "2026-11-23",
+   "publisher": "界面新闻(网易号转载页)",
+   "verified_at": "2026-11-30",
+   "text_len": 8284,
+   "report_id": "S17"
+  },
+  {
+   "id": "T22",
+   "url": "https://pdf.dfcfw.com/pdf/H3_AP202603091820421052_1.pdf?1773086116000.pdf=",
+   "claimed_title": "2025年中国相控阵T/R芯片行业概览——开启军民两用新生态(精华版)",
+   "page_title": "（PDF 封面）",
+   "state": "pass",
+   "title_ok": true,
+   "note": "pdftotext 取文，封面标题比对 [pdf]",
+   "tier": "secondary",
+   "origin": null,
+   "date": "2025-12",
+   "publisher": "头豹研究院(LeadLeo)",
+   "verified_at": "2026-11-30",
+   "text_len": 9622,
+   "report_id": "S18"
+  },
+  {
+   "id": "T23",
+   "url": "https://www.strategicmarketresearch.com/market-report/phased-array-beamforming-ics-market",
+   "claimed_title": "Phased Array Beamforming ICs Market Report, Industry and Market Size & Revenue, Share, Forecast 2024–2030",
+   "page_title": "Phased Array Beamforming ICs Market Report, Industry and Market Size & Revenue, Share, Forecast 2024–2030",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "secondary",
+   "origin": null,
+   "date": "2026-02",
+   "publisher": "Strategic Market Research",
+   "verified_at": "2026-11-30",
+   "text_len": 26748,
+   "report_id": "S19"
+  },
+  {
+   "id": "T24",
+   "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278725000039/stmicroelectronicsandspace.htm",
+   "claimed_title": "STMicroelectronics and SpaceX celebrate a decade-long partnership (Form 6-K exhibit)",
+   "page_title": "",
+   "state": "unreachable",
+   "title_ok": false,
+   "note": "HTTP 403（风控、限流或权限限制，无法核对）",
+   "tier": "primary",
+   "origin": null,
+   "date": "2025-12-15",
+   "publisher": "STMicroelectronics N.V. via SEC EDGAR",
+   "verified_at": "2026-11-30",
+   "text_len": 0,
+   "report_id": null
+  },
+  {
+   "id": "T25",
+   "url": "https://www.sanan-ic.com/gaasfoundry",
+   "claimed_title": "砷化镓射频代工-三安集成",
+   "page_title": "砷化镓射频代工-三安集成",
+   "state": "pass",
+   "title_ok": true,
+   "note": "HTTP 200 + 标题比对 + 可见文字",
+   "tier": "primary",
+   "origin": null,
+   "date": null,
+   "publisher": "厦门三安集成电路有限公司",
+   "verified_at": "2026-11-30",
+   "text_len": 1538,
+   "report_id": "S20"
+  }
+ ],
+ "quotes": [
+  {
+   "kind": "claim",
+   "ref": "Anokiwave AWMF-0197 产品页标注供货状态为 In Production。",
+   "src": [
+    "T3"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "In Production"
+  },
+  {
+   "kind": "claim",
+   "ref": "Anokiwave AWMF-0241 产品页供货状态仅为 Preview。",
+   "src": [
+    "T4"
+   ],
+   "found_in": [
+    "T4"
+   ],
+   "found": true,
+   "quote": "Preview"
+  },
+  {
+   "kind": "claim",
+   "ref": "Anokiwave 新闻页标题称 Gen-2 Ku 与 K/Ka 硅基波束成形 IC 在 GLOBALFOUNDRIES",
+   "src": [
+    "T5"
+   ],
+   "found_in": [
+    "T5"
+   ],
+   "found": true,
+   "quote": "Anokiwave Gen-2 Ku and K/Ka-Band Silicon Beamformer ICs in Large Scale Production at GLOBALFOUNDRIES"
+  },
+  {
+   "kind": "claim",
+   "ref": "Qorvo 宣布收购 Anokiwave(2024-01-31 新闻标题)。",
+   "src": [
+    "T5"
+   ],
+   "found_in": [
+    "T5"
+   ],
+   "found": true,
+   "quote": "Qorvo® to Acquire Anokiwave"
+  },
+  {
+   "kind": "claim",
+   "ref": "Qorvo 页面横幅称 Anokiwave 现为 Qorvo。",
+   "src": [
+    "T6"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "Anokiwave is Now Qorvo"
+  },
+  {
+   "kind": "claim",
+   "ref": "Axiro 称其网站所列产品均购自 Renesas。",
+   "src": [
+    "T8"
+   ],
+   "found_in": [
+    "T8"
+   ],
+   "found": true,
+   "quote": "All the products listed on Axiro's website have been acquired from Renesas."
+  },
+  {
+   "kind": "claim",
+   "ref": "Sivers 于 2026-02-17 宣布 Cloudchaser 波束成形芯片组 general availabil",
+   "src": [
+    "T10"
+   ],
+   "found_in": [
+    "T10"
+   ],
+   "found": true,
+   "quote": "today announced general availability of its Cloudchaser beamforming chipset"
+  },
+  {
+   "kind": "claim",
+   "ref": "NXP MMW9002KC 评估板页标注 No Longer Manufactured。",
+   "src": [
+    "T11"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "No Longer Manufactured"
+  },
+  {
+   "kind": "claim",
+   "ref": "铖昌科技年报称卫星通信 T/R 芯片新产品已按计划批量交付(客户、型号未披露)。",
+   "src": [
+    "T13"
+   ],
+   "found_in": [
+    "T13"
+   ],
+   "found": true,
+   "quote": "目前这些产品已在依据客户需求备货并按计划批量交付"
+  },
+  {
+   "kind": "claim",
+   "ref": "铖昌科技的幅相控制类芯片采用 GaAs 与硅基两种工艺。",
+   "src": [
+    "T13"
+   ],
+   "found_in": [
+    "T13"
+   ],
+   "found": true,
+   "quote": "对于幅相控制类芯片，公司研制的产品采用 GaAs 和硅基两种工艺"
+  },
+  {
+   "kind": "claim",
+   "ref": "铖昌科技的晶圆流片采用代工模式,版图为自主设计。",
+   "src": [
+    "T13"
+   ],
+   "found_in": [
+    "T13"
+   ],
+   "found": true,
+   "quote": "公司将自主研发设计的集成电路版图交由晶圆流片厂进行晶圆流片"
+  },
+  {
+   "kind": "claim",
+   "ref": "铖昌科技实际控制人刘建伟现任和而泰董事长、总裁。",
+   "src": [
+    "T13"
+   ],
+   "found_in": [
+    "T13"
+   ],
+   "found": true,
+   "quote": "现任和而泰董事长、总裁、董事会战略委员会召集人"
+  },
+  {
+   "kind": "claim",
+   "ref": "铖昌科技 2025-04-24 起被实施退市风险警示。",
+   "src": [
+    "T13"
+   ],
+   "found_in": [
+    "T13"
+   ],
+   "found": true,
+   "quote": "2025 年 4 月 24 日起被实施退市风险警示"
+  },
+  {
+   "kind": "claim",
+   "ref": "臻镭科技为 Fabless 模式。",
+   "src": [
+    "T14"
+   ],
+   "found_in": [
+    "T14"
+   ],
+   "found": true,
+   "quote": "自成立以来公司经营模式均为行业里的 Fabless 模式"
+  },
+  {
+   "kind": "claim",
+   "ref": "国博电子称自己是国内能批量提供有源相控阵 T/R 组件的领先企业。",
+   "src": [
+    "T15"
+   ],
+   "found_in": [
+    "T15"
+   ],
+   "found": true,
+   "quote": "是目前国内能够批量提供有源相控阵 T/R 组件及系列化射频集成电路产品的领先企业"
+  },
+  {
+   "kind": "claim",
+   "ref": "国博电子 T/R 组件和射频模块领域采用 IDM 模式,射频芯片采用 Fabless。",
+   "src": [
+    "T15"
+   ],
+   "found_in": [
+    "T15"
+   ],
+   "found": true,
+   "quote": "公司采取 IDM"
+  },
+  {
+   "kind": "claim",
+   "ref": "媒体称康希通信 Ku 频段 TDD 产品已进入千帆地面终端供应链并进入可量产交付阶段(无一手佐证)。",
+   "src": [
+    "T20"
+   ],
+   "found_in": [
+    "T20"
+   ],
+   "found": true,
+   "quote": "Ku频段TDD产品已进入千帆星座地面终端供应链并进入可量产交付阶段"
+  },
+  {
+   "kind": "claim",
+   "ref": "同一批媒体称康希通信 Ku 产品暂未形成规模化收入。",
+   "src": [
+    "T21"
+   ],
+   "found_in": [
+    "T21"
+   ],
+   "found": true,
+   "quote": "暂未形成规模化收入"
+  },
+  {
+   "kind": "claim",
+   "ref": "头豹称国内具备 T/R 芯片研制与量产能力的主体仍以军工集团下属科研院所为主。",
+   "src": [
+    "T22"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "国内具备微波毫米波相控阵T/R芯片研制与量产能力的主体，仍以军工集团下属科研院所为主"
+  },
+  {
+   "kind": "claim",
+   "ref": "Starlink 日产终端超 2 万台(ST 自述)。",
+   "src": [
+    "T24"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "Today, Starlink produces over 20,000 terminals per day for shipment to customers in more than 150 countries."
+  },
+  {
+   "kind": "claim",
+   "ref": "2020 年综述称 Kymeta 天线无需有源移相器或放大器。",
+   "src": [
+    "T12"
+   ],
+   "found_in": [
+    "T12"
+   ],
+   "found": true,
+   "quote": "The antenna does not require active phase shifters or amplifiers"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADAR1000 频段/通道数",
+   "src": [
+    "T1"
+   ],
+   "found_in": [
+    "T1"
+   ],
+   "found": true,
+   "quote": "8 GHz to 16 GHz, 4-Channel, X Band and Ku Band Beamformer"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADAR1000 移相分辨率",
+   "src": [
+    "T1"
+   ],
+   "found_in": [
+    "T1"
+   ],
+   "found": true,
+   "quote": "2.8° phase resolution"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADAR1000 增益调节范围",
+   "src": [
+    "T1"
+   ],
+   "found_in": [
+    "T1"
+   ],
+   "found": true,
+   "quote": "≥31 dB gain adjustment range"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADAR1000 封装",
+   "src": [
+    "T1"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "88-terminal, 7 mm × 7 mm, LGA package"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADMV4801 频段/通道数",
+   "src": [
+    "T2"
+   ],
+   "found_in": [
+    "T2"
+   ],
+   "found": true,
+   "quote": "24 GHz to 29.5 GHz Transmitter/Receiver, Single Polarization Beamformer"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADMV4801 移相位数",
+   "src": [
+    "T2"
+   ],
+   "found_in": [
+    "T2"
+   ],
+   "found": true,
+   "quote": "High resolution, 6-bit vector modulators for phase control"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADMV4801 增益控制",
+   "src": [
+    "T2"
+   ],
+   "found_in": [
+    "T2"
+   ],
+   "found": true,
+   "quote": "High resolution, 6-bit and 5-bit DVGAs for amplitude control"
+  },
+  {
+   "kind": "spec",
+   "ref": "Analog Devices ADMV4801 封装",
+   "src": [
+    "T2"
+   ],
+   "found_in": [
+    "T2"
+   ],
+   "found": true,
+   "quote": "72-lead, 10 mm × 10 mm, microwave LGA package"
+  },
+  {
+   "kind": "spec",
+   "ref": "Qorvo (Anokiwave) AWMF-0197 频段",
+   "src": [
+    "T3"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "17.7 to 21.2 GHz operation"
+  },
+  {
+   "kind": "spec",
+   "ref": "Qorvo (Anokiwave) AWMF-0197 通道数",
+   "src": [
+    "T3"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "Supports 4 dual pol radiating elements"
+  },
+  {
+   "kind": "spec",
+   "ref": "Qorvo (Anokiwave) AWMF-0197 移相/增益位数",
+   "src": [
+    "T3"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "6-bit phase control/5 bit gain control"
+  },
+  {
+   "kind": "spec",
+   "ref": "Qorvo (Anokiwave) AWMF-0197 封装",
+   "src": [
+    "T3"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "packaged in a WLCSP (Wafer Level Chip Scale Package)"
+  },
+  {
+   "kind": "spec",
+   "ref": "Qorvo (Anokiwave) AWMF-0241 频段",
+   "src": [
+    "T4"
+   ],
+   "found_in": [
+    "T4"
+   ],
+   "found": true,
+   "quote": "13.75 to 14.5 GHz operation"
+  },
+  {
+   "kind": "spec",
+   "ref": "Qorvo (Anokiwave) AWMF-0241 移相/增益位数",
+   "src": [
+    "T4"
+   ],
+   "found_in": [
+    "T4"
+   ],
+   "found": true,
+   "quote": "6-bit phase control/6-bit gain control"
+  },
+  {
+   "kind": "spec",
+   "ref": "Axiro (ex-Renesas) F6521 频段",
+   "src": [
+    "T7"
+   ],
+   "found_in": [
+    "T7"
+   ],
+   "found": true,
+   "quote": "13.75–14.5 GHz operation"
+  },
+  {
+   "kind": "spec",
+   "ref": "Axiro (ex-Renesas) F6521 移相",
+   "src": [
+    "T7"
+   ],
+   "found_in": [
+    "T7"
+   ],
+   "found": true,
+   "quote": "360° phase control with 6-bit resolution"
+  },
+  {
+   "kind": "spec",
+   "ref": "Axiro (ex-Renesas) F6521 增益控制范围",
+   "src": [
+    "T7"
+   ],
+   "found_in": [
+    "T7"
+   ],
+   "found": true,
+   "quote": "25dB gain control with 0.2dB minimum step"
+  },
+  {
+   "kind": "spec",
+   "ref": "Axiro (ex-Renesas) F6521 封装",
+   "src": [
+    "T7"
+   ],
+   "found_in": [
+    "T7"
+   ],
+   "found": true,
+   "quote": "3.8 × 4.6 × 0.9mm 62-pin FCCSP package"
+  },
+  {
+   "kind": "spec",
+   "ref": "Sivers Semiconductors STAMPEDE2731 频段",
+   "src": [
+    "T9"
+   ],
+   "found_in": [
+    "T9"
+   ],
+   "found": true,
+   "quote": "Ka band Tx beamforming front end IC operating from 27.5 GHz to 31 GHz"
+  },
+  {
+   "kind": "spec",
+   "ref": "Sivers Semiconductors STAMPEDE2731 通道数",
+   "src": [
+    "T9"
+   ],
+   "found_in": [
+    "T9"
+   ],
+   "found": true,
+   "quote": "8 channels supporting dual polarisation (4 channels per pol)"
+  },
+  {
+   "kind": "spec",
+   "ref": "Sivers Semiconductors STAMPEDE2731 移相位数",
+   "src": [
+    "T9"
+   ],
+   "found_in": [
+    "T9"
+   ],
+   "found": true,
+   "quote": "6-bit full-360° Phase Shifting"
+  },
+  {
+   "kind": "spec",
+   "ref": "Sivers Semiconductors STAMPEDE2731 封装",
+   "src": [
+    "T9"
+   ],
+   "found_in": [
+    "T9"
+   ],
+   "found": true,
+   "quote": "Chip-Scale Package compatible with low-cost PCB manufacturing"
+  },
+  {
+   "kind": "spec",
+   "ref": "NXP MMW9002KC 频段/通道数",
+   "src": [
+    "T11"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "4-channel highly integrated analog beamforming IC"
+  },
+  {
+   "kind": "spec",
+   "ref": "NXP MMW9002KC 接收增益",
+   "src": [
+    "T11"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "Rx gain: 25 dB"
+  },
+  {
+   "kind": "spec",
+   "ref": "NXP MMW9002KC 封装",
+   "src": [
+    "T11"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "Compact WLCSP leadless package: 4.39 mm × 3.59 mm × 0.5 mm"
+  },
+  {
+   "kind": "spec",
+   "ref": "上海安其威微电子 ARW97521 通道数/频段",
+   "src": [
+    "T16"
+   ],
+   "found_in": [
+    "T16"
+   ],
+   "found": true,
+   "quote": "Ku波段四通道收发"
+  },
+  {
+   "kind": "spec",
+   "ref": "上海安其威微电子 ARW95731 通道数/频段",
+   "src": [
+    "T16"
+   ],
+   "found_in": [
+    "T16"
+   ],
+   "found": true,
+   "quote": "Ka波段八通道发射"
+  },
+  {
+   "kind": "spec",
+   "ref": "上海安其威微电子 ARW95731 封装",
+   "src": [
+    "T16"
+   ],
+   "found_in": [
+    "T16"
+   ],
+   "found": true,
+   "quote": "FCBGA 6.1mmX4.9mm"
+  },
+  {
+   "kind": "spec",
+   "ref": "浙江臻镭科技 CX1620DFN 通道/波束数(数字波束成形器,非模拟幅相芯片)",
+   "src": [
+    "T14"
+   ],
+   "found_in": [
+    "T14"
+   ],
+   "found": true,
+   "quote": "公司定型了窄带波束成型器 CX1620DFN，可实现128 通道 128 波束"
+  },
+  {
+   "kind": "chain",
+   "ref": "晶圆代工与工艺(GaAs/GaN/SiGe/CMOS/RF-SOI/BiCMOS)/domestic",
+   "src": [
+    "T25",
+    "T13",
+    "T14"
+   ],
+   "found_in": [
+    "T25"
+   ],
+   "found": true,
+   "quote": "三安基于砷化镓开发HBT和pHEMT工艺平台"
+  },
+  {
+   "kind": "chain",
+   "ref": "晶圆代工与工艺(GaAs/GaN/SiGe/CMOS/RF-SOI/BiCMOS)/foreign",
+   "src": [
+    "T5",
+    "T24",
+    "T9"
+   ],
+   "found_in": [
+    "T5"
+   ],
+   "found": true,
+   "quote": "Anokiwave Gen-2 Ku and K/Ka-Band Silicon Beamformer ICs in Large Scale Production at GLOBALFOUNDRIES"
+  },
+  {
+   "kind": "chain",
+   "ref": "芯片设计(幅相控制/模拟波束成形)/domestic",
+   "src": [
+    "T13",
+    "T19",
+    "T16"
+   ],
+   "found_in": [
+    "T13"
+   ],
+   "found": true,
+   "quote": "目前这些产品已在依据客户需求备货并按计划批量交付"
+  },
+  {
+   "kind": "chain",
+   "ref": "芯片设计(幅相控制/模拟波束成形)/foreign",
+   "src": [
+    "T3",
+    "T10",
+    "T1",
+    "T7",
+    "T11"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "In Production"
+  },
+  {
+   "kind": "chain",
+   "ref": "封装测试/domestic",
+   "src": [
+    "T14"
+   ],
+   "found_in": [
+    "T14"
+   ],
+   "found": true,
+   "quote": "通过向供应商采购晶圆和封装加工服务来代工完成生产"
+  },
+  {
+   "kind": "chain",
+   "ref": "封装测试/foreign",
+   "src": [
+    "T3",
+    "T4"
+   ],
+   "found_in": [
+    "T3"
+   ],
+   "found": true,
+   "quote": "packaged in a WLCSP (Wafer Level Chip Scale Package)"
+  },
+  {
+   "kind": "chain",
+   "ref": "T/R 组件/模块/domestic",
+   "src": [
+    "T15",
+    "T14",
+    "T18"
+   ],
+   "found_in": [
+    "T15"
+   ],
+   "found": true,
+   "quote": "是目前国内能够批量提供有源相控阵 T/R 组件及系列化射频集成电路产品的领先企业"
+  },
+  {
+   "kind": "chain",
+   "ref": "T/R 组件/模块/foreign",
+   "src": [
+    "T10",
+    "T12"
+   ],
+   "found_in": [
+    "T10"
+   ],
+   "found": true,
+   "quote": "Maverick antenna-array panels"
+  },
+  {
+   "kind": "chain",
+   "ref": "天线阵面/domestic",
+   "src": [
+    "T20"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "终端天线模块"
+  },
+  {
+   "kind": "chain",
+   "ref": "天线阵面/foreign",
+   "src": [
+    "T24",
+    "T10"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "The Starlink user terminal is the first and only consumer electronics phased array antenna"
+  },
+  {
+   "kind": "chain",
+   "ref": "终端或地面站/domestic",
+   "src": [
+    "T20"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "千帆星座的地面终端即主要采用Ku频段TDD方案"
+  },
+  {
+   "kind": "chain",
+   "ref": "终端或地面站/foreign",
+   "src": [
+    "T24"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "Today, Starlink produces over 20,000 terminals per day for shipment to customers in more than 150 countries."
+  },
+  {
+   "kind": "market",
+   "ref": "中国相控阵 T/R 芯片行业市场规模",
+   "src": [
+    "T22"
+   ],
+   "found_in": [
+    "T22"
+   ],
+   "found": true,
+   "quote": "2024年中国相控阵T/R芯片行业市场规模为22.9亿元，同比增长24.5%"
+  },
+  {
+   "kind": "market",
+   "ref": "中国相控阵 T/R 芯片行业市场规模预测",
+   "src": [
+    "T22"
+   ],
+   "found_in": [
+    "T22"
+   ],
+   "found": true,
+   "quote": "预计2030年中国相控阵T/R芯片行业市场规模将达到44.9亿元"
+  },
+  {
+   "kind": "market",
+   "ref": "全球相控阵波束成形 IC 市场规模",
+   "src": [
+    "T23"
+   ],
+   "found_in": [
+    "T23"
+   ],
+   "found": true,
+   "quote": "the global market for phased array beamforming ICs is estimated to be worth USD 1.64 billion"
+  },
+  {
+   "kind": "market",
+   "ref": "全球相控阵波束成形 IC 市场规模预测",
+   "src": [
+    "T23"
+   ],
+   "found_in": [
+    "T23"
+   ],
+   "found": true,
+   "quote": "the market is projected to expand to USD 4.08 billion by 2030"
+  },
+  {
+   "kind": "market",
+   "ref": "Starlink 终端日产量",
+   "src": [
+    "T24"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "Today, Starlink produces over 20,000 terminals per day for shipment to customers in more than 150 countries."
+  },
+  {
+   "kind": "market",
+   "ref": "ST 向 SpaceX 交付芯片速率(含全部类型 RF/天线芯片,非仅波束成形)",
+   "src": [
+    "T24"
+   ],
+   "found_in": [],
+   "found": false,
+   "quote": "a delivery run rate of over 5 million chips per day"
+  },
+  {
+   "kind": "market",
+   "ref": "单台平板相控阵终端 T/R 芯片用量",
+   "src": [
+    "T21"
+   ],
+   "found_in": [
+    "T21"
+   ],
+   "found": true,
+   "quote": "单台平板式相控阵终端的 T/R 芯片用量大致处于 200 至 400 颗区间"
+  },
+  {
+   "kind": "market",
+   "ref": "T/R 芯片占相控阵天线成本比重",
+   "src": [
+    "T21"
+   ],
+   "found_in": [
+    "T21"
+   ],
+   "found": true,
+   "quote": "T/R 芯片在相控阵天线中的成本占比通常达到 40%-50%"
+  }
+ ]
+}

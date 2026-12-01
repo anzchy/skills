@@ -191,11 +191,16 @@ def test_a_long_gap_marker_in_running_text_wraps_instead_of_running_off_the_shee
         assert g["lines"] >= 2, "and it wraps onto more than one line"
 
 
-def test_a_gap_inside_a_table_cell_stays_on_one_line(context, pf_report):
+def test_a_gap_inside_a_table_cell_wraps_and_never_widens_the_table_past_the_sheet(context, pf_report):
+    """A sentence-long gap in a cell used to stay on one line (nowrap) and push later columns off the page."""
     page = open_report(context, pf_report)
-    got = page.evaluate("""() => [...document.querySelectorAll('#report td .gap')].map(
-        g => getComputedStyle(g).whiteSpace)""")
-    assert got and set(got) == {"nowrap"}, got
+    got = page.evaluate("""() => ({
+        gaps: [...document.querySelectorAll('#report td .gap')].map(g => getComputedStyle(g).whiteSpace),
+        overflow: [...document.querySelectorAll('#report table')].map(t => {
+            const body = t.closest('.sheet-body').getBoundingClientRect();
+            return t.getBoundingClientRect().right - body.right; })})""")
+    assert got["gaps"] and "nowrap" not in set(got["gaps"]), got["gaps"]
+    assert all(o <= 1 for o in got["overflow"]), got["overflow"]
 
 
 @pytest.mark.parametrize("theme", ALL_THEMES)

@@ -127,8 +127,12 @@ TRANSFORM = r"""
   });
 
   // 8. record per-table kind and column widths (same order pandoc will emit)
+  // data-kind on the report's own tables (chain, pool, top, ...) names what the table means for build-time checks;
+  // it is not a Word layout kind, so those tables lay out by their CSS class like any other data table.
+  const semantic = new Set(['chain', 'pool', 'pool-follow', 'top', 'gap-compare', 'position', 'substitution']);
   const tables = q('table').map(t => {
-    const kind = t.dataset.kind || (t.classList.contains('financial') ? 'financial'
+    const own = t.dataset.kind && !semantic.has(t.dataset.kind) ? t.dataset.kind : '';
+    const kind = own || (t.classList.contains('financial') ? 'financial'
                : t.classList.contains('spec') ? 'spec' : 'compact');
     const first = t.querySelector('tr');
     const widths = first ? [...first.children].map(c => {

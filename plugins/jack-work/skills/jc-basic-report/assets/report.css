@@ -343,11 +343,11 @@
   p { text-indent: 2em; }
   .note, .verdict-lead, .callout p, td p { text-indent: 0; }
   .note { font-size: 9pt; color: var(--stone); line-height: 1.45; margin-top: -2pt; }
-  /* Gap text can be long (missing item + suggested search keywords), so in running text it wraps and the wash
-     follows each line; in table cells it stays on one line so a short marker never breaks a narrow column. */
+  /* Gap text can be long (the missing item, search keywords, why it is missing), so it always wraps and the wash
+     follows each line. It used to stay on one line inside table cells; a sentence-long gap in a cell then forced
+     the whole table wider than the Sheet and pushed later columns off the page (found on the track-position sample). */
   .gap { background: var(--wash); color: var(--olive); font-size: 8.5pt; padding: 0 4pt; border-radius: 2pt;
          -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  td .gap, th .gap { white-space: nowrap; }
   a { color: var(--brand); text-decoration: none; }
   .toc { background: var(--ivory); border-radius: 4pt; padding: 10pt 14pt; margin: 0 0 6pt; }
   .toc-title { font-size: 9pt; color: var(--brand); letter-spacing: 1.5pt; font-weight: 500; margin-bottom: 4pt; }
