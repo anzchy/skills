@@ -1,6 +1,6 @@
 ---
 name: jc-basic-report
-description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.2 (投资要点、概念、公司概况与 BP 核验、产品与技术指标、市场与竞品、团队、经营、估值、风险、附录). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
+description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.3 (投资要点、概念、公司概况与 BP 核验、产品形态与技术指标、市场与竞品、团队、经营、估值、风险、附录含经验证的直观认知资源). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
 version: 0.1.4
 ---
 
@@ -14,7 +14,7 @@ version: 0.1.4
 
 | 路径 | 作用 |
 |---|---|
-| `references/outline.md` | 报告大纲与验收标准（V 0.0.2）。动笔前先读 |
+| `references/outline.md` | 报告大纲与验收标准（V 0.0.3）。动笔前先读 |
 | `references/design.md` | 版式规则与组件用法（从 Kami 精简），以及 Theme、Sheet 分页、Page chrome、目录页码、打印的规则 |
 | `references/charts.md` | 图表 JSON 规格与各 Theme 的图表色板 |
 | `references/docx.md` | 导出 docx：依赖、字体、样式与 CSS 的对应、页眉页码、排错 |
@@ -26,8 +26,9 @@ version: 0.1.4
 | `scripts/build.py` | 源文件 + 图表规格 + Settings → 单文件 HTML |
 | `scripts/settings.py` | Settings 的合并与校验规则（`SCHEMA`），由 build.py 调用 |
 | `scripts/chart.py` | Kami 图表生成器（MIT），由 build.py 调用 |
+| `scripts/verify_resources.py` | 附录 C 资源的联网验证（`verify`）与离线结构检查（`check`，build.py 也会调用）；产出并检查项目里的 `evidence.json` |
 | `scripts/docx/` | 报告 HTML → 可编辑 docx（pandoc + python-docx），含 LibreOffice 渲染与逐页对比工具 |
-| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告 |
+| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告，`sample-edge` 放极端情形，`sample-product-form` 是虚构标的“示例幅相科技”的产品形态与附录 C 样例（含真实核验过的 `evidence.json` 和完整的 `candidates.json`） |
 
 ## 流程
 
@@ -39,7 +40,7 @@ version: 0.1.4
 
 ### 2. 查公开资料（并行子代理）
 
-BP 只是一方说法，至少派两个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
+BP 只是一方说法，至少派三个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
 
 - **核验**：
   - 工商信息、历次股权变动。上市公司股东或合资方的公告（巨潮、上交所、深交所）是首要来源。
@@ -50,7 +51,39 @@ BP 只是一方说法，至少派两个子代理并行查证，要求每个事�
   - 第三方市场数据要写明口径。
   - 产品技术指标给出行业典型值和测试条件。
 
+- **产品形态与资源**（对应 3.1 和附录 C）：
+  - 产品形态：交付物与型号、可确认的内部组成、在系统或产线中的位置、与相邻设备怎么配合、典型场景。每个关系附来源页码；区分“目标型号已披露”与“行业典型”。
+  - 资源检索：按附录 C 三类（视频与博主、学者与代表作、招股书/专利/手册的工艺图）**实际检索**，产出候选清单，不得凭模型记忆写任何标题、账号、学者或论文。找不到就如实写缺口。流程见下文「资源验证」。
+
 子代理的结论是输入，不是事实。关键数字回查，矛盾之处写进报告。
+
+#### 资源验证（附录 C）
+
+附录 C 的原则是**失败即关闭**：身份和用途都有证据的条目才写进报告，其余一律剔除，没有“标注未验证也可写入”的口子。
+
+1. 先在附录 B 给每条候选分配来源编号 `Sx`。子代理把**实际检索到**的候选写成 `candidates.json`：`cutoff`、`scope`（每类的 `search_scope` 检索范围、`cutoff` 截止日期、`gaps` 缺口列表）和 `candidates` 列表。每条候选含：
+   - `category` 与 `kind` 只能成对出现：video 配 youtube 或 bilibili，scholar 配 doi，official 配 page；
+   - `ref`（视频 ID、BV 号、DOI 或网址）、`source_id`（`Sx`）、`claimed_title`、`claimed_author`（论文可写多位作者，须全是该作品的作者；只写姓氏时姓氏须唯一）；
+   - `learn`（看点）、`locator`（视频须含时间点，论文、官方资料写页码、图号，只读了摘要就写“摘要”）、`access`（公开 / 需机构权限 / 海外平台）；
+   - **`content_evidence`**（用途的审核记录）：`basis`（字幕 / 章节 / 页码 / 摘要…；视频只接受字幕或章节）、`note`（要点和关键原话，12 到 400 字，不粘贴大段原文）、`reviewer`（谁看过）、`reviewed_at`（何时，YYYY-MM-DD）。page 类型可再给 `expect_terms` 作为辅助，但关键词命中**不能代替**审核。
+2. 联网核对身份：
+
+   ```bash
+   python3 <skill>/scripts/verify_resources.py verify candidates.json -o evidence.json
+   ```
+
+   - YouTube 走 oEmbed，B 站走公开 view 接口，论文走 Crossref。普通网页和 PDF 比对标题、取**可见文字**（不含脚本和隐藏元素）、排除软 404 与登录页；PDF 按内容（`%PDF-`）而非后缀识别，用 `pdftotext` 取文，封面须带候选标题。标题和作者须与候选一致，同名作者无法消歧就剔除。
+   - HTTP 200 不代表资源存在：下架视频、登录页都会返回 200，所以不以状态码为凭；登录页即使标题和关键词都对也不通过。
+   - 登录墙、地区限制、反爬（B 站常返回 412）、限流、超时、被拒绝的请求一律记为 `unreachable`，**不当作通过**；超时、连接错误和 429/5xx 有限次重试，之后改用已验证的替代项或留缺口。
+   - **出站请求只发往公开网址**：拒绝内网和保留地址、非标准端口、带账号密码的网址，并逐跳检查重定向；带签名或令牌参数的网址不得写入。代理工具的 fake-ip 模式会把域名解析到 `198.18.0.0/15`，对 DNS 解析出的这一段放行（此时真实目的地由代理解析，出站策略靠代理本身）。
+   - 脚本只能证明**身份**。内容是否真的支撑推荐理由，脚本无法判断：它只保证必须有一条可追责的审核记录（谁、何时、看了哪一段），不通过关键词命中，也不会因为备注写得像样就替你确认。没有第二人复核时，`reviewer` 就如实写“检索子代理，未经第二人复核”。
+   - 没有稳定接口时，可以人工核对公开原页面，但必须留下同样的证据字段。
+   - 账号和学者另记稳定标识：YouTube 频道网址、B 站 UP 主 ID、Crossref 里有的 ORCID（`author_ref`）。
+3. `evidence.json` 里 `status: included` 的条目才可写进报告；`rejected` 的留在项目里作工作底稿，报告里写 `[DATA NEEDED: …]`，只给“检索关键词 + 平台入口”，不写具体网址、视频 ID 或文献题录。
+4. 报告里每条资源是附录 C 某个 `h3` 小节下表格里的**一行**：链接的 `href` 就是核验过的规范网址，该行恰好引用自己的〔Sx〕，并在附录 B 的 `ol.sources` 里有 `<li id="Sx">`，条目里写出该网址。网址只用规范持久形式（`bilibili.com/video/BV…`、`youtube.com/watch?v=…`、`doi.org/…`、交易所公告原文、专利公开号），禁止 `b23.tv` 短链、微信临时链接和搜索跳转链接。
+5. 构建时 `build.py` 离线检查 `evidence.json`，并用 HTML 解析器与报告逐行对照：附录 C 的标题怎么写（引号、属性顺序、空白）都能识别；链接被改、多出未核验的行、同一网址出现两次、引用别的来源编号、条目放错小节、附录 B 缺条目或没写网址，都会让构建失败并逐条列出原因。清单自身的结构（类型、枚举、日期是否真实存在、编号唯一、签名参数）同样检查。**没有附录 C 的旧报告不受影响**，旁边有无关的 `evidence.json` 也不影响。联网验证**不进 pytest 和构建**，所以报告可以离线重放；`--draft` 预览不做这项检查，不得用 draft 产物导出 Word。
+6. `evidence.json` 与 `candidates.json` 放在 `report.src.html` 旁，不得含 BP 原文、cookie、令牌、签名链接或私密联系方式；检索只用可公开的名称和信息。重建默认读已有的 `evidence.json`，只有重新跑 `verify` 才产生新记录。
+7. 发布日期、最近核验日期、报告截止日期分开显示（附录 C 表格里写前两项，截止日期写在各小节检索范围里）。论文常只有出版年份，`published` 可以是 YYYY、YYYY-MM 或 YYYY-MM-DD；核验日期和截止日期必须是真实存在的完整日期。
 
 ### 3. 写源文件
 
@@ -74,7 +107,7 @@ python3 <skill>/scripts/build.py report.src.html -o <公司>-项目基本信息�
 
 - 有未填占位符时构建失败并列出它们；`--draft` 只用于预览。
 - 构建会读取 Settings（见下文），合并后内联进报告。报告仍是单个自包含 HTML。
-- 构建成功后会输出 `GAP n` 和缺口清单，把它们并入附录 A「管理层访谈问题清单」。
+- 构建成功后会输出 `GAP n` 和缺口清单，把它们并入附录 A.1「管理层访谈」问题清单。
 - 打开报告时如果页面顶部出现警告框「Oversized table：……已单独成页、未截断；请拆成多张表。」，按提示拆表后重新构建。
 
 #### Settings
@@ -121,6 +154,8 @@ uv run --with pytest --with playwright --with python-docx --with pymupdf --with 
 
 - 用本机 Chrome 跑，无需下载浏览器。不带 `--report` 时测试内置样例。
 - 覆盖：构建脚本与 Settings 校验、Theme（切换、记忆、图表色板）、分页（Sheet 数量与 A4 尺寸、Block 不跨 Sheet、Oversized table、关闭分页）、Page chrome、侧栏目录（生成、页码、跳转高亮、折叠及记忆）、批注（高亮、划线、备注、刷新后位置不漂移、「未定位」、删除、列表跳转、导出导入）、打印（白底、每张 Sheet 一页）、docx 导出（样式、内容、页眉页码、渲染）。
+- 附录 C 的测试全部离线：`verify_resources.py` 用假的抓取函数覆盖通过、失败、环境不可达三条路径和三个必须失败的反例（登录页返回 200、同名不同作者、真实视频讲的是另一产品层级）；样例 `sample-product-form` 检查证据清单、构建、浏览器（无 Oversized 警告、目录、三主题）和 Word 读回。真实联网验证只在 `verify` 子命令里发生。
+- 页眉页脚类的通用断言从报告 `<title>` 取公司名，所以 `--report` 换成别的公司也能用；只针对某个样例措辞的断言留在该样例的测试里。
 - docx 渲染测试在缺 LibreOffice 或今楷字体时自动跳过，见 `references/docx.md`。
 - 全部通过才算完成。
 

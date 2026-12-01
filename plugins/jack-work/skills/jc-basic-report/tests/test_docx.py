@@ -11,7 +11,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 from docx.text.paragraph import Paragraph
 
-from conftest import build_fixture_with_settings, export_docx
+from conftest import build_fixture_with_settings, company_of, export_docx
 
 BRAND, STONE = RGBColor.from_string("1B365D"), RGBColor.from_string("6B6A64")
 
@@ -237,12 +237,12 @@ def test_a_three_digit_page_colour_is_written_as_six_digit_hex(doc_with_short_he
     assert page_background(doc_with_short_hex) == "FFEE88"
 
 
-def test_every_page_but_the_first_carries_the_settings_header(doc):
-    # fixture <title>沐曦股份 · 项目基本信息报告（样例）</title>: {company} is the part before " · ";
+def test_every_page_but_the_first_carries_the_settings_header(doc, source_html):
+    # {company} is the part of <title> before " · " (read from the report under test, so --report works);
     # default chrome.headerTemplate "{company} · 项目基本信息报告"; the first page (title block) has no header
     for s in doc.sections:
         assert s.different_first_page_header_footer
-        assert s.header.paragraphs[0].text == "沐曦股份 · 项目基本信息报告"
+        assert s.header.paragraphs[0].text == f"{company_of(source_html)} · 项目基本信息报告"
         assert not "".join(p.text for p in s.first_page_header.paragraphs).strip()
 
 

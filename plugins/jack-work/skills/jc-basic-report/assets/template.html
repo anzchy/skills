@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ==================================================================
-     jc-basic-report · 项目基本信息报告模板（对应大纲 V 0.0.2）
+     jc-basic-report · 项目基本信息报告模板（对应大纲 V 0.0.3）
      用法：复制为 <项目>/report.src.html，替换全部 {{占位符}}，
      图表写成 charts/<名称>.json，并在正文放 CHART:名称 构建标记（写成 HTML 注释），
      然后运行 scripts/build.py 生成单文件 HTML。
@@ -146,12 +146,20 @@
 <!-- ========== 三 业务与产品 ========== -->
 <h2 id="s3">三、业务与产品</h2>
 <p>{{公司定位与业务边界一段。}}</p>
-<h3>3.1 产品在下游中的位置</h3>
+<h3>3.1 产品形态与工艺流程</h3>
+<p>{{一段话讲清“产品长什么样”：交付物与型号、可确认的内部组成〔Sx〕。设备按客户的工序写，芯片按系统功能关系写，材料按合成路线与下游制程写，软件按系统架构与业务流中的位置写。评估板照片不当作芯片外观，别家的参考架构不写成目标公司已确认的设计。}}</p>
 <figure>
-  <!-- 手绘示意 SVG：颜色写成变量加回退值以跟随主题，如 fill="var(--chart-brand, #1B365D)"（墨蓝）、var(--chart-parchment, #f5f4ed)（底色）、var(--chart-grid, #e8e7e1)（边线）；完整列表见 references/design.md「示意图」。用墨蓝标出目标公司产品的位置 -->
+  <!-- 手绘示意 SVG：颜色写成变量加回退值以跟随主题，如 fill="var(--chart-brand, #1B365D)"（墨蓝）、var(--chart-parchment, #f5f4ed)（底色）、var(--chart-grid, #e8e7e1)（边线）；完整列表见 references/design.md「示意图」。用墨蓝标出目标公司产品的位置。先列清单（节点、关系、方向、适用型号、来源页码）再作图；无出处的节点不画；用不同线型区分“目标型号已披露”与“行业典型示意” -->
   {{示意图 SVG}}
-  <figcaption>{{图 3-1 · 一句话说明产品在下游的位置，注明“示意图，本报告绘制”}}</figcaption>
+  <figcaption>{{图 3-1 · 一句话说明产品在系统或产线中的位置（示意图，依据〔Sx〕/BP 口径绘制；未核实环节已标注“待确认”）}}</figcaption>
 </figure>
+<table class="compact">
+  <thead><tr><th style="width:14%">环节 / 节点</th><th style="width:22%">与目标产品的关系</th><th>说明</th><th style="width:14%">依据</th></tr></thead>
+  <tbody>
+    <tr><td>{{节点}}</td><td>{{上游 / 相邻 / 下游，信号或物料流向}}</td><td>{{怎么配合，客户在这一步做什么}}</td><td>{{〔Sx〕，页码}}</td></tr>
+  </tbody>
+</table>
+<p class="note">上表与图 3-1 同源：关键关系同时写成文字，便于批注与 Word 导出。典型应用场景、谁买单、谁使用：{{…〔Sx〕}}。生产过程见 3.6，产业链事实见 3.7。</p>
 <h3>3.2 产品线</h3>
 <table class="compact">
   <thead><tr><th style="width:15%">产品</th><th>技术路线与关键参数</th><th>应用场景</th><th>进度</th><th>谁买单</th></tr></thead>
@@ -274,15 +282,47 @@
 </div>
 
 <!-- ========== 附录 ========== -->
-<h2 id="sa">附录 A：管理层访谈问题清单</h2>
+<h2 id="sa">附录 A：访谈问题清单</h2>
+<h3>A.1 管理层访谈</h3>
 <ol class="qa">
   <li>{{每一个未核验事项与 [DATA NEEDED] 缺口都对应一个问题}}</li>
+</ol>
+<h3>A.2 外部工艺专家访谈</h3>
+<p class="note">以下问题为本报告拟制，用来弥补无法现场观摩的缺口，不是外部资源。</p>
+<ol class="qa">
+  <li>{{产品在客户产线或系统里的实际装配方式、与相邻设备的配合难点、验收时看哪些指标}}</li>
 </ol>
 <h2 id="sb">附录 B：数据来源</h2>
 <ol class="sources">
   <li id="S1">〔S1〕{{来源名称，日期，URL}}</li>
 </ol>
 <p class="note">数据说明：标注“本报告计算”的数字由所列输入推导得出；<span class="gap legend">[DATA NEEDED]</span> 表示信息缺口，需在尽调中补齐。</p>
+<h2 id="sr">附录 C：直观认知资源</h2>
+<p class="note">帮助没见过产品的读者建立形态与工艺的直观印象。每条资源都经过验证（身份与用途都有证据，记录在项目的 evidence.json）；每类检索范围与截止日期见各小节。海外平台的链接需要相应网络环境；本报告不嵌入、不转存任何视频。</p>
+<h3>C.1 视频与博主</h3>
+<p class="note">检索范围：{{平台、关键词}}；截止 {{YYYY-MM-DD}}。没有合格条目时，删掉下表，改写成一条 [DATA NEEDED] 缺口标记，写明建议的检索关键词与平台入口，不写具体网址（格式见 SKILL.md「资源验证」）。</p>
+<table class="compact">
+  <thead><tr><th style="width:26%">视频 / 账号</th><th style="width:16%">平台 · 访问条件</th><th>看点（对应哪段工艺）</th><th style="width:14%">发布 · 核验</th></tr></thead>
+  <tbody>
+    <tr><td><a href="{{规范网址}}">{{标题}}</a>（{{账号}}）〔Sx〕</td><td>{{B 站 / YouTube · 公开 / 海外平台}}</td><td>{{看什么，时间点 mm:ss}}</td><td>{{发布日期}} · {{核验日期}}</td></tr>
+  </tbody>
+</table>
+<h3>C.2 学者与代表作</h3>
+<p class="note">检索范围：{{来源与关键词}}；截止 {{YYYY-MM-DD}}。只收与本子问题直接相关的学者与作品，同名作者无法消歧的留缺口。</p>
+<table class="compact">
+  <thead><tr><th style="width:20%">学者 · 单位</th><th style="width:30%">代表作</th><th>解释了哪个部件或工序</th><th style="width:18%">出版 · 访问 · 核验</th></tr></thead>
+  <tbody>
+    <tr><td>{{姓名 · 单位}}〔Sx〕</td><td><a href="{{doi.org 网址}}">{{题名}}</a></td><td>{{一句话，附图号、页码或“依据摘要”}}</td><td>{{年份}} · {{公开 / 需机构权限}} · {{核验日期}}</td></tr>
+  </tbody>
+</table>
+<h3>C.3 工艺图与官方资料</h3>
+<p class="note">检索范围：{{招股书 / 年报 / 专利 / 手册来源}}；截止 {{YYYY-MM-DD}}。只引用原页面与页码，不转存图片。</p>
+<table class="compact">
+  <thead><tr><th style="width:26%">资料</th><th style="width:16%">类型 · 访问条件</th><th>看点（页码或图号）</th><th style="width:14%">发布 · 核验</th></tr></thead>
+  <tbody>
+    <tr><td><a href="{{规范网址}}">{{标题}}</a>〔Sx〕</td><td>{{招股书 / 专利 / 手册 · 公开}}</td><td>{{第几页、第几图}}</td><td>{{发布日期}} · {{核验日期}}</td></tr>
+  </tbody>
+</table>
 
 <div class="report-footer">
   <span>仅供内部投资评估使用，不构成投资建议</span>

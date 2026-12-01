@@ -35,6 +35,17 @@ def run_build(src: Path, out: Path, *extra: str) -> subprocess.CompletedProcess:
     )
 
 
+def company_of(html: str) -> str:
+    """{company} as the header/footer templates fill it: the part of <title> before the first "·".
+
+    Generic page-chrome assertions derive their expected text from the report under test, so
+    `--report` works for any company; assertions about a specific fixture's wording stay in the fixture tests.
+    """
+    import html as htmllib
+    title = htmllib.unescape(html.split("<title>", 1)[1].split("</title>", 1)[0])  # as the browser decodes it
+    return title.split("·", 1)[0].strip()
+
+
 @pytest.fixture(scope="session")
 def report_path(request, tmp_path_factory) -> Path:
     given = request.config.getoption("--report")
