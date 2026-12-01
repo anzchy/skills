@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import DOCX
+from conftest import DOCX, company_of
 
 pytestmark = [
     pytest.mark.skipif(shutil.which("soffice") is None, reason="LibreOffice (soffice) not installed"),
@@ -115,7 +115,7 @@ def test_compare_prints_one_sheet_per_a4_page_with_its_page_chrome(docx_path, tm
         assert re.findall(r"第 \d+ 页 共 \d+ 页", page.get_text()) == [f"第 {i} 页 共 {n} 页"], i
 
 
-def test_rendered_pages_carry_the_header_and_their_own_page_numbers(rendered):
+def test_rendered_pages_carry_the_header_and_their_own_page_numbers(rendered, source_html):
     # Word fields: every page shows "第 X 页 共 Y 页" with its own X and the real total; the header
     # (default template, {company} from the title) is on every page except the first
     import pymupdf
@@ -125,7 +125,7 @@ def test_rendered_pages_carry_the_header_and_their_own_page_numbers(rendered):
     for i, page in enumerate(pdf, start=1):
         text = page.get_text().replace("\n", " ")
         assert f"第 {i} 页 共 {total} 页" in text, (i, text[-80:])
-        assert ("沐曦股份 · 项目基本信息报告" in text) == (i > 1), (i, text[:80])
+        assert (f"{company_of(source_html)} · 项目基本信息报告" in text) == (i > 1), (i, text[:80])
 
 
 def test_header_figure_stays_on_one_line(rendered, source_html):

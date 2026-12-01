@@ -82,10 +82,10 @@ def test_paper_is_matched_by_doi_title_and_author():
 
 def test_login_page_that_answers_200_is_rejected():
     page = "<html><head><title>请登录</title></head><body>请登录后查看</body></html>"
-    c = cand(category="official", kind="page", ref="https://example.com/spec.pdf", claimed_title="某型号规格书",
+    c = cand(category="official", kind="page", ref="https://example.com/download/spec", claimed_title="某型号规格书",
              claimed_author="某公司", locator="p.3", access="公开", published="2024-01-01",
              expect_terms=["增益"])
-    r = run(c, make_fetch({"example.com/spec.pdf": (200, page)}))
+    r = run(c, make_fetch({"example.com/download/spec": (200, page)}))
     assert r["status"] == "rejected" and r["identity"] == "fail"
     assert "软 404" in r["reject_reason"] or "登录" in r["reject_reason"]
 

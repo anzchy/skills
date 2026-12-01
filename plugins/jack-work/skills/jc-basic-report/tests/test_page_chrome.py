@@ -5,6 +5,7 @@ rendered: the visible text of each Sheet's header / footer area (pseudo-element 
 """
 from __future__ import annotations
 
+from conftest import company_of
 from test_pagination import MM, build_sample, open_report
 
 # Visible text of the header and footer areas of every Sheet, in order ("" when none is shown).
@@ -41,10 +42,11 @@ def test_first_sheet_has_no_header_and_later_sheets_show_the_company_header(cont
 
     assert len(chrome) >= 3
     assert chrome[0]["header"] == ""
+    company = company_of(report_path.read_text("utf-8"))
     for c in chrome[1:]:
-        # The sample's title is "沐曦股份 · 项目基本信息报告（样例）": {company} is the part before "·".
+        # {company} is the part of <title> before "·" (read from the report under test, so --report works).
         # The default template "{company} · 项目基本信息报告" puts the company left, the report name right.
-        assert c["header"] == "沐曦股份 项目基本信息报告", c
+        assert c["header"] == f"{company} 项目基本信息报告", c
 
 
 def test_every_sheet_footer_shows_a_continuous_page_number_out_of_the_sheet_count(context, report_path):

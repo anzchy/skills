@@ -28,7 +28,7 @@ version: 0.1.4
 | `scripts/chart.py` | Kami 图表生成器（MIT），由 build.py 调用 |
 | `scripts/verify_resources.py` | 附录 C 资源的联网验证（`verify`）与离线结构检查（`check`，build.py 也会调用）；产出并检查项目里的 `evidence.json` |
 | `scripts/docx/` | 报告 HTML → 可编辑 docx（pandoc + python-docx），含 LibreOffice 渲染与逐页对比工具 |
-| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告 |
+| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告，`sample-edge` 放极端情形，`sample-product-form` 是虚构标的“示例幅相科技”的产品形态与附录 C 样例（含真实核验过的 `evidence.json` 和完整的 `candidates.json`） |
 
 ## 流程
 
@@ -148,6 +148,8 @@ uv run --with pytest --with playwright --with python-docx --with pymupdf --with 
 
 - 用本机 Chrome 跑，无需下载浏览器。不带 `--report` 时测试内置样例。
 - 覆盖：构建脚本与 Settings 校验、Theme（切换、记忆、图表色板）、分页（Sheet 数量与 A4 尺寸、Block 不跨 Sheet、Oversized table、关闭分页）、Page chrome、侧栏目录（生成、页码、跳转高亮、折叠及记忆）、批注（高亮、划线、备注、刷新后位置不漂移、「未定位」、删除、列表跳转、导出导入）、打印（白底、每张 Sheet 一页）、docx 导出（样式、内容、页眉页码、渲染）。
+- 附录 C 的测试全部离线：`verify_resources.py` 用假的抓取函数覆盖通过、失败、环境不可达三条路径和三个必须失败的反例（登录页返回 200、同名不同作者、真实视频讲的是另一产品层级）；样例 `sample-product-form` 检查证据清单、构建、浏览器（无 Oversized 警告、目录、三主题）和 Word 读回。真实联网验证只在 `verify` 子命令里发生。
+- 页眉页脚类的通用断言从报告 `<title>` 取公司名，所以 `--report` 换成别的公司也能用；只针对某个样例措辞的断言留在该样例的测试里。
 - docx 渲染测试在缺 LibreOffice 或今楷字体时自动跳过，见 `references/docx.md`。
 - 全部通过才算完成。
 

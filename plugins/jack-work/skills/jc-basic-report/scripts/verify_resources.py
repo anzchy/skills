@@ -20,8 +20,12 @@ import argparse
 import datetime as dt
 import json
 import re
+import shutil
 import socket
+import subprocess
 import sys
+import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -45,6 +49,9 @@ YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DOI = re.compile(r"10\.\d{4,9}/\S+")
 SOFT_404 = re.compile(r"404|not found|page not found|页面不存在|视频不见了|内容不存在|已被删除|已下架|please log ?in|请登录|sign in", re.I)
 
+VIDEO_BASIS = ("字幕", "章节")
+TIMEPOINT = re.compile(r"\d{1,2}:\d{2}")
+
 REQUIRED_INCLUDED = ("category", "kind", "url", "title", "author", "platform", "learn", "locator",
                      "access", "published", "verified_at", "source_id")
 
@@ -52,15 +59,50 @@ REQUIRED_INCLUDED = ("category", "kind", "url", "title", "author", "platform", "
 Fetch = Callable[[str], "tuple[int, str]"]
 
 
-def default_fetch(url: str, timeout: float = 15.0) -> "tuple[int, str]":
+TRANSIENT = (429, 502, 503, 504)
+RETRIES = 2  # 有限次重试：限流和临时故障多等一会儿常能恢复，仍失败就如实记为 unreachable
+
+
+def _fetch_once(url: str, timeout: float) -> "tuple[int, bytes, str]":
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (resource-verifier)"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.read(2_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+            return r.status, r.read(30_000_000), r.headers.get_content_charset() or "utf-8"
     except urllib.error.HTTPError as e:
-        return e.code, ""
+        return e.code, b"", "utf-8"
     except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as e:
         raise OSError(str(e)) from e
+
+
+def fetch_bytes(url: str, timeout: float = 30.0, sleep: Callable[[float], None] = time.sleep) -> "tuple[int, bytes, str]":
+    for attempt in range(RETRIES + 1):
+        status, body, charset = _fetch_once(url, timeout)
+        if status not in TRANSIENT or attempt == RETRIES:
+            return status, body, charset
+        sleep(2.0 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
+def default_fetch(url: str, timeout: float = 15.0) -> "tuple[int, str]":
+    status, body, charset = fetch_bytes(url, timeout)
+    return status, body[:2_000_000].decode(charset, "replace")
+
+
+def pdf_text(url: str) -> str:
+    """PDF 没有 <title>：下载后用 pdftotext 取全文（封面标题在开头）。
+    资源不存在抛 FileNotFoundError（记为 fail）；缺 pdftotext 或下载失败抛 OSError（记为不可达）。"""
+    status, body, _ = fetch_bytes(url)
+    if status in (404, 410):
+        raise FileNotFoundError(f"HTTP {status}")
+    if status != 200:
+        raise OSError(f"HTTP {status}")
+    if not shutil.which("pdftotext"):
+        raise OSError("缺少 pdftotext，无法核对 PDF 标题")
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "x.pdf"
+        f.write_bytes(body)
+        out = subprocess.run(["pdftotext", str(f), "-"], capture_output=True, timeout=120)
+    return out.stdout.decode("utf-8", "replace")
 
 
 # ---------- 规范化与网址 ----------
@@ -158,6 +200,17 @@ def meta_doi(fetch: Fetch, url: str) -> dict:
             "platform": m.get("publisher", "") or "DOI", "note": "Crossref"}
 
 
+def meta_pdf(url: str) -> dict:
+    try:
+        text = pdf_text(url)
+    except FileNotFoundError as e:
+        return {"state": FAIL, "note": str(e)}
+    except (OSError, subprocess.SubprocessError) as e:
+        return {"state": UNREACHABLE, "note": f"无法读取 PDF：{e}"}
+    return {"state": PASS, "title": "", "author": "", "published": "", "platform": "", "text": text,
+            "is_pdf": True, "note": "pdftotext 取文，封面标题比对"}
+
+
 def meta_page(fetch: Fetch, url: str, expect_terms: list) -> dict:
     try:
         status, body = fetch(url)
@@ -176,12 +229,18 @@ def meta_page(fetch: Fetch, url: str, expect_terms: list) -> dict:
 
 # ---------- 核对一条候选 ----------
 
+NAME_SEP = re.compile(r"\s*(?:[;,，；、/&]|\band\b)\s*", re.I)
+
+
 def authors_match(claimed: str, meta: dict) -> bool:
+    """论文：候选可写一位或多位作者（逗号、分号、and 分隔），每一位都必须是该作品的作者；
+    视频：频道名或 UP 主须与平台逐字一致。"""
     if not claimed:
         return False
     if "authors" in meta:
-        want = norm(claimed)
-        return any(want and (want == norm(a) or want == norm(a.split()[-1] if a.split() else "")) for a in meta["authors"])
+        names = [n for n in NAME_SEP.split(claimed) if n.strip()]
+        known = [(norm(a), norm(a.split()[-1] if a.split() else "")) for a in meta["authors"]]
+        return bool(names) and all(any(norm(n) in pair for pair in known) for n in names)
     return norm(claimed) == norm(meta.get("author", ""))
 
 
@@ -212,6 +271,8 @@ def verify_one(cand: dict, fetch: Fetch, today: str) -> dict:
         meta = meta_bilibili(fetch, url)
     elif kind == "doi":
         meta = meta_doi(fetch, url)
+    elif urllib.parse.urlparse(url).path.lower().endswith(".pdf"):
+        meta = meta_pdf(url)
     else:
         meta = meta_page(fetch, url, expect)
     rec["identity_note"] = meta.get("note", "")
@@ -222,16 +283,22 @@ def verify_one(cand: dict, fetch: Fetch, today: str) -> dict:
 
     claimed_title = cand.get("claimed_title", "")
     if kind == "page":
-        ok_title = bool(norm(claimed_title)) and (norm(claimed_title) in norm(meta["title"])
-                                                  or norm(meta["title"]) in norm(claimed_title) and norm(meta["title"]))
         text = meta.pop("text", "")
-        if SOFT_404.search(meta["title"]) and not (expect and all(t.casefold() in text.casefold() for t in expect)):
-            return reject("疑似软 404 或登录页（标题含 404/登录等，且未命中关键词）", FAIL)
+        if meta.get("is_pdf"):
+            # PDF 没有 <title>：候选标题须出现在封面（全文开头），不做软 404 判断
+            ok_title = bool(norm(claimed_title)) and norm(claimed_title) in norm(text[:5000])
+            shown_title = "（PDF 封面）"
+        else:
+            ok_title = bool(norm(claimed_title)) and (norm(claimed_title) in norm(meta["title"])
+                                                      or norm(meta["title"]) in norm(claimed_title) and norm(meta["title"]))
+            shown_title = meta["title"]
+            if SOFT_404.search(meta["title"]) and not (expect and all(t.casefold() in text.casefold() for t in expect)):
+                return reject("疑似软 404 或登录页（标题含 404/登录等，且未命中关键词）", FAIL)
         if not ok_title:
-            return reject(f"标题与候选不一致：页面为「{meta['title']}」，候选为「{claimed_title}」", FAIL)
+            return reject(f"标题与候选不一致：页面为「{shown_title}」，候选为「{claimed_title}」", FAIL)
         if expect and all(t.casefold() in text.casefold() for t in expect):
             rec["content"], rec["content_basis"] = PASS, "页面正文命中关键词：" + "、".join(expect)
-        rec["title"] = meta["title"]
+        rec["title"] = claimed_title if meta.get("is_pdf") else meta["title"]
         rec["author"] = cand.get("claimed_author", "")
         rec["platform"] = cand.get("platform", "") or urllib.parse.urlparse(url).netloc
     else:
@@ -251,6 +318,12 @@ def verify_one(cand: dict, fetch: Fetch, today: str) -> dict:
         return reject("身份已核对，但没有证据证明内容支撑推荐理由（缺 content_evidence 或 expect_terms 未命中）")
     if not rec["locator"]:
         return reject("缺少 locator（视频时间点、章节或页码）")
+    if kind in ("youtube", "bilibili"):
+        # 简介只能说明作者想讲什么，不能证明视频真的讲了：视频的用途证据必须是字幕或章节，并给出时间点
+        if rec["content_basis"].split("：", 1)[0] not in VIDEO_BASIS:
+            return reject("视频的用途证据须是字幕或章节（简介、标题不算）；B 站字幕需登录时，宁可剔除并写缺口")
+        if not TIMEPOINT.search(rec["locator"]):
+            return reject("视频的 locator 须含时间点（如 03:10）")
     if rec["access"] not in ACCESS:
         return reject(f"访问条件须为 {'/'.join(ACCESS)}")
     if not rec["published"]:
@@ -272,6 +345,7 @@ def verify_all(doc: dict, fetch: Fetch, today: "str | None" = None) -> dict:
 # ---------- 离线结构检查 ----------
 
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PUBLISHED = re.compile(r"^\d{4}(?:-\d{2}(?:-\d{2})?)?$")
 SRC_REF = re.compile(r"〔(S\d+)〕")
 
 
@@ -311,9 +385,10 @@ def check_evidence(data: dict, html: "str | None" = None) -> "list[str]":
             errs.append(f"{rid}：content 必须为 pass，实际 {r.get('content')!r}")
         if r.get("access") not in ACCESS:
             errs.append(f"{rid}：access 须为 {'/'.join(ACCESS)}")
-        for k in ("published", "verified_at"):
-            if r.get(k) and not DATE.match(str(r[k])):
-                errs.append(f"{rid}：{k} 须为 YYYY-MM-DD")
+        if r.get("published") and not PUBLISHED.match(str(r["published"])):
+            errs.append(f"{rid}：published 须为 YYYY、YYYY-MM 或 YYYY-MM-DD（论文常只有年份）")
+        if r.get("verified_at") and not DATE.match(str(r["verified_at"])):
+            errs.append(f"{rid}：verified_at 须为 YYYY-MM-DD")
         bad = banned_url(r.get("url", ""))
         if bad:
             errs.append(f"{rid}：网址不合规（{bad}）")
