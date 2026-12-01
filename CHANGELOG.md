@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.12] - 2026-11-30
+
+### Fixed
+- **jack-work 0.1.5 — `jc-basic-report` 0.1.4: no blank Sheet after a page break; wide pictures scale instead of clipping** (#25). A forced page break no longer leaves an empty Sheet, and a picture wider than the Sheet is scaled down to fit rather than cut off.
+
+### Changed
+- Tests: the 沐曦 sample is enriched with more charts and content, and a new `sample-edge` fixture covers the extreme cases (long labels, wide pictures) (#23).
+
+---
+
 ## [0.2.11] - 2026-11-26
 
 ### Added
@@ -159,7 +169,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.11...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.12...HEAD
+[0.2.12]: https://github.com/anzchy/skills/compare/v0.2.11...v0.2.12
 [0.2.11]: https://github.com/anzchy/skills/compare/v0.2.10...v0.2.11
 [0.2.10]: https://github.com/anzchy/skills/compare/v0.2.9...v0.2.10
 [0.2.9]: https://github.com/anzchy/skills/compare/v0.2.8...v0.2.9
