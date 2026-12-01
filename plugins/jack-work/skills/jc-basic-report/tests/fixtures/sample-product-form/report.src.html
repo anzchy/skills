@@ -54,7 +54,7 @@
 <h2 id="s0" class="with-rating">〇、投资要点<span class="h2-rating">建议<b>继续尽调</b></span></h2>
 <p>示例幅相科技（虚构）做的是相控阵天线里<span class="hl">每个通道的幅相控制芯片</span>：对信号做移相和幅度调节，把一块天线阵“拧”向想要的方向〔S1〕。本样例只演示报告如何让读者对这类产品建立直观印象。</p>
 <ul class="thesis">
-  <li><strong>形态可见。</strong>同类商用芯片是 LGA 或 WLCSP 封装的 4 通道器件，每通道 6 位移相、5–6 位增益控制，用在平面相控阵板上〔S12〕〔S15〕。</li>
+  <li><strong>形态可见。</strong>同类商用芯片是 4 通道器件：ADI 的 ADAR1000 标称 360° 相位调节范围、2.8° 相位分辨率〔S15〕；Qorvo 的 Ku 波段芯片每通道 6 位移相、5 位增益控制，WLCSP 封装〔S12〕。</li>
   <li><strong>需澄清的事实偏差。</strong>示例公司的通道数、封装、移相位数全部来自 BP，尚未与规格书核对〔S1〕。<span class="gap">[DATA NEEDED: 示例公司型号规格书]</span></li>
 </ul>
 
@@ -62,7 +62,7 @@
 <h2 id="s3">三、业务与产品</h2>
 <p>示例幅相科技（虚构）向卫星通信终端厂商销售相控阵幅相控制芯片，BP 口径〔S1〕。</p>
 <h3>3.1 产品形态与工艺流程</h3>
-<p>示例公司的交付物是一颗 4 通道幅相控制芯片，BP 口径：封装形态、通道数与移相位数均以 BP 为准〔S1〕。同类商用器件可作形态参照：ADI 的 ADAR1000 是 4 通道 X/Ku 波段波束成形芯片，LGA 封装，6 位移相、6 位增益调节〔S15〕；Qorvo 的 Ku 波段 4x2 收发波束成形芯片每通道 6 位移相、5 位增益控制，采用 WLCSP 封装，便于装进平面相控阵天线〔S12〕。它们不是示例公司的产品，只用来帮助读者认出这类芯片的样子。芯片本身很小，真正“看得见”的是它和前端芯片、天线一起排布在相控阵板上的样子〔S10〕〔S11〕。</p>
+<p>示例公司的交付物是一颗 4 通道幅相控制芯片，BP 口径：封装形态、通道数与移相位数均以 BP 为准〔S1〕。同类商用器件可作形态参照：ADI 的 ADAR1000 是 4 通道、8–16 GHz 的 X/Ku 波段波束成形芯片，标称 360° 相位调节范围、2.8° 相位分辨率和 ≥31 dB 增益调节范围〔S15〕；Qorvo 的 Ku 波段 4x2 收发波束成形芯片每通道 6 位移相、5 位增益控制，采用 WLCSP 封装，便于装进平面相控阵天线〔S12〕。它们不是示例公司的产品，只用来帮助读者认出这类芯片的样子。芯片本身很小，真正“看得见”的是它和前端芯片、天线一起排布在相控阵板上的样子〔S10〕〔S11〕。</p>
 <figure>
   <svg viewBox="0 0 660 240" width="100%" role="img" aria-label="幅相控制芯片在相控阵通道中的位置示意图" xmlns="http://www.w3.org/2000/svg" font-family="TsangerJinKai02, 'Source Han Serif SC', 'Songti SC', serif">
     <rect x="0" y="0" width="660" height="240" fill="var(--chart-parchment, #f5f4ed)"/>
@@ -103,7 +103,7 @@
   <thead><tr><th style="width:15%">环节 / 节点</th><th style="width:19%">与目标产品的关系</th><th>说明</th><th style="width:15%">依据</th></tr></thead>
   <tbody>
     <tr><td>分路 / 合路</td><td>同类商用器件内集成：发射时把一路信号分给各通道，接收时合成</td><td>ADAR1000 的内部框图里，分路与每通道的收发开关、幅相调节在同一颗芯片内，所以图 3-1 把它画在芯片边界之内；示例公司型号是否同样集成，待规格书核对</td><td>〔S10〕03:10</td></tr>
-    <tr><td><strong>幅相控制芯片</strong></td><td>目标产品</td><td>逐通道移相与调幅；同类商用器件 4 通道，每通道 6 位移相、5–6 位增益控制。示例公司型号的指标为 BP 口径，<span class="gap">[DATA NEEDED: 规格书]</span></td><td>〔S1〕〔S12〕〔S15〕</td></tr>
+    <tr><td><strong>幅相控制芯片</strong></td><td>目标产品</td><td>逐通道移相与调幅；同类商用器件 4 通道：ADAR1000 的相位分辨率 2.8°、增益调节范围 ≥31 dB〔S15〕，Qorvo Ku 波段芯片每通道 6 位移相、5 位增益控制〔S12〕。示例公司型号的指标为 BP 口径，<span class="gap">[DATA NEEDED: 规格书]</span></td><td>〔S1〕〔S12〕〔S15〕</td></tr>
     <tr><td>前端芯片</td><td>相邻：与波束成形芯片成对使用</td><td>ADI 的 Stingray 原型板把 ADAR1000 与前端芯片配成一组排布在相控阵板上</td><td>〔S10〕07:28</td></tr>
     <tr><td>天线单元</td><td>下游：射频端口</td><td>平面相控阵的辐射单元；贴片天线可与波束成形模块同板集成</td><td>〔S11〕01:32</td></tr>
     <tr><td>T/R 组件</td><td>整合层：上述前端与幅相控制合在一起</td><td>A 股招股说明书里的 T/R 组件框图含移相器、衰减器、驱动放大、功放、低噪放、限幅器和开关；其应用背景偏雷达，与本样例的民用方向只在器件构成上可比</td><td>〔S16〕PDF 第 74 页</td></tr>
@@ -124,7 +124,7 @@
 <p class="note">以下问题为本报告拟制，用来弥补无法现场观摩的缺口，不是外部资源。</p>
 <ol class="qa">
   <li>在客户的相控阵板上，幅相控制芯片与前端芯片、天线之间的装配方式是什么？验收时看哪些指标？</li>
-  <li>6 位移相与 5–6 位增益控制在实际波束扫描中的取舍是什么？通道间一致性靠谁校准？</li>
+  <li>移相与增益控制的分辨率（例如 2.8° 的相位分辨率）在实际波束扫描中的取舍是什么？通道间一致性靠谁校准？</li>
 </ol>
 
 <h2 id="sb">附录 B：数据来源</h2>
@@ -169,7 +169,7 @@
 <table class="compact">
   <thead><tr><th style="width:27%">资料</th><th style="width:15%">类型 · 访问条件</th><th>看点（页码或图号）</th><th style="width:15%">发布 · 核验</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://www.analog.com/en/products/adar1000.html">ADAR1000 Datasheet and Product Info</a>（Analog Devices）〔S15〕</td><td>产品页与数据手册 · 公开</td><td>一颗商用 4 通道 X/Ku 波束成形芯片的功能框图、6 位移相与 6 位增益调节指标、LGA 封装与评估板</td><td>2018-04-06（页面所列数据手册日期） · 2026-11-30</td></tr>
+    <tr><td><a href="https://www.analog.com/en/products/adar1000.html">ADAR1000 Datasheet and Product Info</a>（Analog Devices）〔S15〕</td><td>产品页 · 公开</td><td>一颗商用 4 通道 X/Ku 波束成形芯片的产品页：360° 相位调节范围、2.8° 相位分辨率、≥31 dB 增益调节范围、≤0.5 dB 增益分辨率，并列有评估板</td><td>2018-04-06（页面所列数据手册日期） · 2026-11-30</td></tr>
     <tr><td><a href="http://static.cninfo.com.cn/finalpage/2022-05-23/1213447233.PDF">浙江铖昌科技股份有限公司首次公开发行股票招股说明书摘要</a>（巨潮资讯）〔S16〕</td><td>招股书 · 公开</td><td>PDF 第 74 页 T/R 组件框图；第 75–76 页幅相控制类芯片（数控移相器、数控衰减器）的定义、GaAs 与硅基工艺取舍</td><td>2022-05-23 · 2026-11-30</td></tr>
     <tr><td><a href="https://patents.google.com/patent/US20230378642A1/en">US20230378642A1 - Ka-band 2d phased-array antenna in package - Google Patents</a>（申请人 C-Com Satellite Systems Inc.）〔S17〕</td><td>专利 · 公开</td><td>FIG. 1A：T/R 波束成形模块里移相器、LNA、PA、VGA 或衰减器与开关的典型搭法，及卫星通信 Ka 波段天线封装（图号依据正文，附图未目视）</td><td>2023-11-23 · 2026-11-30</td></tr>
   </tbody>

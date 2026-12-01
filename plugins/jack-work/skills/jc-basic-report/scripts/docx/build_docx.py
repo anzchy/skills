@@ -164,6 +164,12 @@ cstyle("Gap", OLIVE, "f0eee6", 8.5)
 cstyle("DirUp", BRAND, "E4ECF5", 8.5)
 cstyle("DirDown", OLIVE, "f0eee6", 8.5)
 cstyle("DirMid", "2D5A8A", "EEF2F7", 8.5)
+# 突破状态标签（CSS .st-*）：标签文字是语义，底色只是冗余提示
+cstyle("StProd", BRAND, "E4ECF5", 8.5)
+cstyle("StSample", "2D5A8A", "EEF2F7", 8.5)
+cstyle("StRd", STONE, "faf9f5", 8.5)
+cstyle("StGap", OLIVE, "f0eee6", 8.5)
+cstyle("StNone", OLIVE, "f0eee6", 8.5, bold=True)
 cstyle("Hl", BRAND, bold=True)
 cstyle("RatingLead", STONE, None, 9)        # CSS .h2-rating
 cstyle("RatingWord", BRAND, None, 15)       # CSS .h2-rating b

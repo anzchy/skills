@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ==================================================================
-     jc-basic-report · 项目基本信息报告模板（对应大纲 V 0.0.3）
+     jc-basic-report · 项目基本信息报告模板（对应大纲 V 0.0.4）
      用法：复制为 <项目>/report.src.html，替换全部 {{占位符}}，
      图表写成 charts/<名称>.json，并在正文放 CHART:名称 构建标记（写成 HTML 注释），
      然后运行 scripts/build.py 生成单文件 HTML。
@@ -16,6 +16,7 @@
 <meta name="description" content="{{一句话摘要，≤150 字}}">
 <meta name="keywords" content="{{3–5 个关键词}}">
 <meta name="generator" content="jc-basic-report (design: Kami)">
+<meta name="report-date" content="{{报告日期 YYYY-MM-DD，信息时效检查用}}">
 <!--JC:CSS-->
 </head>
 <body>
@@ -70,6 +71,7 @@
 <h2 id="s0" class="with-rating">〇、投资要点<span class="h2-rating">建议<b>{{继续尽调 / 推进 / 放弃}}</b></span></h2>
 <p>{{2–3 句：公司做什么、押注什么需求。用 <span class="hl">关键数据</span> 支撑，每个数字后注明来源〔S1〕。}}</p>
 <p>{{差异判断：我们看到、而市场没看到的是什么；最大的不确定性在哪里。}}</p>
+<p data-kind="position-echo"><strong>赛道定位。</strong>{{一句话：卡在产业链哪个环节、国内外是否已有突破、结论（跟踪 / 观察 / 暂缓）；摘自 4.1。}}</p>
 <ul class="thesis">
   <li><strong>{{论点 1 标题}}。</strong>{{一句话 + 数字 + 来源〔Sx〕}}</li>
   <li><strong>{{论点 2 标题}}。</strong>{{一句话 + 数字 + 来源〔Sx〕}}</li>
@@ -189,33 +191,90 @@
   </tbody>
 </table>
 <h3>3.7 产业链</h3>
-<table class="compact">
-  <thead><tr><th style="width:14%">环节</th><th>内容</th><th>代表厂商</th></tr></thead>
+<p>{{一段话：本产品线从哪类上游投入到哪类下游采购方；节点划分的依据（按工艺、产品层级还是客户采购边界）；排除范围（哪些相邻环节不在本节内）。多条产品线分别写。}}</p>
+<figure>
+  <!-- 手绘 SVG，不扩展 chart.py：每个节点一个方框，框内用文字写出“国内 / 国外”两个突破状态（文字是语义，颜色只是冗余提示）；
+       目标节点用墨蓝实心；颜色一律写成 var(--chart-*, 回退值)，规则见 references/design.md「示意图」 -->
+  {{产业链图 SVG}}
+  <figcaption>{{图 3-2 · 一句话说明目标公司卡在哪个环节、国内外各到了哪一档（示意图，依据〔Sx〕；状态截至 YYYY-MM；不按比例）}}</figcaption>
+</figure>
+<!-- 状态四档（国内外同一尺度），标签文字必须与样式类一一对应：
+       已量产供货  <span class="st st-prod" data-side="domestic" data-src="Sx">已量产供货</span>      须有一手来源（附录 B 条目标 data-tier="primary"）
+       已送样/验证中 <span class="st st-sample" …>已送样/验证中</span>                                 须指明依据来源
+       已披露研发  <span class="st st-rd" …>已披露研发</span>                                          须指明依据来源
+       公开证据不足 <span class="st st-gap" …>公开证据不足</span> + <span class="gap">[DATA NEEDED: 缺什么证据；检索范围与截止日期]</span>
+       未突破      <span class="st st-none" data-scope="检索或否定的范围" data-src="Sx">未突破</span>    只有范围明确、直接支撑否定的材料才能写；查不到不等于未突破 -->
+<table class="compact" data-kind="chain">
+  <thead><tr><th style="width:11%">节点</th><th style="width:15%">在链条中的作用</th><th style="width:19%">为何关键（能否替换 / 决定认证 / 供货瓶颈）</th><th>国内状态</th><th>国外状态</th><th style="width:9%">截至</th><th style="width:8%">来源</th></tr></thead>
   <tbody>
-    <tr><td>{{上游 / 中游 / 下游}}</td><td>{{内容}}</td><td>{{厂商}}</td></tr>
+    <tr data-node="{{N1 节点名}}" data-target="yes" data-asof="{{YYYY-MM}}"><td><strong>{{节点名，目标节点加粗}}</strong></td><td>{{作用}}</td><td>{{为何关键}}</td><td>{{<span class="st st-sample" data-side="domestic" data-src="Sx">已送样/验证中</span> 代表厂商；按性能档位分别判定（中低端已突破不等于高端已突破）}}</td><td>{{<span class="st st-prod" data-side="foreign" data-src="Sx">已量产供货</span> 代表厂商}}</td><td>{{YYYY-MM}}</td><td>〔Sx〕</td></tr>
   </tbody>
 </table>
+<p class="note">“国内”的归属须固定规则并分别披露：主体控制权、产品设计归属、制造地（见 4.3 候选池）。状态超过 18 个月未更新的，写“信息较旧，需访谈核实”。原文是否真的支撑状态，需人工回查来源。</p>
 
-<!-- ========== 四 市场与竞品 ========== -->
-<h2 id="s4">四、市场与竞品</h2>
-<h3>4.1 市场规模</h3>
+<!-- ========== 四 赛道定位、市场与竞品 ========== -->
+<h2 id="s4">四、赛道定位、市场与竞品</h2>
+<h3>4.1 赛道定位</h3>
+<p>{{一句话：这家公司卡在产业链哪个环节，国内外是否已有突破，值不值得盯。结论必须允许“未突破 / 正在突破 / 已红海量产”三种，不预设前提。}}</p>
+<table class="compact" data-kind="position" data-list-version="{{重点领域清单的版本或日期，如 2026-11 版；没有清单就删掉本属性，并在重点领域栏写 [DATA NEEDED: 待确认]}}">
+  <thead><tr><th style="width:13%">产品线</th><th style="width:14%">链条节点</th><th style="width:17%">重点领域</th><th>结论与依据</th><th>什么证据会改变判断</th><th style="width:8%">来源</th></tr></thead>
+  <tbody>
+    <tr data-line="{{产品线 A}}" data-phase="{{未突破 / 正在突破 / 已红海量产}}" data-verdict="{{跟踪 / 观察 / 暂缓}}"><td>{{产品线 A}}</td><td>{{对应 3.7 的节点}}</td><td>{{命中哪项重点领域}}</td><td>{{跟踪 / 观察 / 暂缓}}：{{依据}}</td><td>{{拿到什么证据会改判}}</td><td>〔Sx〕</td></tr>
+  </tbody>
+</table>
+<p class="note">多产品公司逐条产品线判断。与既有小节分工：3.1 说产品装在哪里，3.4 负责指标，3.7 负责产业链事实，本章引用这些结果，〇章只摘要。</p>
+<h3>4.2 市场规模与国产替代空间</h3>
 <figure><!--CHART:market--><figcaption>{{图 4-1 · 一句话说出规模与增速的要点}}</figcaption></figure>
 <p><strong>Top-down（自上而下）。</strong>{{第三方口径与数字〔Sx〕；与 BP 口径是否一致。}}</p>
-<p><strong>Bottom-up（自下而上）。</strong>{{公式 = 出货量 × 单位用量 × 单价；每个输入的来源；缺失单价用情景表。}}</p>
-<h3>4.2 竞争格局：全球头部与上市公司</h3>
-<table class="compact financial">
-  <thead><tr><th style="width:15%">公司</th><th style="width:13%">营收</th><th style="width:15%">归母净利</th><th style="text-align:left">与目标公司的重叠（角色：外售 / 自用 / 客户兼潜在自研方）</th></tr></thead>
+<p><strong>Bottom-up（自下而上）。</strong>{{公式 = 同年度下游出货量 × 单机实际用量 × 同口径采购单价 × (1 − 国产化率)；每个输入的来源。}}</p>
+<p>国产替代空间分两层：① 存量替代上限 = 目标地区、目标应用、同一产品层级的年度采购额 × 境外供应占比；② 期限内可争取空间，在①基础上按适配规格、采购渠道、认证和切换周期逐项收窄。公式链：全球规模 → 中国规模 → 本环节价值占比 → 当前国产化率 → 剩余可替代空间。</p>
+<table class="compact" data-kind="substitution">
+  <thead><tr><th style="width:15%">步骤</th><th>输入或结果</th><th style="width:10%">数值</th><th style="width:8%">单位</th><th style="width:7%">年份</th><th style="width:13%">口径</th><th style="width:9%">来源</th></tr></thead>
   <tbody>
-    <tr><td>{{公司 代码}}</td><td>{{数}}</td><td>{{数}}</td><td style="text-align:left">{{重叠与产品进展}}〔Sx〕</td></tr>
+    <tr data-step="1" data-scope="全球" data-level="{{芯片 / 模块 / 整机}}" data-year="{{YYYY}}" data-method="top-down"><td>1 全球规模</td><td>{{输入}}</td><td data-col="value">{{数字或 <span class="gap">[DATA NEEDED: …]</span>}}</td><td data-col="unit">{{单位}}</td><td>{{YYYY}}</td><td>全球·{{层级}}</td><td>〔Sx〕</td></tr>
+    <tr data-step="2" data-scope="中国" data-level="{{同上}}" data-year="{{YYYY}}" data-method="top-down"><td>2 换算：中国规模</td><td>{{输入；口径一变（全球→中国、整机→芯片、通道数→芯片数）就在这里写“换算”}}</td><td data-col="value">{{…}}</td><td data-col="unit">{{…}}</td><td>{{YYYY}}</td><td>中国·{{层级}}</td><td>〔Sx〕</td></tr>
+    <tr data-step="3" data-scope="中国" data-level="{{同上}}" data-year="{{YYYY}}" data-method="top-down" data-layer="cap"><td>3 存量替代上限</td><td>{{= 年度采购额 × 境外供应占比；缺关键输入时交付有依据的上下界，或公式加缺口}}</td><td data-col="value">{{…}}</td><td data-col="unit">{{…}}</td><td>{{YYYY}}</td><td>中国·{{层级}}</td><td>〔Sx〕</td></tr>
+    <tr data-step="4" data-scope="中国" data-level="{{同上}}" data-year="{{YYYY}}" data-method="bottom-up" data-layer="reachable"><td>4 期限内可争取空间</td><td>{{下游出货量 × 单机用量 × 采购单价 × (1 − 国产化率)，再按规格、渠道、认证、切换周期收窄}}</td><td data-col="value">{{…}}</td><td data-col="unit">{{…}}</td><td>{{YYYY}}</td><td>中国·{{层级}}</td><td>〔Sx〕</td></tr>
+    <tr data-step="5" data-scope="中国" data-level="{{同上}}" data-year="{{YYYY}}" data-method="reconcile"><td>5 两条路径的差异</td><td>{{输入来源、共同假设、差异原因；输入同源时披露校验的局限}}</td><td data-col="value">{{…}}</td><td data-col="unit">{{…}}</td><td>{{YYYY}}</td><td>中国·{{层级}}</td><td>〔Sx〕</td></tr>
+    <tr data-step="6" data-scope="中国" data-level="{{同上}}" data-year="{{YYYY}}" data-method="sensitivity"><td>6 单价敏感性</td><td>{{单价 ±X% 对可争取空间的影响}}</td><td data-col="value">{{…}}</td><td data-col="unit">{{…}}</td><td>{{YYYY}}</td><td>中国·{{层级}}</td><td>〔Sx〕</td></tr>
+    <tr data-step="7" data-scope="中国" data-level="{{同上}}" data-year="{{YYYY}}" data-method="export-control"><td>7 出口管制</td><td>{{对“国外已突破但买不到”的影响；没有官方来源就写缺口}}</td><td data-col="value">{{…}}</td><td data-col="unit">{{…}}</td><td>{{YYYY}}</td><td>中国·{{层级}}</td><td>〔Sx〕</td></tr>
   </tbody>
 </table>
-<h3>4.3 竞争格局：创业公司</h3>
-<table class="compact">
-  <thead><tr><th style="width:12%">公司</th><th style="width:7%">地点</th><th>产品重点</th><th>最新进展与融资</th><th>与目标公司相比</th></tr></thead>
+<p class="note">缺关键输入时，数值栏写 [DATA NEEDED: …] 并保留公式，这是合格输出；不得用估值补。分项合计、比例与倍数的算术仍需作者自查。</p>
+<h3>4.3 竞争格局：候选池</h3>
+<p data-kind="pool-scope">{{检索范围（来源与关键词）；截止 YYYY-MM；排除了哪类主体及理由（代理商、无产品证据的概念公司等；没有排除就写“未排除”）。公开可查范围内尽列，非穷尽。}}</p>
+<p>纳入标准：有可定位的同类产品资料（型号、规格书、公告或招股书之一），并有至少一条可核验的公开来源。国内外都不设数量上限；单张表不超过 12 行，池子大时按“国内/国外 × 突破档位”拆成多张窄表。</p>
+<table class="compact" data-kind="pool">
+  <thead><tr><th style="width:15%">公司</th><th style="width:8%">国别</th><th style="width:15%">主体角色</th><th>核心产品</th><th style="width:15%">当前阶段</th><th style="width:8%">来源</th></tr></thead>
   <tbody>
-    <tr><td>{{公司}}</td><td>{{地点}}</td><td>{{产品}}</td><td>{{进展}}〔Sx〕</td><td>{{对比}}</td></tr>
+    <tr data-company="{{公司全称}}" data-asof="{{YYYY-MM}}"><td>{{公司全称}}</td><td>{{国别 / 地区}}</td><td>{{独立公司 / 上市集团业务线 / 自用厂商 / 客户兼潜在自研方}}</td><td>{{型号}}</td><td>{{<span class="st st-prod" data-src="Sx">已量产供货</span>}}</td><td>〔Sx〕</td></tr>
   </tbody>
 </table>
+<table class="compact" data-kind="pool-follow">
+  <thead><tr><th style="width:15%">公司</th><th>最新融资或上市板块</th><th style="width:15%">是否列入定向拜访池</th><th>下一步核实事项</th><th style="width:8%">来源</th></tr></thead>
+  <tbody>
+    <tr data-company="{{公司全称，须在上表出现}}"><td>{{公司全称}}</td><td>{{融资或上市；是否有可识别的独立投资主体}}</td><td>{{是 / 观察 / 否}}</td><td>{{下一步核实什么}}</td><td>〔Sx〕</td></tr>
+  </tbody>
+</table>
+<p class="note">国内厂商另写主体控制权、产品设计归属、制造地。海外龙头主要作性能对标，可不列入跟进表。</p>
+<h3>4.4 竞争格局：Top 10 重点标注</h3>
+<p data-kind="rank-basis">{{排序主轴：先看该细分产品的对外销售额或份额（一手或有明确方法的数据），其次量产与头部客户，再次核心指标档位；并列保留同名次。数据不足时写“因缺乏细分营收，暂按 XX 归入第 X 梯队”，不强排。集团收入、融资额、客户 logo、未披露值不作为排名输入。资料不足以判定名次时，改为“已核实的重点对标厂商，不排序”，并把表上的 data-mode 改为 benchmark。}}</p>
+<table class="compact" data-kind="top" data-mode="ranked">
+  <thead><tr><th style="width:7%">名次</th><th style="width:14%">公司</th><th>型号与关键指标（单位、测试条件）</th><th>阶段与客户</th><th>入选理由</th><th style="width:8%">来源</th></tr></thead>
+  <tbody>
+    <tr data-company="{{公司全称，须在候选池出现}}" data-rank="{{1}}"><td>{{1}}</td><td>{{公司}}</td><td>{{型号；指标；条件}}</td><td>{{阶段；代表客户}}</td><td>{{为什么排进前十：依据排序主轴，写事实}}</td><td>〔Sx〕</td></tr>
+  </tbody>
+</table>
+<p class="note">Top 10 在国内外合并后的完整候选池里评出，不是先截断海外再合并。其余厂商见 4.3，每家一行。</p>
+<h3>4.5 本公司与龙头的差距对照</h3>
+<p>{{写清比较的是哪个型号、什么条件、什么证据、还缺什么；这一节可以直接转成下一轮客户访谈的问题。同型号层级、同测试条件才计算差距，否则写“不可比”及原因。规格书只能支持标称性能，量产结论另找交付证据。}}</p>
+<table class="compact" data-kind="gap-compare" data-lead-company="{{龙头公司全称，须在候选池出现}}">
+  <thead><tr><th style="width:12%">指标</th><th style="width:20%">测试条件（龙头 / 本公司）</th><th>龙头（型号·值）</th><th>本公司（型号·值）</th><th>差距</th><th style="width:8%">来源</th></tr></thead>
+  <tbody>
+    <tr data-metric="{{指标名}}" data-cond-lead="{{龙头的测试条件}}" data-cond-target="{{本公司的测试条件}}" data-comparable="{{yes / no}}"><td>{{指标}}</td><td>{{条件 / 条件}}</td><td>{{型号·值}}</td><td>{{型号·值；未披露写缺口}}</td><td data-col="diff">{{差距；两边条件不同则写“不可比：原因”}}</td><td>〔Sx〕</td></tr>
+  </tbody>
+</table>
+<h3>4.6 竞争格局判断</h3>
 <p>{{透过名单看本质：竞争已转向哪个维度，目标公司的窗口取决于什么。}}</p>
 
 <!-- ========== 五 团队 ========== -->
@@ -285,7 +344,7 @@
 <h2 id="sa">附录 A：访谈问题清单</h2>
 <h3>A.1 管理层访谈</h3>
 <ol class="qa">
-  <li>{{每一个未核验事项与 [DATA NEEDED] 缺口都对应一个问题}}</li>
+  <li>{{每一个未核验事项与 [DATA NEEDED] 缺口都对应一个问题；构建时会核对：不同的缺口数 ≤ 这里的问题数}}</li>
 </ol>
 <h3>A.2 外部工艺专家访谈</h3>
 <p class="note">以下问题为本报告拟制，用来弥补无法现场观摩的缺口，不是外部资源。</p>

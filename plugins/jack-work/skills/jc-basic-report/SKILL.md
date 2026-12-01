@@ -1,6 +1,6 @@
 ---
 name: jc-basic-report
-description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.3 (投资要点、概念、公司概况与 BP 核验、产品形态与技术指标、市场与竞品、团队、经营、估值、风险、附录含经验证的直观认知资源). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
+description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.4 (投资要点、概念、公司概况与 BP 核验、产品形态与技术指标、产业链突破状态、赛道定位与市场竞品含国内外候选池与国产替代空间、团队、经营、估值、风险、附录含经验证的直观认知资源). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
 version: 0.1.5
 ---
 
@@ -14,7 +14,7 @@ version: 0.1.5
 
 | 路径 | 作用 |
 |---|---|
-| `references/outline.md` | 报告大纲与验收标准（V 0.0.3）。动笔前先读 |
+| `references/outline.md` | 报告大纲与验收标准（V 0.0.4）。动笔前先读 |
 | `references/design.md` | 版式规则与组件用法（从 Kami 精简），以及 Theme、Sheet 分页、Page chrome、目录页码、打印的规则 |
 | `references/charts.md` | 图表 JSON 规格与各 Theme 的图表色板 |
 | `references/docx.md` | 导出 docx：依赖、字体、样式与 CSS 的对应、页眉页码、排错 |
@@ -26,9 +26,10 @@ version: 0.1.5
 | `scripts/build.py` | 源文件 + 图表规格 + Settings → 单文件 HTML |
 | `scripts/settings.py` | Settings 的合并与校验规则（`SCHEMA`），由 build.py 调用 |
 | `scripts/chart.py` | Kami 图表生成器（MIT），由 build.py 调用 |
+| `scripts/track_check.py` | 赛道定位部分（产业链状态、候选池、Top 10、差距对照、赛道定位、国产替代空间）的构建期结构检查；build.py 会调用，也可单独跑 |
 | `scripts/verify_resources.py` | 附录 C 资源的联网验证（`verify`）与离线结构检查（`check`，build.py 也会调用）；产出并检查项目里的 `evidence.json` |
 | `scripts/docx/` | 报告 HTML → 可编辑 docx（pandoc + python-docx），含 LibreOffice 渲染与逐页对比工具 |
-| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告，`sample-edge` 放极端情形，`sample-product-form` 是虚构标的“示例幅相科技”的产品形态与附录 C 样例（含真实核验过的 `evidence.json` 和完整的 `candidates.json`） |
+| `tests/` | 构建与浏览器测试；`tests/fixtures/sample` 是以沐曦股份为例的样例报告，`sample-edge` 放极端情形，`sample-product-form` 是虚构标的“示例幅相科技”的产品形态与附录 C 样例（含真实核验过的 `evidence.json` 和完整的 `candidates.json`），`sample-track-position` 是同一虚构标的的赛道定位样例（产业链状态、国内外候选池、国产替代空间；含来源核对结果 `sources.verified.json`、检索原始输出和核对脚本 `verify_sources.py`） |
 
 ## 流程
 
@@ -40,22 +41,47 @@ version: 0.1.5
 
 ### 2. 查公开资料（并行子代理）
 
-BP 只是一方说法，至少派三个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
+BP 只是一方说法，至少派四个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
 
 - **核验**：
   - 工商信息、历次股权变动。上市公司股东或合资方的公告（巨潮、上交所、深交所）是首要来源。
   - 团队履历、前雇主交易、竞业与诉讼。
   - 输出核验表：主张 | 状态（已核验 / 部分核验 / 矛盾 / 无法核验）| 证据。
-- **市场与竞品**：
-  - 按产品线列全球头部（含海外）、A 股/港股可比公司、创业公司（≥3 家）。注明外售 / 自用角色、最新财务、产品进展。
-  - 第三方市场数据要写明口径。
-  - 产品技术指标给出行业典型值和测试条件。
+- **产业链与国内厂商盘点**（对应 3.7、4.1、4.2、4.3）：
+  - 产业链各节点国内外的突破状态（四档）与依据，每条带截至年月和一手来源；国内厂商另记主体控制权、产品设计归属、制造地。
+  - 国内全部符合纳入标准的厂商（不设上限），含最新融资或上市板块；市场规模、国产化率、单机用量等替代空间的输入，写明口径（全球 / 中国、年份、芯片 / 模块 / 整机、金额 / 出货量）。
+  - 查不到的写 `[DATA NEEDED]`，**不要把“查不到”写成“未突破”**。
+- **全球厂商与规格书对标**（对应 4.3 到 4.5）：
+  - 海外全部符合纳入标准的厂商（不设上限）及核心型号，强制检索原厂规格书、官方产品页、SEC / 交易所文件、Yole / Omdia 等公开摘要，英文关键词。
+  - 指标写明型号、单位、测试条件、典型值或保证值、来源页码；同名指标工况不同的分别记，不强行对齐。
 
 - **产品形态与资源**（对应 3.1 和附录 C）：
   - 产品形态：交付物与型号、可确认的内部组成、在系统或产线中的位置、与相邻设备怎么配合、典型场景。每个关系附来源页码；区分“目标型号已披露”与“行业典型”。
   - 资源检索：按附录 C 三类（视频与博主、学者与代表作、招股书/专利/手册的工艺图）**实际检索**，产出候选清单，不得凭模型记忆写任何标题、账号、学者或论文。找不到就如实写缺口。流程见下文「资源验证」。
 
 子代理的结论是输入，不是事实。关键数字回查，矛盾之处写进报告。
+
+#### 赛道定位（3.7 与第四章）
+
+行业部分要回答：这家公司卡在产业链哪个环节、国内外是否已有厂商突破、谁是龙头、差距多大、国产替代空间多大。结构化表格用 `data-kind` 标出，构建时由 `scripts/track_check.py` 逐行检查；**没有这些表的旧报告不受影响**，`--draft` 预览不做检查。报告里只要有一张被识别的赛道表，其余 `data-kind` 不在下表里的表就会报错（多半是拼写错误，否则这张表会悄悄跳过检查）；但如果所有表的 `data-kind` 都拼错，整套检查不会触发，所以写完先跑一次 `python3 <skill>/scripts/track_check.py 报告.src.html`，确认输出 `OK（检查了 N 张赛道表）`；如果提示“未检查”（退出码 2），说明一张表都没被识别。
+
+| `data-kind` | 位置 | 检查什么 |
+|---|---|---|
+| `chain` | 3.7 | 每个节点国内、国外各恰好一个状态标签，带截至年月；有目标节点；状态标签文字与样式类一一对应 |
+| `position` | 4.1 | 阶段（未突破 / 正在突破 / 已红海量产）、结论（跟踪 / 观察 / 暂缓）取值固定；重点领域清单带版本或日期，没有就写缺口；结论在〇章有呼应（`data-kind="position-echo"`） |
+| `substitution` | 4.2 | 存量上限与期限内可争取两层；自上而下、自下而上、差异原因、敏感性、出口管制五类行都在；口径（全球 / 中国、芯片 / 模块 / 整机、年份）逐行声明，口径一变必须写“换算”；数值栏要么有数字要么有缺口 |
+| `pool` / `pool-follow` | 4.3 | 角色取固定四种；每行一个状态标签；单表不超过 12 行；公司不重复；有检索留痕（`data-kind="pool-scope"`：检索范围、截止年月、排除了什么、“非穷尽”） |
+| `top` | 4.4 | 公司必须在候选池里（排名从完整池产生，海外不先截断）；名次按“并列保留同名次”，不超过 10；不得出现加权总分；行数不超过池大小，不凑数；资料不足时用 `benchmark` 模式，不排序 |
+| `gap-compare` | 4.5 | 两边测试条件不同则差距栏必须写“不可比”并标 `data-comparable="no"` |
+
+- **状态四档**（国内外同一尺度）：已量产供货 / 已送样/验证中 / 已披露研发 / 公开证据不足；“未突破”只有带明确检索范围（`data-scope`）和直接支撑来源（`data-src`）才能写。**“查不到”不等于“未突破”**。
+  - 什么算“已量产供货”的一手证据：年报、招股书或公告里写明批量交付，或厂商产品页明确标注的量产状态（如 In Production），**且能对应到具体型号和应用**。只有“大规模量产”的新闻标题、产线投产、公司总收入，或只有媒体转述的，不算：自述量产但无佐证的降级为“已送样/验证中”并注明（见样例里的康希通信）。
+  - 只有产品页、没有标注供货状态的（如样例里的 ADI、Axiro），写“公开证据不足”并写明缺什么，不要推断为量产或未量产。
+  - 来源要核对：`sample-track-position` 的做法是先让检索子代理给出来源与逐字引文，再用程序联网核对页面身份，并确认每条引文真的出现在页面里；找不到的引文一律不用。这只证明“原话在页面上”，不证明“据此写的结论成立”。
+- **一手证据**：附录 B 的来源条目用 `data-tier="primary|secondary|media"` 标档位（规格书、公告、招股书 > 券商、协会 > 媒体）；转载标 `data-origin="Sx"`，按原始来源计。“已量产供货”必须有至少一条一手来源，否则构建失败。档位是作者标注的，脚本只能检查标了没有、对不对得上，**原文是否真的支撑结论仍需人工回查来源**。
+- **时效**：每条状态带 `data-asof`（YYYY-MM），超过 18 个月须写“信息较旧，需访谈核实”；这要求 `<meta name="report-date">`。
+- **缺口计入附录 A**：不同的 `[DATA NEEDED]` 缺口数不得多于附录 A.1 的问题数。
+- 算术（分项合计、比例、倍数）仍靠作者自查，脚本不替你算。
 
 #### 资源验证（附录 C）
 
@@ -153,6 +179,7 @@ uv run --with pytest --with playwright --with python-docx --with pymupdf --with 
 ```
 
 - 用本机 Chrome 跑，无需下载浏览器。不带 `--report` 时测试内置样例。
+- 赛道定位部分的测试全部离线：`track_check.py` 用一个能生成合格报告的构建器，每条规则都有反例（海外第六名进入 Top 10、全池仅七家、超过 20 家拆表、无一手证据不得标量产供货、查不到不得写未突破、同名指标不同工况标不可比、口径混用）；样例 `sample-track-position` 另做 HTML 与 Word 两层的检查。
 - 覆盖：构建脚本与 Settings 校验、Theme（切换、记忆、图表色板）、分页（Sheet 数量与 A4 尺寸、Block 不跨 Sheet、Oversized table、关闭分页）、Page chrome、侧栏目录（生成、页码、跳转高亮、折叠及记忆）、批注（高亮、划线、备注、刷新后位置不漂移、「未定位」、删除、列表跳转、导出导入）、打印（白底、每张 Sheet 一页）、docx 导出（样式、内容、页眉页码、渲染）。
 - 附录 C 的测试全部离线：`verify_resources.py` 用假的抓取函数覆盖通过、失败、环境不可达三条路径和三个必须失败的反例（登录页返回 200、同名不同作者、真实视频讲的是另一产品层级）；样例 `sample-product-form` 检查证据清单、构建、浏览器（无 Oversized 警告、目录、三主题）和 Word 读回。真实联网验证只在 `verify` 子命令里发生。
 - 页眉页脚类的通用断言从报告 `<title>` 取公司名，所以 `--report` 换成别的公司也能用；只针对某个样例措辞的断言留在该样例的测试里。

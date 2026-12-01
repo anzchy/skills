@@ -82,6 +82,12 @@ TRANSFORM = r"""
   q('span.dir').forEach(s => {
     s.dataset.customStyle = s.classList.contains('up') ? 'DirUp' : s.classList.contains('down') ? 'DirDown' : 'DirMid';
   });
+  // 突破状态标签：文字照常导出，样式映射到字符样式
+  const stMap = {'st-prod': 'StProd', 'st-sample': 'StSample', 'st-rd': 'StRd', 'st-gap': 'StGap', 'st-none': 'StNone'};
+  q('span.st').forEach(s => {
+    const cls = [...s.classList].find(c => stMap[c]);
+    if (cls) s.dataset.customStyle = stMap[cls];
+  });
   // 5. paragraph-level named styles
   const wrap = (el, style) => { const d = document.createElement('div'); d.dataset.customStyle = style; el.replaceWith(d); d.appendChild(el); };
   q('p.note').forEach(p => wrap(p, 'Note'));
@@ -121,8 +127,12 @@ TRANSFORM = r"""
   });
 
   // 8. record per-table kind and column widths (same order pandoc will emit)
+  // data-kind on the report's own tables (chain, pool, top, ...) names what the table means for build-time checks;
+  // it is not a Word layout kind, so those tables lay out by their CSS class like any other data table.
+  const semantic = new Set(['chain', 'pool', 'pool-follow', 'top', 'gap-compare', 'position', 'substitution']);
   const tables = q('table').map(t => {
-    const kind = t.dataset.kind || (t.classList.contains('financial') ? 'financial'
+    const own = t.dataset.kind && !semantic.has(t.dataset.kind) ? t.dataset.kind : '';
+    const kind = own || (t.classList.contains('financial') ? 'financial'
                : t.classList.contains('spec') ? 'spec' : 'compact');
     const first = t.querySelector('tr');
     const widths = first ? [...first.children].map(c => {
