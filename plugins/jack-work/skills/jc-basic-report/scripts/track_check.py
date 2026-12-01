@@ -123,6 +123,7 @@ class _Doc(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.tables: list[_Table] = []
+        self.unknown_kinds: list[str] = []    # top-level tables whose data-kind is not a track kind (usually a typo)
         self.blocks: list[dict] = []          # non-table elements carrying data-kind
         self.sources: dict[str, dict] = {}
         self.meta: dict[str, str] = {}
@@ -163,6 +164,8 @@ class _Doc(HTMLParser):
                 self._table_depth = 1
             elif self._table is not None:
                 self._table_depth += 1
+            elif a.get("data-kind"):
+                self.unknown_kinds.append(a["data-kind"])
         elif self._table is not None and self._table_depth == 1:
             if tag == "thead":
                 self._in_thead = True
@@ -302,6 +305,10 @@ def check_track(html: str) -> "list[str]":
         return []
     errs: list[str] = []
     kinds = {t.kind for t in doc.tables}
+    for k in doc.unknown_kinds:
+        # once a report uses the track tables, a table with another data-kind is almost surely a typo and would
+        # silently skip every check
+        errs.append(f"表格的 data-kind=\"{k}\" 不是赛道定位的表格种类（{' / '.join(TRACK_KINDS)}）：拼写错误会让这张表不被检查")
 
     report_date = None
     rd = doc.meta.get("report-date", "")
@@ -601,10 +608,16 @@ def main(argv: "list[str]") -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("html", type=Path, help="报告源文件")
     a = ap.parse_args(argv)
-    errs = check_track(a.html.read_text(encoding="utf-8"))
+    html = a.html.read_text(encoding="utf-8")
+    n = len(parse(html).tables)
+    if n == 0:
+        print("未检查：没有找到带 data-kind 的赛道定位表（chain / pool / pool-follow / top / gap-compare / position / substitution）；"
+              "若本应有，多半是 data-kind 拼错了", file=sys.stderr)
+        return 2
+    errs = check_track(html)
     for e in errs:
         print("ERROR: " + e, file=sys.stderr)
-    print("OK" if not errs else f"FAIL {len(errs)}")
+    print(f"OK（检查了 {n} 张赛道表）" if not errs else f"FAIL {len(errs)}")
     return 1 if errs else 0
 
 

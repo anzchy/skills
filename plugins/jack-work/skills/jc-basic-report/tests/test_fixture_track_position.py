@@ -311,3 +311,38 @@ def test_word_has_every_new_table_as_editable_text_and_the_diagram_as_a_picture(
     assert "data-" not in body and "class=" not in body, "no markup leaks into the document"
     for want in ("3.7 产业链", "4.1 赛道定位", "4.3.1 国外厂商", "4.4 竞争格局：Top 10 重点标注", "A.1 管理层访谈"):
         assert want in body, want
+
+
+# ---------- 批注与打印 ----------
+
+def test_evidence_in_the_new_sections_can_be_annotated_in_prose_and_in_a_table_cell(context, tp_report):
+    from conftest import Reader
+    r = Reader(context.new_page(), tp_report.as_uri()).open()
+    r.select_text("#report p:has-text('示例公司卡在')", 0)
+    r.toolbar("yellow")
+    r.select_text("#report table[data-kind='chain'] tbody tr:nth-child(2) td:nth-child(3)", 0)
+    r.write_note("为什么是这个环节？")
+    items = r.note_items()
+    # the list follows document order, not creation order: the table cell sits in 3.7, before the 4.1 paragraph
+    assert len(items) == 2 and {i["note"] for i in items} == {"", "为什么是这个环节？"}
+    quotes = [i["quote"] for i in items]
+    r.reopen()
+    assert [i["quote"] for i in r.note_items()] == quotes, "positions survive a reload"
+    assert not r.errors
+
+
+def test_printing_in_the_black_theme_is_white_and_keeps_both_sides_of_every_status_readable(context, tp_report, tmp_path):
+    import pymupdf
+    page = open_report(context, tp_report)
+    page.evaluate("() => { document.documentElement.dataset.theme = 'black'; }")
+    page.wait_for_timeout(300)
+    page.pdf(path=str(tmp_path / "track.pdf"), print_background=True, prefer_css_page_size=True)
+    pdf = pymupdf.open(str(tmp_path / "track.pdf"))
+    assert pdf.page_count == page.locator("#report .sheet").count()
+    pix = pdf[0].get_pixmap(dpi=36)
+    assert all(abs(a - 255) <= 2 for a in pix.pixel(3, 3)[:3]), "printed on the white print palette"
+    text = "\n".join(p.get_text() for p in pdf)
+    for label in ("已量产供货", "公开证据不足", "已披露研发", "已送样/验证中"):
+        assert label in text, label
+    for want in ("国内", "国外", "芯片设计：幅相控制", "不可比"):
+        assert want in text, want

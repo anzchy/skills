@@ -525,3 +525,15 @@ def test_the_same_gap_text_repeated_counts_once():
         ("N2 芯片设计", "yes", "2026-11", chip("公开证据不足", "domestic", "") + GAP, chip("公开证据不足", "foreign", "") + GAP),
     ]))
     assert not has(errs(report(chain=chain, a1=6)), "附录 A.1")
+
+
+# ---------- 拼写错误不能让表悄悄跳过检查 ----------
+
+def test_a_misspelled_data_kind_next_to_real_track_tables_is_reported_not_skipped():
+    typo = report().replace('data-kind="top"', 'data-kind="tpo"')
+    out = errs(typo)
+    assert has(out, 'data-kind="tpo" 不是赛道定位的表格种类')
+
+
+def test_a_report_with_only_unknown_kinds_is_still_left_alone():
+    assert errs('<main><table data-kind="chian"><tr><td>x</td></tr></table></main>') == []

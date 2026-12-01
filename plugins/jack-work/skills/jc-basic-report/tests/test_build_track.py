@@ -50,4 +50,7 @@ def test_the_track_check_also_runs_from_the_command_line(tmp_path):
     assert res.returncode == 1 and "FAIL" in res.stdout and "排名必须从完整候选池产生" in res.stderr
     src.write_text(report(), encoding="utf-8")
     ok = subprocess.run([sys.executable, str(SKILL / "scripts" / "track_check.py"), str(src)], capture_output=True, text=True)
-    assert ok.returncode == 0 and ok.stdout.strip() == "OK"
+    assert ok.returncode == 0 and ok.stdout.strip() == "OK（检查了 7 张赛道表）"
+    src.write_text('<main><table data-kind="chian"><tr><td>x</td></tr></table></main>', encoding="utf-8")
+    none = subprocess.run([sys.executable, str(SKILL / "scripts" / "track_check.py"), str(src)], capture_output=True, text=True)
+    assert none.returncode == 2 and "未检查" in none.stderr and "OK" not in none.stdout, "nothing checked is not a pass"
