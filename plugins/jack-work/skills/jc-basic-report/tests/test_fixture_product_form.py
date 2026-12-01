@@ -87,6 +87,20 @@ def test_the_sample_wording_stays_inside_what_the_evidence_says(evidence, source
     assert "摘要" in s14["locator"] and "依据摘要" in source_html, "only the abstract was read, and the report says so"
 
 
+def test_what_the_report_says_about_adar1000_is_what_its_product_page_says(evidence, source_html):
+    """The ADI page gives band, channels, 360° phase range, 2.8° phase resolution, >=31 dB gain range and <=0.5 dB gain
+    resolution. It does not give a phase bit count (360/2.8 is about 7 bits, not 6), a package or a block diagram, and
+    an earlier version of this sample said '6 位移相、6 位增益调节、LGA 封装' for it. A quote check against the live page
+    found those three unsupported (see sample-track-position/sources.verified.json)."""
+    assert "LGA" not in source_html
+    for m in re.finditer(r"ADAR1000[^〕]*〔S15〕", source_html):
+        assert "6 位" not in m.group(0) and "LGA" not in m.group(0), m.group(0)
+    s15 = next(r for r in evidence["records"] if r.get("source_id") == "S15")
+    for bad in ("LGA", "每通道 6 位", "88 端子", "Functional Block Diagram", "功能框图"):
+        assert bad not in s15["content_basis"] + s15["learn"] + s15["locator"], bad
+    assert "2.8° 相位分辨率" in s15["learn"] and "≥31 dB 增益调节范围" in s15["content_basis"]
+
+
 def test_no_rejected_resource_leaks_into_the_report_as_a_link(evidence, source_html):
     for r in (r for r in evidence["records"] if r["status"] == "rejected" and r["url"]):
         assert r["url"] not in source_html, f"{r['id']} was not verified but is linked: {r['url']}"
@@ -249,7 +263,7 @@ def test_word_keeps_the_relationships_as_an_editable_table_not_only_in_the_pictu
         assert any(want in c for c in cells), want
 
 
-LOCATOR_TOKEN = {"S10": "03:10", "S11": "01:32", "S12": "00:19", "S13": "281", "S14": "摘要", "S15": "功能框图",
+LOCATOR_TOKEN = {"S10": "03:10", "S11": "01:32", "S12": "00:19", "S13": "281", "S14": "摘要", "S15": "2.8°",
                  "S16": "第 74 页", "S17": "FIG. 1A"}
 
 
