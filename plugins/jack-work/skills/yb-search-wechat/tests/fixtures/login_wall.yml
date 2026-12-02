@@ -1,0 +1,62 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "元宝" [ref=e7] [cursor=pointer]:
+            - /url: /ihome
+            - generic [ref=e8]: 
+          - search [ref=e9]:
+            - generic [ref=e10]:
+              - img [ref=e11]
+              - textbox "搜索关键词" [ref=e13]:
+                - /placeholder: 搜索
+                - text: 芯动联科
+              - button "清空" [ref=e14] [cursor=pointer]:
+                - img [ref=e15]
+              - button "语音输入" [ref=e18] [cursor=pointer]:
+                - generic [ref=e19]: 
+              - button "拍照上传" [ref=e20] [cursor=pointer]:
+                - generic [ref=e21]: 
+              - button "搜索" [ref=e22] [cursor=pointer]:
+                - generic [ref=e23]: 
+              - generic:
+                - generic:
+                  - generic: 拖拽图片添加到对话中
+        - generic [ref=e24]:
+          - link "设为默认" [ref=e25] [cursor=pointer]:
+            - /url: https://search.sogoucdn.com/searchweb/html/setdefault/index.html
+          - link "反馈" [ref=e26] [cursor=pointer]:
+            - /url: https://fankui.so.qq.com/intl/web/index/type/4?query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+          - button "登录" [ref=e28] [cursor=pointer]
+      - navigation "内容类型" [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - link "AI模式" [ref=e32] [cursor=pointer]:
+              - /url: /iaimode/search?sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&last_uuid=250c7948-e90b-43b9-973f-d9e8bd40005f&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91&search_nav=all%2Cxueshu%2Cweixin_article%2Cweixin_video%2Cpic%2Cgov%2Cmedia
+            - link "全部" [ref=e33] [cursor=pointer]:
+              - /url: /isearch?sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+            - link "学术科普" [ref=e34] [cursor=pointer]:
+              - /url: /isearch?tab=xueshu&sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+            - generic: 公众号
+            - link "视频" [ref=e35] [cursor=pointer]:
+              - /url: /isearch?tab=weixin_video&sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+            - link "图片" [ref=e36] [cursor=pointer]:
+              - /url: /ipics?sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91&keyword=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+            - link "组织机构" [ref=e37] [cursor=pointer]:
+              - /url: /isearch?tab=gov&sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+            - link "主流媒体" [ref=e38] [cursor=pointer]:
+              - /url: /isearch?tab=media&sessiontime=1796096187036&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91
+          - generic:
+            - generic:
+              - button:
+                - generic: 中
+                - generic: EN
+    - main [ref=e39]:
+      - generic [ref=e41]:
+        - img [ref=e42]
+        - heading "请登录后继续查看内容" [level=2] [ref=e45]
+        - button "立即登录" [ref=e47] [cursor=pointer]
+  - alert [ref=e48]
+  - generic:
+    - region "Notifications"
