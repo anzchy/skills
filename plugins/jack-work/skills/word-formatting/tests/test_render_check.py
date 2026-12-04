@@ -37,6 +37,25 @@ def test_after_the_fix_the_same_document_measures_two_characters(tmp_docx, tmp_p
     assert measure(out)["indent_histogram"] == {"2.0": 2}
 
 
+def test_a_stale_pdf_in_the_keep_directory_is_never_measured(tmp_path):
+    garbage = tmp_path / "doc.docx"
+    garbage.write_bytes(b"not a docx")
+    keep = tmp_path / "keep"
+    keep.mkdir()
+    (keep / "doc.pdf").write_bytes(b"%PDF-1.4 stale")                 # same stem as the document
+
+    res = run_script("render_check.py", garbage, "--body-pt", "16", "--json", "--keep", keep)
+
+    assert res.returncode == 2 and "pages" not in res.stdout, "a failed render must not fall back to an old PDF"
+    assert "Traceback" not in res.stderr
+
+
+def test_the_measurement_says_how_many_paragraphs_it_could_see(tmp_docx):
+    got = measure(tmp_docx(para(LONG) + para(LONG) + para("单行。")))
+
+    assert got["first_lines_measured"] == sum(got["indent_histogram"].values()) >= 2
+
+
 def test_unsplit_cells_make_a_table_shorter_than_with_the_body_line_spacing_leaking_in(tmp_docx, tmp_path):
     rows = [["月份", "流入", "净额"]] + [[f"2031.{i:02d}", "10.0", "-1.0"] for i in range(1, 13)]
     src = tmp_docx(para("正文。") + table(rows))
