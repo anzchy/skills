@@ -6,6 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-04
+
+### Added
+- **jack-work 0.1.8 — `word-formatting` 0.1.0: audit and fix the Chinese typesetting of a Word (.docx) file** (#35, #36). Follows 公文 conventions (GB/T 9704-2012 layout, GB/T 15834 punctuation, GB/T 15835 numbers). Report first, then a copy, then a render:
+  - `audit_docx.py` is read-only and lists findings, marking which are auto-fixable.
+  - `fix_docx.py` writes the fixes to a copy with a change log. It never overwrites the input (not through a hard link or symlink either), copies every other package part byte for byte, and leaves tracked changes, fields, content controls, the table of contents and signed packages alone. Opt-in: `--text` (spaces inside date and quantity phrases), `--indent-missing`. `--track` writes the fixes as Word format revisions so you can accept or reject them one by one in the Review pane.
+  - `render_check.py` renders with LibreOffice and measures the first-line indent in characters, the page count and each page's orientation.
+  - What it fixes: a first-line indent of exactly two characters of the paragraph's own font size (a `firstLine=480` indent on 16pt text is 1.5 characters, not 2), the body's fixed line spacing leaking into table cells and picture paragraphs, table header repeat and rows that must not split, caption binding. What it only reports: table width and font size, caption size and position, spacer paragraphs, page margins, and spaces / ranges / punctuation around numbers. See the skill's `README.md` for the full list and for what it does not cover (fonts, heading numbering, headers and footers, the table of contents).
+  - 126 tests on synthetic documents. Only LibreOffice renders were checked; nothing was confirmed in Word or WPS, in particular how Word shows the table-row revisions that `--track` writes.
+
+### Changed
+- `main` now carries the v0.2.14 version bump and changelog entry. v0.2.14 was published from its release branch, but that release PR (#34) was never merged and had come to conflict with `main`; this release merges that branch, so the v0.2.14 tag is reachable from `main`.
+
+---
+
 ## [0.2.14] - 2026-12-01
 
 ### Added
@@ -205,7 +220,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.14...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.15...HEAD
+[0.2.15]: https://github.com/anzchy/skills/compare/v0.2.14...v0.2.15
 [0.2.14]: https://github.com/anzchy/skills/compare/v0.2.13...v0.2.14
 [0.2.13]: https://github.com/anzchy/skills/compare/v0.2.12...v0.2.13
 [0.2.12]: https://github.com/anzchy/skills/compare/v0.2.11...v0.2.12
