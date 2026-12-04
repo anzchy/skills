@@ -141,6 +141,38 @@ def build_docx(path: Path, body: str, *, sect: str = SECT_A4, extra_parts: dict[
     return path
 
 
+# ECMA-376 child sequences, typed in independently of the implementation so the schema checks below cannot
+# agree with a mistake in the code by construction.
+PPR_SEQUENCE = ("pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs "
+                "suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi "
+                "adjustRightInd snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection "
+                "textAlignment textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange").split()
+TRPR_SEQUENCE = ("cnfStyle divId gridBefore gridAfter wBefore wAfter cantSplit trHeight tblHeader tblCellSpacing jc "
+                 "hidden ins del trPrChange").split()
+
+
+def schema_violations(path: Path) -> list[str]:
+    """Order and uniqueness of the children of every w:pPr and w:trPr, and of the row content, in word/document.xml."""
+    from lxml import etree
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    root = etree.fromstring(part(path).encode("utf-8"))
+    bad = []
+    for tag, seq in (("pPr", PPR_SEQUENCE), ("trPr", TRPR_SEQUENCE)):
+        for el in root.iter(w + tag):
+            names = [etree.QName(c).localname for c in el if isinstance(c.tag, str)]
+            idx = [seq.index(n) if n in seq else None for n in names]
+            known = [i for i in idx if i is not None]
+            if known != sorted(known):
+                bad.append(f"{tag} out of order: {names}")
+            if len(set(names)) != len(names):
+                bad.append(f"{tag} has a duplicated child: {names}")
+    for tr in root.iter(w + "tr"):
+        kids = [etree.QName(c).localname for c in tr if isinstance(c.tag, str)]
+        if "trPr" in kids and kids.index("trPr") > (1 if kids[:1] == ["tblPrEx"] else 0):
+            bad.append(f"trPr is not the first row property element: {kids}")
+    return bad
+
+
 def run_script(name: str, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(SCRIPTS / name), *map(str, args)], capture_output=True, text=True)
 

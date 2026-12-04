@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Apply the safe, allowlisted typesetting fixes to a COPY of a .docx.
 
-    python fix_docx.py in.docx -o out.docx [--only indent,table-spacing,...] [--track]
+    python fix_docx.py in.docx -o out.docx [--only indent,table-spacing,...] [--track] [--text] [--indent-missing] [--force]
 
-The input is never modified and never overwritten. Every untouched package part is copied byte for byte;
-only word/document.xml is rewritten, and every change is logged to <out>.changes.json.
+The input is never modified and never overwritten (not through a hard link, a symlink or the change-log path
+either). Every untouched package part is copied byte for byte; only word/document.xml is rewritten (and only when
+something changed), and every change is logged to <out>.changes.json.
+
+Not touched, and reported as skipped: paragraphs and rows that carry a pending revision or sit inside a tracked
+change or content control; header/footer/footnote stories (only word/document.xml is read); signed packages.
 """
 from __future__ import annotations
 
 import argparse
 import copy
 import json
+import os
 import sys
 import zipfile
 from datetime import datetime, timezone
@@ -19,10 +24,11 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wf_common import NS, UNIT_SPACE_RE, Package, editable_text_nodes, q, snippet  # noqa: E402
-
+from wf_common import (NS, UNIT_SPACE_RE, DocxError, Package, editable_text_nodes, existing_ids,  # noqa: E402
+                       insert_ordered, protection_reason, q, row_protection_reason, snippet)
 
 REVISION_AUTHOR = "word-formatting"
+OFF = ("0", "false", "off")
 
 
 class Fixer:
@@ -34,21 +40,39 @@ class Fixer:
         self.pkg = pkg
         self.track = track
         self.changes: list[dict] = []
+        self._entry_keys: list = []       # (log entry, paragraph/row) so `tracked` is only claimed when a revision exists
+        self._skipped: set = set()
         self._old_ppr: dict = {}          # paragraph -> its pPr children before the first change
         self._old_trpr: dict = {}         # row -> its trPr children before the first change
-        ids = [int(v) for el in pkg.document.iter() for k, v in el.attrib.items() if k == q("id") and v.isdigit()]
-        self._next_id = max(ids, default=0) + 1          # revision ids share one id space with comments, bookmarks
+        self._next_id = max(existing_ids(pkg), default=0) + 1     # one id space: bookmarks, comments, revisions, all parts
 
-    def log(self, fix: str, para: int, old, new, text: str = ""):
-        entry = {"fix": fix, "para": para, "old": old, "new": new, "text": snippet(text)}
-        if self.track:
-            entry["tracked"] = True
+    # -------------------------------------------------------------- logging
+    def log(self, fix: str, where: dict, old, new, text: str = "", key=None):
+        entry = {"fix": fix, **where, "old": old, "new": new}
+        if text:
+            entry["text"] = snippet(text)
         self.changes.append(entry)
+        self._entry_keys.append((entry, key))
+
+    def para_log(self, fix: str, p, old, new):
+        self.log(fix, {"para": self.pkg.index_of(p)}, old, new, self.pkg.text(p), key=p)
+
+    def skip(self, what: str, el, where: dict, reason: str):
+        if el not in self._skipped:
+            self._skipped.add(el)
+            self.changes.append({"fix": "skipped", "what": what, **where, "reason": reason})
+
+    def blocked(self, p, what: str) -> bool:
+        reason = protection_reason(self.pkg, p)
+        if reason:
+            self.skip(what, p, {"para": self.pkg.index_of(p)}, reason)
+        return reason is not None
 
     # ---------------------------------------------------------- revisions
     @staticmethod
     def _base_children(props, skip: tuple[str, ...]):
-        return [copy.deepcopy(c) for c in (props if props is not None else []) if etree.QName(c).localname not in skip]
+        return [copy.deepcopy(c) for c in (props if props is not None else [])
+                if isinstance(c.tag, str) and etree.QName(c).localname not in skip]
 
     def _snapshot_ppr(self, p):
         if self.track and p not in self._old_ppr:
@@ -56,7 +80,7 @@ class Fixer:
 
     def _snapshot_trpr(self, tr):
         if self.track and tr not in self._old_trpr:
-            self._old_trpr[tr] = self._base_children(tr.find("w:trPr", NS), ("trPrChange",))
+            self._old_trpr[tr] = self._base_children(tr.find("w:trPr", NS), ("trPrChange", "ins", "del"))
 
     def _revision(self, tag: str, inner_tag: str, old_children):
         rev = etree.Element(q(tag))
@@ -70,31 +94,41 @@ class Fixer:
         return rev
 
     def finalize_revisions(self):
-        """Append the revision records, last in their pPr/trPr (the schema requires it). Skip anything whose
-        properties ended up unchanged."""
+        """Append the revision records, last in their pPr/trPr (the schema requires it), and only for properties
+        that really changed. Entries are marked `tracked` only when their revision was written."""
         def same(a, b):
             return [etree.tostring(x, method="c14n") for x in a] == [etree.tostring(x, method="c14n") for x in b]
 
+        written = set()
         for p, old in self._old_ppr.items():
             ppr = p.find("w:pPr", NS)
             if ppr is not None and not same(self._base_children(ppr, ("rPr", "sectPr", "pPrChange")), old):
                 ppr.append(self._revision("pPrChange", "pPr", old))
+                written.add(p)
         for tr, old in self._old_trpr.items():
             trpr = tr.find("w:trPr", NS)
-            if trpr is not None and not same(self._base_children(trpr, ("trPrChange",)), old):
+            if trpr is not None and not same(self._base_children(trpr, ("trPrChange", "ins", "del")), old):
                 trpr.append(self._revision("trPrChange", "trPr", old))
+                written.add(tr)
+        if self.track:
+            for entry, key in self._entry_keys:
+                if key in written:
+                    entry["tracked"] = True
 
     # ------------------------------------------------------------- helpers
-    def ensure(self, parent, tag: str, before: tuple[str, ...] = ()):
-        """Find or create child w:<tag>; created children are inserted ahead of the given siblings (schema order)."""
+    def ensure(self, parent, tag: str):
+        """Find or create child w:<tag>, creating it at its place in the schema sequence."""
         el = parent.find(f"w:{tag}", NS)
         if el is None:
-            el = etree.SubElement(parent, q(tag))
-            for name in before:
-                sib = parent.find(f"w:{name}", NS)
-                if sib is not None:
-                    sib.addprevious(el)
-                    break
+            el = etree.Element(q(tag))
+            insert_ordered(parent, el)
+        return el
+
+    def ensure_on(self, parent, tag: str):
+        """An on/off property switched ON: created if missing, and an explicit off value (val=0/false/off) cleared."""
+        el = self.ensure(parent, tag)
+        if el.get(q("val")) is not None and el.get(q("val")).lower() in OFF:
+            del el.attrib[q("val")]
         return el
 
     def ppr(self, p):
@@ -107,21 +141,30 @@ class Fixer:
             p.insert(0, ppr)
         return ppr
 
+    def trpr(self, tr):
+        """The row's w:trPr, created at the start of the row (after an optional w:tblPrEx) when missing."""
+        self._snapshot_trpr(tr)
+        el = tr.find("w:trPr", NS)
+        if el is None:
+            el = etree.Element(q("trPr"))
+            first = tr[0] if len(tr) else None
+            tr.insert(1 if first is not None and first.tag == q("tblPrEx") else 0, el)
+        return el
+
     # ---------------------------------------------------------------- fixes
     def fix_indent(self):
         for p in self.pkg.body_paragraphs():
             chars = self.pkg.indent_in_chars(p)
-            if chars is None or abs(chars - 2.0) <= 0.05:
+            if chars is None or abs(chars - 2.0) <= 0.05 or self.blocked(p, "indent"):
                 continue
             old, new = self.set_two_char_indent(p)
-            self.log("indent", self.pkg.index_of(p), old, new, self.pkg.text(p))
+            self.para_log("indent", p, old, new)
 
     def set_two_char_indent(self, p):
         """Two characters of the paragraph's own font size, written in twips (see references/rules.md for why not
         firstLineChars)."""
         target = str(2 * self.pkg.size_half_points(p) * 10)
-        ind = self.ensure(self.ppr(p), "ind", before=("contextualSpacing", "mirrorIndents", "suppressOverlap", "jc",
-                                                       "textDirection", "textAlignment", "outlineLvl", "rPr"))
+        ind = self.ensure(self.ppr(p), "ind")
         old = ind.get(q("firstLine"))
         for a in ("firstLineChars", "hanging", "hangingChars"):
             ind.attrib.pop(q(a), None)
@@ -135,8 +178,10 @@ class Fixer:
         if not missing or (len(body) - len(missing)) / len(body) < 0.6:
             return
         for p in missing:
+            if self.blocked(p, "indent-missing"):
+                continue
             old, new = self.set_two_char_indent(p)
-            self.log("indent-missing", self.pkg.index_of(p), old, new, self.pkg.text(p))
+            self.para_log("indent-missing", p, old, new)
 
     def fix_text_spaces(self):
         """Opt-in: drop the space inside date/quantity phrases ("2031年 3 月" -> "2031年3月"), one text node at a
@@ -144,17 +189,12 @@ class Fixer:
         for p, t in editable_text_nodes(self.pkg):
             new = UNIT_SPACE_RE.sub("", t.text)
             if new != t.text:
-                self.log("text-spaces", self.pkg.index_of(p), t.text, new)
+                self.log("text-spaces", {"para": self.pkg.index_of(p)}, t.text, new)
                 t.text = new
-
-
-    # ppr children that come AFTER w:spacing / w:snapToGrid in the schema sequence
-    AFTER_SPACING = ("ind", "contextualSpacing", "mirrorIndents", "suppressOverlap", "jc", "textDirection",
-                     "textAlignment", "textboxTightWrap", "outlineLvl", "divId", "cnfStyle", "rPr", "sectPr", "pPrChange")
 
     def single_space(self, p, *, zero_before_after: bool):
         ppr = self.ppr(p)
-        sp = self.ensure(ppr, "spacing", before=self.AFTER_SPACING)
+        sp = self.ensure(ppr, "spacing")
         for a in ("lineRule", "line", "beforeLines", "afterLines", "beforeAutospacing", "afterAutospacing"):
             sp.attrib.pop(q(a), None)
         if zero_before_after:
@@ -176,65 +216,55 @@ class Fixer:
 
     def fix_table_spacing(self):
         for p in self.pkg.paragraphs_with_role("cell"):
-            n = self.pkg.index_of(p)
-            if self.pkg.leaks_body_spacing(p):
+            leaks = self.pkg.leaks_body_spacing(p)
+            ind = self.pkg.indent(p)
+            has_indent = bool(ind["first_line"] or ind["chars"])
+            if not (leaks or has_indent) or self.blocked(p, "table-spacing"):
+                continue
+            if leaks:
                 old = self.pkg.spacing(p)
                 ppr = self.single_space(p, zero_before_after=True)
-                snap = self.ensure(ppr, "snapToGrid", before=("spacing",) + self.AFTER_SPACING)
-                snap.set(q("val"), "0")
-                self.log("table-spacing", n, f"{old['line']} {old['rule']}", "240 auto", self.pkg.text(p))
-            ind = self.pkg.indent(p)
-            if ind["first_line"] or ind["chars"]:
+                self.ensure(ppr, "snapToGrid").set(q("val"), "0")
+                self.para_log("table-spacing", p, f"{old['line']} {old['rule']}", "240 auto")
+            if has_indent:
                 self.drop_first_line(p)
-                self.log("table-indent", n, str(ind["first_line"] or ind["chars"]), None, self.pkg.text(p))
+                self.para_log("table-indent", p, str(ind["first_line"] or ind["chars"]), None)
 
     def fix_figure_paragraph(self):
         for p in self.pkg.paragraphs_with_role("figure"):
-            if not self.pkg.figure_needs_fix(p):
+            if not self.pkg.figure_needs_fix(p) or self.blocked(p, "figure-paragraph"):
                 continue
             old = self.pkg.spacing(p)
             self.drop_first_line(p)
             self.single_space(p, zero_before_after=False)
-            self.log("figure-paragraph", self.pkg.index_of(p), f"{old['line']} {old['rule']}", "240 auto")
-
-
-    def trpr(self, tr):
-        """The row's w:trPr, created before the first cell when missing (after an optional w:tblPrEx)."""
-        self._snapshot_trpr(tr)
-        el = tr.find("w:trPr", NS)
-        if el is None:
-            el = etree.Element(q("trPr"))
-            first_cell = tr.find("w:tc", NS)
-            first_cell.addprevious(el)
-        return el
+            self.para_log("figure-paragraph", p, f"{old['line']} {old['rule']}", "240 auto")
 
     def fix_table_rows(self):
         """Rows may not split across pages; a header-like first row repeats on every page."""
         for ti, tbl in enumerate(self.pkg.tables(), 1):
             rows = self.pkg.rows(tbl)
-            for ri, tr in enumerate(rows):
+            for ri, tr in enumerate(rows, 1):
+                where = {"table": ti, "row": ri}
+                reason = row_protection_reason(tr)
+                if reason:
+                    if not self.pkg.row_has(tr, "cantSplit"):
+                        self.skip("table-row-split", tr, where, reason)
+                    continue
                 if not self.pkg.row_has(tr, "cantSplit"):
-                    pr = self.trpr(tr)
-                    self.ensure(pr, "cantSplit", before=("trHeight", "tblHeader", "tblCellSpacing", "jc", "hidden"))
-                    self.log("table-row-split", ti, f"row {ri + 1} may split", "cantSplit")
-            if len(rows) >= 2 and not self.pkg.row_has(rows[0], "tblHeader") and self.pkg.first_row_looks_like_header(tbl):
-                pr = self.trpr(rows[0])
-                self.ensure(pr, "tblHeader", before=("tblCellSpacing", "jc", "hidden"))
-                self.log("table-header-row", ti, "header does not repeat", "tblHeader")
+                    self.ensure_on(self.trpr(tr), "cantSplit")
+                    self.log("table-row-split", where, "row may split", "cantSplit", key=tr)
+            first = rows[0] if rows else None
+            if (first is not None and len(rows) >= 2 and not row_protection_reason(first)
+                    and not self.pkg.row_has(first, "tblHeader") and self.pkg.first_row_looks_like_header(tbl)):
+                self.ensure_on(self.trpr(first), "tblHeader")
+                self.log("table-header-row", {"table": ti, "row": 1}, "header does not repeat", "tblHeader", key=first)
 
     def fix_caption_keepnext(self):
         for p in self.pkg.keepnext_targets():
-            if self.pkg.keeps_with_next(p):
+            if self.pkg.keeps_with_next(p) or self.blocked(p, "caption-keepnext"):
                 continue
-            ppr = self.ppr(p)
-            kn = etree.Element(q("keepNext"))
-            style = ppr.find("w:pStyle", NS)
-            if style is not None:
-                style.addnext(kn)
-            else:
-                ppr.insert(0, kn)
-            self.log("caption-keepnext", self.pkg.index_of(p), "may separate from its table/figure", "keepNext",
-                     self.pkg.text(p))
+            self.ensure_on(self.ppr(p), "keepNext")
+            self.para_log("caption-keepnext", p, "may separate from its table/figure", "keepNext")
 
 
 FIXES = {"indent": Fixer.fix_indent, "table-spacing": Fixer.fix_table_spacing,
@@ -244,12 +274,44 @@ FIXES = {"indent": Fixer.fix_indent, "table-spacing": Fixer.fix_table_spacing,
 OPT_IN = {"indent-missing": "--indent-missing", "text-spaces": "--text"}      # change content or add formatting: ask first
 
 
-def write_copy(pkg: Package, out: Path) -> None:
-    with zipfile.ZipFile(out, "w") as z:
+def guard_destinations(src: Path, targets: list[Path], force: bool) -> None:
+    """Refuse before anything is written: never an alias of the input (same path, hard link, symlink), never an
+    existing file unless --force, and never through a symlink (even with --force)."""
+    for t in targets:
+        if t.is_symlink():
+            raise DocxError(f"{t} is a symlink: refusing to write through it")
+        if not t.parent.is_dir():
+            raise DocxError(f"directory does not exist: {t.parent}")
+        if t.exists():
+            if src.exists() and os.path.samefile(src, t):
+                raise DocxError(f"{t} is the input file (or a link to it): refusing to overwrite the input")
+            if not force:
+                raise DocxError(f"{t} exists: choose another -o, or pass --force to replace it")
+
+
+def write_copy(pkg: Package, dest: Path, rewrite: bool) -> None:
+    """Every package part is copied byte for byte; only word/document.xml is re-serialised, and only when something
+    changed (a no-op keeps the original bytes, with their character references, CDATA and declaration)."""
+    with zipfile.ZipFile(dest, "w") as z:
         for info, data in pkg.entries:
-            if info.filename == "word/document.xml":
+            if rewrite and info.filename == "word/document.xml":
                 data = etree.tostring(pkg.document, xml_declaration=True, encoding="UTF-8", standalone=True)
             z.writestr(info, data, compress_type=info.compress_type)
+
+
+def publish(pkg: Package, out: Path, log: Path, changes: list, rewrite: bool) -> None:
+    """Stage both files next to their destinations, then rename them into place, so a failure leaves neither a
+    half-written document nor a document without its log."""
+    tmp_doc, tmp_log = out.with_name(f".{out.name}.tmp"), log.with_name(f".{log.name}.tmp")
+    try:
+        write_copy(pkg, tmp_doc, rewrite)
+        tmp_log.write_text(json.dumps(changes, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp_doc, out)
+        os.replace(tmp_log, log)
+    finally:
+        for t in (tmp_doc, tmp_log):
+            if t.exists():
+                t.unlink()
 
 
 def main(argv=None) -> int:
@@ -260,20 +322,19 @@ def main(argv=None) -> int:
     ap.add_argument("--track", action="store_true",
                     help="record formatting changes as Word revisions (pPrChange/trPrChange) so they can be reviewed, "
                          "accepted or rejected in Word; cannot be combined with --text")
+    ap.add_argument("--force", action="store_true",
+                    help="replace an existing output (never the input, never through a symlink)")
     ap.add_argument("--text", action="store_true",
                     help="also remove the space inside date/quantity phrases (opt-in: it edits wording)")
     ap.add_argument("--indent-missing", action="store_true",
                     help="also indent body paragraphs that have none, when most body paragraphs are indented (opt-in)")
     args = ap.parse_args(argv)
-    src, out = Path(args.docx).resolve(), Path(args.output).resolve()
-    if src == out:
-        print("refusing to overwrite the input: choose a different -o", file=sys.stderr)
-        return 2
-    if args.only:
-        wanted = args.only.split(",")
-    else:
-        wanted = [n for n in FIXES if n not in OPT_IN]
-        wanted += [n for n, flag in OPT_IN.items() if getattr(args, flag.lstrip("-").replace("-", "_"))]
+    src = Path(os.path.abspath(args.docx))
+    out = Path(os.path.abspath(args.output))                 # not resolve(): a symlinked -o must stay visible
+    log = out.with_name(out.name + ".changes.json")
+    base = [w.strip() for w in args.only.split(",") if w.strip()] if args.only else [n for n in FIXES if n not in OPT_IN]
+    extra = [n for n, flag in OPT_IN.items() if getattr(args, flag.lstrip("-").replace("-", "_")) and n not in base]
+    wanted = base + extra                                    # the opt-in flags always count, with or without --only
     unknown = [w for w in wanted if w not in FIXES]
     if unknown:
         print("unknown fix: " + ", ".join(unknown), file=sys.stderr)
@@ -281,15 +342,24 @@ def main(argv=None) -> int:
     if args.track and "text-spaces" in wanted:
         print("--track cannot record text edits (--text) yet: run them untracked, or drop --text", file=sys.stderr)
         return 2
-    pkg = Package.open(src)
-    fixer = Fixer(pkg, track=args.track)
-    for name in wanted:
-        FIXES[name](fixer)
-    fixer.finalize_revisions()
-    write_copy(pkg, out)
-    Path(str(out) + ".changes.json").write_text(json.dumps(fixer.changes, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        guard_destinations(src, [out, log], args.force)
+        pkg = Package.open(src)
+        if pkg.signed:
+            raise DocxError("this package is digitally signed: editing it would invalidate the signature (audit only)")
+        fixer = Fixer(pkg, track=args.track)
+        for name in wanted:
+            FIXES[name](fixer)
+        fixer.finalize_revisions()
+        edits = [c for c in fixer.changes if c["fix"] != "skipped"]
+        publish(pkg, out, log, fixer.changes, rewrite=bool(edits))
+    except DocxError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    skipped = len(fixer.changes) - len(edits)
     mode = "tracked as Word revisions" if args.track else "applied"
-    print(f"wrote {out} ({len(fixer.changes)} change(s) {mode}); log: {out}.changes.json")
+    note = f", {skipped} skipped (see the log)" if skipped else ""
+    print(f"wrote {out} ({len(edits)} change(s) {mode}{note}); log: {log}")
     return 0
 
 

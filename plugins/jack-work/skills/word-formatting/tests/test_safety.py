@@ -77,7 +77,8 @@ def test_every_change_is_logged_with_where_and_what(tmp_docx, tmp_path):
 
     log = json.loads((tmp_path / "out.docx.changes.json").read_text("utf-8"))
     assert {c["fix"] for c in log} >= {"indent", "table-spacing", "figure-paragraph", "table-row-split", "caption-keepnext"}
-    assert all({"fix", "para", "old", "new"} <= set(c) for c in log)
+    assert all({"fix", "old", "new"} <= set(c) for c in log)
+    assert all("para" in c or {"table", "row"} <= set(c) for c in log), "every entry says WHERE: a paragraph or a table row"
 
 
 def test_toc_entries_section_breaks_and_fields_are_left_alone(tmp_docx, tmp_path):

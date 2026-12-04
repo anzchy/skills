@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wf_common import UNIT_SPACE_RE, Package, editable_text_nodes, q, snippet  # noqa: E402
+from wf_common import UNIT_SPACE_RE, DocxError, Package, editable_text_nodes, q, snippet  # noqa: E402
 
 CHAR_TOLERANCE = 0.05
 
@@ -330,7 +330,11 @@ def main(argv=None) -> int:
     ap.add_argument("--profile", choices=["gb9704", "generic"], default="gb9704",
                     help="gb9704 (default) also checks A4 and the 37/35/28/26 mm 公文 margins; generic skips the page check")
     args = ap.parse_args(argv)
-    report = run_audit(args.docx, args.profile)
+    try:
+        report = run_audit(args.docx, args.profile)
+    except DocxError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))
     return 0
 

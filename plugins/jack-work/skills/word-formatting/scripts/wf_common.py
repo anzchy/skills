@@ -16,6 +16,27 @@ W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = {"w": W, "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"}
 
 
+MAX_MEMBERS = 10_000                    # a real .docx has dozens
+MAX_UNCOMPRESSED = 256 * 1024 * 1024    # a real .docx inflates to a few MB of XML plus its pictures
+
+
+class DocxError(Exception):
+    """Anything wrong with the input file or output destination: reported as one line, exit code 2."""
+
+
+def parse_xml(data: bytes, name: str):
+    """Parse a package part without ever resolving entities or touching the network. Word never writes a DTD, so
+    any DOCTYPE is rejected outright."""
+    if re.search(rb"<!DOCTYPE|<!ENTITY", data, re.I):             # `<` is always escaped in real text, so this is safe
+        raise DocxError(f"{name}: a DTD/DOCTYPE is not allowed in a Word document (refusing)")
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, huge_tree=False,
+                             remove_comments=False)
+    try:
+        return etree.fromstring(data, parser)
+    except etree.XMLSyntaxError as exc:
+        raise DocxError(f"{name} is not well-formed XML: {exc}")
+
+
 def q(tag: str) -> str:
     return "{%s}%s" % (W, tag)
 
@@ -143,8 +164,10 @@ class _Structure:
         w = tbl.find("w:tblPr/w:tblW", NS)
         if w is None:
             return None, "auto"
-        kind, val = w.get(q("type")) or "dxa", int(w.get(q("w")) or 0)
-        return (val, kind) if kind in ("dxa", "pct") and val else (None, "auto")
+        kind = w.get(q("type")) or "dxa"
+        raw = (w.get(q("w")) or "0").strip()
+        val = int(raw) if re.fullmatch(r"-?\d+", raw) else 0          # "100%" and other non-twip forms: not a dxa width
+        return (val, kind) if kind == "dxa" and val > 0 else (None, "auto" if kind == "auto" else kind)
 
 
 
@@ -157,17 +180,38 @@ class Package(_Structure):
     _styles: dict = field(default_factory=dict)
     _default_sz: int = 21
 
+    signed: bool = False
+
     @classmethod
     def open(cls, path) -> "Package":
+        """Read a .docx. Raises DocxError (never a traceback) for anything that is not a sane, bounded package."""
         path = Path(path)
         pkg = cls(path=path)
-        with zipfile.ZipFile(path) as z:
-            for info in z.infolist():
+        try:
+            z = zipfile.ZipFile(path)
+        except FileNotFoundError:
+            raise DocxError(f"no such file: {path}")
+        except (zipfile.BadZipFile, OSError) as exc:
+            raise DocxError(f"not a valid .docx (zip) file: {path} ({exc})")
+        with z:
+            infos = z.infolist()
+            names = [i.filename for i in infos]
+            if len(infos) > MAX_MEMBERS:
+                raise DocxError(f"too many members in the package ({len(infos)} > {MAX_MEMBERS}): refusing")
+            dup = sorted({n for n in names if names.count(n) > 1})
+            if dup:
+                raise DocxError("duplicate zip member name(s): " + ", ".join(dup[:3]))
+            if sum(i.file_size for i in infos) > MAX_UNCOMPRESSED:
+                raise DocxError(f"package is too large when inflated (> {MAX_UNCOMPRESSED // 2**20} MB): refusing")
+            for info in infos:
                 pkg.entries.append((info, z.read(info.filename)))
+        pkg.signed = any(n.startswith("_xmlsignatures/") for n in names)
         parts = {i.filename: d for i, d in pkg.entries}
-        pkg.document = etree.fromstring(parts["word/document.xml"])
+        if "word/document.xml" not in parts:
+            raise DocxError("word/document.xml is missing: this is not a Word document")
+        pkg.document = parse_xml(parts["word/document.xml"], "word/document.xml")
         if "word/styles.xml" in parts:
-            pkg.styles = etree.fromstring(parts["word/styles.xml"])
+            pkg.styles = parse_xml(parts["word/styles.xml"], "word/styles.xml")
             pkg._index_styles()
         return pkg
 
@@ -314,6 +358,68 @@ class Package(_Structure):
 
 
 TRACKED = (q("ins"), q("del"), q("moveFrom"), q("moveTo"))      # revisions: never edited
+
+# ECMA-376 child order of the property elements the fixer writes into (CT_PPr, CT_TrPr).
+PPR_SEQ = ("pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs "
+           "suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd "
+           "snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment "
+           "textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange").split()
+TRPR_SEQ = ("cnfStyle divId gridBefore gridAfter wBefore wAfter cantSplit trHeight tblHeader tblCellSpacing jc hidden "
+            "ins del trPrChange").split()
+SEQUENCES = {"pPr": PPR_SEQ, "trPr": TRPR_SEQ}
+ROW_CONTENT_OK = {"tblPrEx", "trPr", "tc", "bookmarkStart", "bookmarkEnd", "commentRangeStart", "commentRangeEnd",
+                  "proofErr", "permStart", "permEnd"}      # anything else in a w:tr (a content control, say) is unsupported
+
+
+def insert_ordered(parent, child) -> None:
+    """Insert `child` into a pPr/trPr at its place in the schema sequence (before the first sibling that must follow)."""
+    seq = SEQUENCES[etree.QName(parent).localname]
+    rank = seq.index(etree.QName(child).localname)
+    for sib in parent:
+        name = etree.QName(sib).localname if isinstance(sib.tag, str) else None
+        if name in seq and seq.index(name) > rank:
+            sib.addprevious(child)
+            return
+    parent.append(child)
+
+
+def existing_ids(pkg: "Package") -> list[int]:
+    """Every annotation-style id in every XML part of the package (bookmarks, comments, revisions in headers,
+    footers, notes ...), tolerating the signed forms the integer type allows ("+1")."""
+    found = []
+    for info, data in pkg.entries:
+        if info.filename.startswith("word/") and info.filename.endswith(".xml"):
+            found += [int(m) for m in re.findall(rb'\b\w+:id="\s*\+?(\d+)\s*"', data)]
+    return found
+
+
+def protection_reason(pkg: "Package", p) -> str | None:
+    """Why a paragraph must not be reformatted, or None. One policy for every fix."""
+    for a in p.iterancestors():
+        if a.tag in TRACKED:
+            return "protected: inside a tracked change (revision)"
+        if a.tag in (q("sdt"), q("fldSimple")):
+            return "protected: inside a content control or simple field"
+    ppr = p.find("w:pPr", NS)
+    if ppr is not None:
+        if ppr.find("w:pPrChange", NS) is not None:
+            return "protected: has a pending formatting revision"
+        mark = ppr.find("w:rPr", NS)
+        if mark is not None and any(mark.find(f"w:{t}", NS) is not None for t in ("ins", "del", "moveFrom", "moveTo")):
+            return "protected: its paragraph mark is a tracked change (revision)"
+    return None
+
+
+def row_protection_reason(tr) -> str | None:
+    for a in tr.iterancestors():
+        if a.tag in TRACKED or a.tag == q("sdt"):
+            return "protected: inside a tracked change (revision) or content control"
+    trpr = tr.find("w:trPr", NS)
+    if trpr is not None and any(trpr.find(f"w:{t}", NS) is not None for t in ("ins", "del", "trPrChange")):
+        return "protected: the row is a tracked insertion/deletion or has a pending formatting revision"
+    if any(isinstance(c.tag, str) and etree.QName(c).localname not in ROW_CONTENT_OK for c in tr):
+        return "unsupported: the row holds a content control or other wrapper"
+    return None
 
 
 def editable_text_nodes(pkg: Package):
