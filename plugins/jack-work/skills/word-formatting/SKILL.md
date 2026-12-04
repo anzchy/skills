@@ -43,6 +43,8 @@ uv run --with lxml python <skill>/scripts/fix_docx.py 文档.docx -o 文档-排�
 
 `--only indent,table-spacing,...` 可只跑指定修复。输出文件名不要和原件相同。
 
+**修订模式 `--track`**：把每处格式改动写成 Word 的格式修订（`w:pPrChange` / `w:trPrChange`，里面存着改之前的旧属性），在 Word「审阅」窗格里显示为「已设置格式」，可逐条接受或拒绝。适合让人先看效果再决定。全部接受 = 不带 `--track` 的结果（有测试守着）。**`--track` 目前只覆盖版式修复，不能和 `--text` 同用**（文字改动要用 `w:ins`/`w:del`，尚未实现，会直接报错退出）。
+
 ### 3. 复核
 
 ```bash

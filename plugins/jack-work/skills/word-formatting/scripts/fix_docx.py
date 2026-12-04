@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply the safe, allowlisted typesetting fixes to a COPY of a .docx.
 
-    python fix_docx.py in.docx -o out.docx [--only indent,table-spacing,...]
+    python fix_docx.py in.docx -o out.docx [--only indent,table-spacing,...] [--track]
 
 The input is never modified and never overwritten. Every untouched package part is copied byte for byte;
 only word/document.xml is rewritten, and every change is logged to <out>.changes.json.
@@ -9,9 +9,11 @@ only word/document.xml is rewritten, and every change is logged to <out>.changes
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 from lxml import etree
@@ -20,13 +22,67 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wf_common import NS, UNIT_SPACE_RE, Package, editable_text_nodes, q, snippet  # noqa: E402
 
 
+REVISION_AUTHOR = "word-formatting"
+
+
 class Fixer:
-    def __init__(self, pkg: Package):
+    """Applies the fixes. With track=True every formatting change is also written as a Word format revision
+    (w:pPrChange / w:trPrChange holding the OLD properties), so it shows up in the Review pane and can be
+    accepted or rejected one by one."""
+
+    def __init__(self, pkg: Package, track: bool = False):
         self.pkg = pkg
+        self.track = track
         self.changes: list[dict] = []
+        self._old_ppr: dict = {}          # paragraph -> its pPr children before the first change
+        self._old_trpr: dict = {}         # row -> its trPr children before the first change
+        ids = [int(v) for el in pkg.document.iter() for k, v in el.attrib.items() if k == q("id") and v.isdigit()]
+        self._next_id = max(ids, default=0) + 1          # revision ids share one id space with comments, bookmarks
 
     def log(self, fix: str, para: int, old, new, text: str = ""):
-        self.changes.append({"fix": fix, "para": para, "old": old, "new": new, "text": snippet(text)})
+        entry = {"fix": fix, "para": para, "old": old, "new": new, "text": snippet(text)}
+        if self.track:
+            entry["tracked"] = True
+        self.changes.append(entry)
+
+    # ---------------------------------------------------------- revisions
+    @staticmethod
+    def _base_children(props, skip: tuple[str, ...]):
+        return [copy.deepcopy(c) for c in (props if props is not None else []) if etree.QName(c).localname not in skip]
+
+    def _snapshot_ppr(self, p):
+        if self.track and p not in self._old_ppr:
+            self._old_ppr[p] = self._base_children(p.find("w:pPr", NS), ("rPr", "sectPr", "pPrChange"))
+
+    def _snapshot_trpr(self, tr):
+        if self.track and tr not in self._old_trpr:
+            self._old_trpr[tr] = self._base_children(tr.find("w:trPr", NS), ("trPrChange",))
+
+    def _revision(self, tag: str, inner_tag: str, old_children):
+        rev = etree.Element(q(tag))
+        rev.set(q("id"), str(self._next_id))
+        self._next_id += 1
+        rev.set(q("author"), REVISION_AUTHOR)
+        rev.set(q("date"), datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        inner = etree.SubElement(rev, q(inner_tag))
+        for c in old_children:
+            inner.append(c)
+        return rev
+
+    def finalize_revisions(self):
+        """Append the revision records, last in their pPr/trPr (the schema requires it). Skip anything whose
+        properties ended up unchanged."""
+        def same(a, b):
+            return [etree.tostring(x, method="c14n") for x in a] == [etree.tostring(x, method="c14n") for x in b]
+
+        for p, old in self._old_ppr.items():
+            ppr = p.find("w:pPr", NS)
+            if ppr is not None and not same(self._base_children(ppr, ("rPr", "sectPr", "pPrChange")), old):
+                ppr.append(self._revision("pPrChange", "pPr", old))
+        for tr, old in self._old_trpr.items():
+            trpr = tr.find("w:trPr", NS)
+            if trpr is not None and not same(self._base_children(trpr, ("trPrChange",)), old):
+                trpr.append(self._revision("trPrChange", "trPr", old))
 
     # ------------------------------------------------------------- helpers
     def ensure(self, parent, tag: str, before: tuple[str, ...] = ()):
@@ -42,6 +98,9 @@ class Fixer:
         return el
 
     def ppr(self, p):
+        """The paragraph's pPr (created when missing). Every change goes through here, so this is where the
+        pre-change state is recorded for tracking."""
+        self._snapshot_ppr(p)
         ppr = p.find("w:pPr", NS)
         if ppr is None:
             ppr = etree.Element(q("pPr"))
@@ -109,6 +168,7 @@ class Fixer:
         ind = p.find("w:pPr/w:ind", NS)
         if ind is None:
             return
+        self._snapshot_ppr(p)
         for a in ("firstLine", "firstLineChars", "hanging", "hangingChars"):
             ind.attrib.pop(q(a), None)
         if not ind.attrib:
@@ -140,6 +200,7 @@ class Fixer:
 
     def trpr(self, tr):
         """The row's w:trPr, created before the first cell when missing (after an optional w:tblPrEx)."""
+        self._snapshot_trpr(tr)
         el = tr.find("w:trPr", NS)
         if el is None:
             el = etree.Element(q("trPr"))
@@ -196,6 +257,9 @@ def main(argv=None) -> int:
     ap.add_argument("docx")
     ap.add_argument("-o", "--output", required=True)
     ap.add_argument("--only", help="comma-separated fixes to run instead of the defaults: " + ",".join(FIXES))
+    ap.add_argument("--track", action="store_true",
+                    help="record formatting changes as Word revisions (pPrChange/trPrChange) so they can be reviewed, "
+                         "accepted or rejected in Word; cannot be combined with --text")
     ap.add_argument("--text", action="store_true",
                     help="also remove the space inside date/quantity phrases (opt-in: it edits wording)")
     ap.add_argument("--indent-missing", action="store_true",
@@ -214,13 +278,18 @@ def main(argv=None) -> int:
     if unknown:
         print("unknown fix: " + ", ".join(unknown), file=sys.stderr)
         return 2
+    if args.track and "text-spaces" in wanted:
+        print("--track cannot record text edits (--text) yet: run them untracked, or drop --text", file=sys.stderr)
+        return 2
     pkg = Package.open(src)
-    fixer = Fixer(pkg)
+    fixer = Fixer(pkg, track=args.track)
     for name in wanted:
         FIXES[name](fixer)
+    fixer.finalize_revisions()
     write_copy(pkg, out)
     Path(str(out) + ".changes.json").write_text(json.dumps(fixer.changes, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"wrote {out} ({len(fixer.changes)} change(s)); log: {out}.changes.json")
+    mode = "tracked as Word revisions" if args.track else "applied"
+    print(f"wrote {out} ({len(fixer.changes)} change(s) {mode}); log: {out}.changes.json")
     return 0
 
 

@@ -73,6 +73,7 @@ uv run --with lxml python scripts/audit_docx.py 文档.docx
 # 2. 修复，写到新文件（原件不动、不允许覆盖）
 uv run --with lxml python scripts/fix_docx.py 文档.docx -o 文档-排版后.docx
 #    征得同意后可加：--text   --indent-missing
+#    想先看效果再决定：加 --track，改动会写成 Word 修订，可在「审阅」里逐条接受/拒绝（不能与 --text 同用）
 
 # 3. 渲染实测：首行缩进是不是 2.0 字、页数、方向（需要 LibreOffice 和 pymupdf）
 uv run --with pymupdf python scripts/render_check.py 文档-排版后.docx --body-pt 16
