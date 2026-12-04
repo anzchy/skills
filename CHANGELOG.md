@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.16] - 2026-12-04
+
+### Added
+- **jack-work 0.1.9 — `mechanism-walkthrough` 0.1.0: explain how a system or one of its parts works** (#37). Traces what flows through the system and the role of the part the reader cares about, and surfaces what a newcomer would not know to ask. Invoke as `/jack-work:mechanism-walkthrough`.
+  - Seven stages: orient, gather evidence, trace the flows, find the key relation, place the component and classify the variables, stress the edges, harvest / check / deliver.
+  - Three reader tiers (beginner, investor or customer, engineer) set length, vocabulary, diagrams and how much evidence shows in the text. The claim ledger moves to an appendix; the text carries plain caveats and a light origin marker (实测 / 厂商自述 / 推算 / 示意).
+  - `templates/` holds a finished example (how a GPU and an LPU split prefill and decode) as Markdown and as one self-contained HTML page, plus `build_html.py` to regenerate the page from the Markdown. `references/` holds the plain-language vocabulary, related concepts, test scenarios and the worked example the method came from.
+  - Not tested with real readers yet; `references/testing.md` lists the scenarios to run.
+
+### Documentation
+- The root README tables and the jack-work README, `plugin.json` and `marketplace.json` descriptions and keywords list the new skill.
+
+---
+
 ## [0.2.15] - 2026-12-04
 
 ### Added
@@ -220,7 +234,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.15...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.16...HEAD
+[0.2.16]: https://github.com/anzchy/skills/compare/v0.2.15...v0.2.16
 [0.2.15]: https://github.com/anzchy/skills/compare/v0.2.14...v0.2.15
 [0.2.14]: https://github.com/anzchy/skills/compare/v0.2.13...v0.2.14
 [0.2.13]: https://github.com/anzchy/skills/compare/v0.2.12...v0.2.13
