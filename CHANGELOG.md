@@ -6,6 +6,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-04
+
+### Added
+- **jack-work 0.1.8 — `word-formatting` 0.1.0: audit and fix the Chinese typesetting of a Word (.docx) file** (#35, #36). Follows 公文 conventions (GB/T 9704-2012 layout, GB/T 15834 punctuation, GB/T 15835 numbers). Report first, then a copy, then a render:
+  - `audit_docx.py` is read-only and lists findings, marking which are auto-fixable.
+  - `fix_docx.py` writes the fixes to a copy with a change log. It never overwrites the input (not through a hard link or symlink either), copies every other package part byte for byte, and leaves tracked changes, fields, content controls, the table of contents and signed packages alone. Opt-in: `--text` (spaces inside date and quantity phrases), `--indent-missing`. `--track` writes the fixes as Word format revisions so you can accept or reject them one by one in the Review pane.
+  - `render_check.py` renders with LibreOffice and measures the first-line indent in characters, the page count and each page's orientation.
+  - What it fixes: a first-line indent of exactly two characters of the paragraph's own font size (a `firstLine=480` indent on 16pt text is 1.5 characters, not 2), the body's fixed line spacing leaking into table cells and picture paragraphs, table header repeat and rows that must not split, caption binding. What it only reports: table width and font size, caption size and position, spacer paragraphs, page margins, and spaces / ranges / punctuation around numbers. See the skill's `README.md` for the full list and for what it does not cover (fonts, heading numbering, headers and footers, the table of contents).
+  - 126 tests on synthetic documents. Only LibreOffice renders were checked; nothing was confirmed in Word or WPS, in particular how Word shows the table-row revisions that `--track` writes.
+
+### Changed
+- `main` now carries the v0.2.14 version bump and changelog entry. v0.2.14 was published from its release branch, but that release PR (#34) was never merged and had come to conflict with `main`; this release merges that branch, so the v0.2.14 tag is reachable from `main`.
+
+---
+
+## [0.2.14] - 2026-12-01
+
+### Added
+- **jack-work 0.1.7 — `jc-basic-report` 0.1.6: 赛道定位 (track positioning)** (closes #27). The industry part now answers which link of the chain a company is stuck at, whether anyone at home or abroad has broken through, who leads, how big the gap is and how big the import-substitution space is (outline V 0.0.4).
+  - 3.7 carries the chain facts: every node gets a domestic and a foreign status on one four-tier scale (已量产供货 / 已送样/验证中 / 已披露研发 / 公开证据不足) with an as-of month. "Not found" is never written as "not broken through".
+  - Chapter 4 becomes 4.1 track position, 4.2 market and substitution space (two layers, formula chain, no mixed scopes), 4.3 candidate pool (domestic and foreign, no cap, inclusion criteria and search trail), 4.4 Top 10 (ranked from the full pool, no weighted score, an unranked benchmark list when share data is missing), 4.5 gap comparison (same conditions only), 4.6 judgement.
+  - `scripts/track_check.py`, run by the build, checks the structured tables row by row: every row has a source number or a `[DATA NEEDED]`; "mass production" needs a first-hand source; ranks keep ties; the same metric under different conditions must say 不可比; a change of scope or level needs a 换算; every gap has an interview question. Reports without these tables build as before.
+  - Status tags keep their text in Word (named character styles) and are legible in all three themes and in print.
+  - New sample `sample-track-position` (the same fictional company) with real vendors and pages. Its sources were checked against the live pages by script: 23 of 25 sources verified and 56 of 70 quotes found; anything not found is not used.
+
+### Fixed
+- **Correction to the v0.2.13 `sample-product-form` sample: it said more about ADI's ADAR1000 than its product page does.** The sample described it as "6 位移相、6 位增益调节、LGA 封装" and pointed at a block diagram; none of that is on the cited page, which gives 8–16 GHz, 4 channels, a 360° phase range, 2.8° phase resolution (about 7 bits, not 6), a ≥31 dB gain range and ≤0.5 dB gain resolution. The sample, its research record and its evidence list now say only what the page says. The Qorvo video claims in that sample were not touched; they come from subtitles that were not machine-checked.
+- **`jc-basic-report`: a sentence-long `[DATA NEEDED]` inside a table cell no longer widens the table past the page.** It wraps now (the `nowrap` rule added in 0.2.13 was the cause).
+- **`jc-basic-report` Word export: tables that carry `data-kind` are laid out like any other data table** instead of as an unknown kind.
+
+---
+
 ## [0.2.13] - 2026-12-01
 
 ### Added
@@ -188,7 +220,9 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.13...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.15...HEAD
+[0.2.15]: https://github.com/anzchy/skills/compare/v0.2.14...v0.2.15
+[0.2.14]: https://github.com/anzchy/skills/compare/v0.2.13...v0.2.14
 [0.2.13]: https://github.com/anzchy/skills/compare/v0.2.12...v0.2.13
 [0.2.12]: https://github.com/anzchy/skills/compare/v0.2.11...v0.2.12
 [0.2.11]: https://github.com/anzchy/skills/compare/v0.2.10...v0.2.11

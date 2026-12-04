@@ -18,7 +18,7 @@ A Claude Code **plugin marketplace** by [@anzchy](https://github.com/anzchy) —
 | [jack-prompting](./plugins/jack-prompting) | productivity | `iyow` — restate the user's goal in your own words before any work starts |
 | [songy-course-exporter](./plugins/songy-course-exporter) | utility | export a Songy course (personal tool, installed disabled by default) |
 | [writing-truth](./plugins/writing-truth) | writing | `dissect-author-mind` (L1) · `logic-template-lens` (L4) · `rhetoric-lens` (L5) — from 《写作的真相》 |
-| [jack-work](./plugins/jack-work) | productivity | `interview-notes` — sync raw interview transcripts into one consolidated Q&A memo, additively · `jc-basic-report` — VC basic-information report as one self-contained HTML, with TOC, annotations and browser tests · `expense-reimbursement` — receipts → filled reimbursement forms with rule checks · `mechanism-walkthrough` — explain how a system or part works for a given reader, surfacing what a newcomer would not know to ask |
+| [jack-work](./plugins/jack-work) | productivity | `interview-notes` — sync raw interview transcripts into one consolidated Q&A memo, additively · `jc-basic-report` — VC basic-information report as one self-contained HTML, with TOC, annotations and browser tests · `expense-reimbursement` — receipts → filled reimbursement forms with rule checks · `word-formatting` — audit and fix the Chinese typesetting of a .docx (2-character indent, table and caption rules), report-first and on a copy · `mechanism-walkthrough` — explain how a system or part works for a given reader, surfacing what a newcomer would not know to ask |
 
 Plugins are small on purpose — install only the ones you want. Skills are namespaced as `/<plugin>:<skill>`, e.g. `/jack-prompting:iyow`, `/writing-truth:rhetoric-lens`.
 
@@ -45,7 +45,7 @@ plugins/
   jack-prompting/        # .claude-plugin/plugin.json + skills/iyow
   songy-course-exporter/ # skills/songy-course-exporter (defaultEnabled: false)
   writing-truth/         # skills/{dissect-author-mind,logic-template-lens,rhetoric-lens} + knowledge/
-  jack-work/             # skills/interview-notes, jc-basic-report, expense-reimbursement, mechanism-walkthrough
+  jack-work/             # skills/interview-notes, jc-basic-report, expense-reimbursement, word-formatting, mechanism-walkthrough
 docs/                    # planning docs and reference texts (not installed)
 CHANGELOG.md
 ```
@@ -79,7 +79,7 @@ MIT
 | [jack-prompting](./plugins/jack-prompting) | 生产力 | `iyow` —— 动手前用自己的话复述用户的目标和要解决的问题 |
 | [songy-course-exporter](./plugins/songy-course-exporter) | 工具 | 导出 Songy 课程（个人工具，默认不启用） |
 | [writing-truth](./plugins/writing-truth) | 写作 | `dissect-author-mind`（第一课）、`logic-template-lens`（第四课）、`rhetoric-lens`（第五课） |
-| [jack-work](./plugins/jack-work) | 生产力 | `interview-notes` —— 把访谈原始记录增量并入一份汇总问答纪要，只增不改 · `jc-basic-report` —— 生成单文件 HTML 项目基本信息报告（侧栏目录、批注、浏览器测试） · `expense-reimbursement` —— 从票据填好报销单并按规则校验 · `mechanism-walkthrough` —— 按读者水平讲清一个系统或部件的运作原理，并揭示新手想不到要问的问题 |
+| [jack-work](./plugins/jack-work) | 生产力 | `interview-notes` —— 把访谈原始记录增量并入一份汇总问答纪要，只增不改 · `jc-basic-report` —— 生成单文件 HTML 项目基本信息报告（侧栏目录、批注、浏览器测试） · `expense-reimbursement` —— 从票据填好报销单并按规则校验 · `word-formatting` —— 检查并修好 Word 文档的中文排版（首行缩进 2 字、表格与题注规范），先报告、改副本 · `mechanism-walkthrough` —— 按读者水平讲清一个系统或部件的运作原理，并揭示新手想不到要问的问题 |
 
 插件刻意拆得很小，只装你需要的。skill 以 `/<插件>:<skill>` 调用，如 `/jack-prompting:iyow`、`/writing-truth:rhetoric-lens`。
 
