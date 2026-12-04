@@ -58,7 +58,7 @@ CAPTION_RE = re.compile(r"^\s*([表图])\s*\d+")
 # so use compact_units() (it repeats until nothing changes) rather than a single sub().
 UNIT = r"(?:年|月|日|个月|万元|亿元|元|万股|万|亿|%|％)"
 UNIT_END = r"(?:(?![一-鿿])|(?=[至到底初末起前后内份的]))"
-UNIT_SPACE_RE = re.compile(rf"(?<=\d) +(?={UNIT}{UNIT_END})"                       # 12 月   6500 万元
+UNIT_SPACE_RE = re.compile(rf"(?<=\d) +(?={UNIT}{UNIT_END})"                       # 12 月   2800 万元
                            rf"|(?<=\d[年月日]) +(?=\d)"                              # 2031年 3
                            rf"|(?<=\d[年月日]至) +(?=\d)"                            # 3月至 2032
                            rf"|(?<=[一-鿿]) +(?=\d[\d,.]* *{UNIT}{UNIT_END})")       # 投入 2800万元
