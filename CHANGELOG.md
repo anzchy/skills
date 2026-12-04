@@ -6,6 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-01
+
+### Added
+- **jack-work 0.1.7 — `jc-basic-report` 0.1.6: 赛道定位 (track positioning)** (closes #27). The industry part now answers which link of the chain a company is stuck at, whether anyone at home or abroad has broken through, who leads, how big the gap is and how big the import-substitution space is (outline V 0.0.4).
+  - 3.7 carries the chain facts: every node gets a domestic and a foreign status on one four-tier scale (已量产供货 / 已送样/验证中 / 已披露研发 / 公开证据不足) with an as-of month. "Not found" is never written as "not broken through".
+  - Chapter 4 becomes 4.1 track position, 4.2 market and substitution space (two layers, formula chain, no mixed scopes), 4.3 candidate pool (domestic and foreign, no cap, inclusion criteria and search trail), 4.4 Top 10 (ranked from the full pool, no weighted score, an unranked benchmark list when share data is missing), 4.5 gap comparison (same conditions only), 4.6 judgement.
+  - `scripts/track_check.py`, run by the build, checks the structured tables row by row: every row has a source number or a `[DATA NEEDED]`; "mass production" needs a first-hand source; ranks keep ties; the same metric under different conditions must say 不可比; a change of scope or level needs a 换算; every gap has an interview question. Reports without these tables build as before.
+  - Status tags keep their text in Word (named character styles) and are legible in all three themes and in print.
+  - New sample `sample-track-position` (the same fictional company) with real vendors and pages. Its sources were checked against the live pages by script: 23 of 25 sources verified and 56 of 70 quotes found; anything not found is not used.
+
+### Fixed
+- **Correction to the v0.2.13 `sample-product-form` sample: it said more about ADI's ADAR1000 than its product page does.** The sample described it as "6 位移相、6 位增益调节、LGA 封装" and pointed at a block diagram; none of that is on the cited page, which gives 8–16 GHz, 4 channels, a 360° phase range, 2.8° phase resolution (about 7 bits, not 6), a ≥31 dB gain range and ≤0.5 dB gain resolution. The sample, its research record and its evidence list now say only what the page says. The Qorvo video claims in that sample were not touched; they come from subtitles that were not machine-checked.
+- **`jc-basic-report`: a sentence-long `[DATA NEEDED]` inside a table cell no longer widens the table past the page.** It wraps now (the `nowrap` rule added in 0.2.13 was the cause).
+- **`jc-basic-report` Word export: tables that carry `data-kind` are laid out like any other data table** instead of as an unknown kind.
+
+---
+
 ## [0.2.13] - 2026-12-01
 
 ### Added
@@ -188,7 +205,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.13...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.14...HEAD
+[0.2.14]: https://github.com/anzchy/skills/compare/v0.2.13...v0.2.14
 [0.2.13]: https://github.com/anzchy/skills/compare/v0.2.12...v0.2.13
 [0.2.12]: https://github.com/anzchy/skills/compare/v0.2.11...v0.2.12
 [0.2.11]: https://github.com/anzchy/skills/compare/v0.2.10...v0.2.11
