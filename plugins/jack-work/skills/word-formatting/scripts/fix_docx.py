@@ -24,7 +24,7 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wf_common import (NS, UNIT_SPACE_RE, DocxError, Package, editable_text_nodes, existing_ids,  # noqa: E402
+from wf_common import (NS, DocxError, Package, compact_units, editable_text_nodes, existing_ids,  # noqa: E402
                        insert_ordered, protection_reason, q, row_protection_reason, snippet)
 
 REVISION_AUTHOR = "word-formatting"
@@ -169,6 +169,8 @@ class Fixer:
         for a in ("firstLineChars", "hanging", "hangingChars"):
             ind.attrib.pop(q(a), None)
         ind.set(q("firstLine"), target)
+        if self.pkg.indent(p)["chars"]:                    # a style still says "N characters", and that overrides twips
+            ind.set(q("firstLineChars"), "0")
         return old, target
 
     def fix_indent_missing(self):
@@ -187,7 +189,7 @@ class Fixer:
         """Opt-in: drop the space inside date/quantity phrases ("2031年 3 月" -> "2031年3月"), one text node at a
         time. Tracked changes are revisions and are never edited; field codes are w:instrText, a different element."""
         for p, t in editable_text_nodes(self.pkg):
-            new = UNIT_SPACE_RE.sub("", t.text)
+            new = compact_units(t.text)
             if new != t.text:
                 self.log("text-spaces", {"para": self.pkg.index_of(p)}, t.text, new)
                 t.text = new
@@ -205,13 +207,23 @@ class Fixer:
         return ppr
 
     def drop_first_line(self, p):
+        """Remove the paragraph's own first-line indent. If a style would still supply one, say zero explicitly."""
         ind = p.find("w:pPr/w:ind", NS)
-        if ind is None:
+        inherited = any(s.find("w:pPr/w:ind", NS) is not None and
+                        (s.find("w:pPr/w:ind", NS).get(q("firstLine")) not in (None, "0") or
+                         s.find("w:pPr/w:ind", NS).get(q("firstLineChars")) not in (None, "0"))
+                        for s in self.pkg.style_chain(self.pkg.style_id(p)))
+        if ind is None and not inherited:
             return
         self._snapshot_ppr(p)
+        if ind is None:
+            ind = self.ensure(self.ppr(p), "ind")
         for a in ("firstLine", "firstLineChars", "hanging", "hangingChars"):
             ind.attrib.pop(q(a), None)
-        if not ind.attrib:
+        if inherited:
+            ind.set(q("firstLine"), "0")
+            ind.set(q("firstLineChars"), "0")
+        elif not ind.attrib:
             ind.getparent().remove(ind)
 
     def fix_table_spacing(self):

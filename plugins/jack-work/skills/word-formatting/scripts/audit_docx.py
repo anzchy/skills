@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wf_common import UNIT_SPACE_RE, DocxError, Package, editable_text_nodes, q, snippet  # noqa: E402
+from wf_common import (UNIT_SPACE_RE, DocxError, Package, editable_text_nodes, q, snippet,  # noqa: E402
+                       unit_space_count)
 
 CHAR_TOLERANCE = 0.05
 
@@ -262,13 +263,32 @@ def text_finding(pkg, fid, severity, message, regex, fixable, *, skip_roles=("to
 
 
 def check_text_unit_spaces(pkg):
-    found = text_finding(pkg, "text-unit-spaces", "warn",
-                         "日期、数量短语里的数字与单位之间有多余空格（如“2031年 3 月”“2800 万元”）：公文按紧凑写法去掉。"
-                         "用 --text 可自动去掉同一文本片段内的空格；跨 run 的需手工改。", UNIT_SPACE_RE, True)
-    if found:
-        in_run = sum(len(UNIT_SPACE_RE.findall(t.text)) for _, t in editable_text_nodes(pkg))
-        found[0].update(fixable_in_run=in_run, needs_manual=max(found[0]["count"] - in_run, 0), fixable=in_run > 0)
-    return found
+    """Counts exactly what --text can see: text a person wrote (not fields, content controls, tracked changes or the
+    table of contents). A tab or a protected piece between two runs separates them, so it never forms a phrase."""
+    editable = {t for _, t in editable_text_nodes(pkg)}
+    locs, total = [], 0
+    for p in pkg.paragraphs():
+        if pkg.role(p) == "toc":
+            continue
+        pieces = []
+        for el in p.iter():
+            if el.tag == q("t"):
+                pieces.append((el.text or "") if el in editable else "\x00")
+            elif el.tag in (q("tab"), q("br"), q("cr")) and el.getparent() is not None and el.getparent().tag == q("r"):
+                pieces.append("\t")
+        text = "".join(pieces)
+        n = unit_space_count(text)
+        if n:
+            total += n
+            locs.append({"para": pkg.index_of(p), "spaces": n, "text": snippet(text.replace("\x00", ""), 40)})
+    if not locs:
+        return []
+    in_run = sum(unit_space_count(t.text) for t in editable)
+    f = finding("text-unit-spaces", "warn",
+                "日期、数量短语里的数字与单位之间有多余空格（如“2031年 3 月”“2800 万元”）：公文按紧凑写法去掉。"
+                "用 --text 可自动去掉同一文本片段内的空格；跨 run 的需手工改。", locs, in_run > 0)
+    f.update(count=total, fixable_in_run=in_run, needs_manual=max(total - in_run, 0))
+    return [f]
 
 
 def check_text_cjk_digit_spaces(pkg):

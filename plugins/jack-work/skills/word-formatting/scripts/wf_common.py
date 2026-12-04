@@ -51,10 +51,30 @@ CAPTION_RE = re.compile(r"^\s*([表图])\s*\d+")
 #   number | unit        "12 月", "2800 万元"
 #   年/月/日/至 | number  "2031年 3", "3月至 2032"
 #   Chinese | number+unit "投入 2800万元"   (a bare "附件 3" is NOT matched: it may be a reference, so it is only flagged)
+#
+# Every alternative needs a NUMBER next to the unit, and a unit must end a word: "12 月报", "3 元素" are words, not
+# quantities, and "转至 3 号" / "每日 3 次" are not date ranges. A unit may be followed by a non-Chinese character
+# or by a short connector (至 到 底 初 末 起 前 后 内 份 的). The gaps in "2032 年 3 月" are removed one pass at a time,
+# so use compact_units() (it repeats until nothing changes) rather than a single sub().
 UNIT = r"(?:年|月|日|个月|万元|亿元|元|万股|万|亿|%|％)"
-UNIT_SPACE_RE = re.compile(rf"(?<=\d) +(?={UNIT})"
-                           rf"|(?<=[年月日至]) +(?=\d)"
-                           rf"|(?<=[一-鿿]) +(?=\d[\d,.]* *{UNIT})")
+UNIT_END = r"(?:(?![一-鿿])|(?=[至到底初末起前后内份的]))"
+UNIT_SPACE_RE = re.compile(rf"(?<=\d) +(?={UNIT}{UNIT_END})"                       # 12 月   6500 万元
+                           rf"|(?<=\d[年月日]) +(?=\d)"                              # 2031年 3
+                           rf"|(?<=\d[年月日]至) +(?=\d)"                            # 3月至 2032
+                           rf"|(?<=[一-鿿]) +(?=\d[\d,.]* *{UNIT}{UNIT_END})")       # 投入 2800万元
+
+
+def compact_units(text: str) -> str:
+    for _ in range(6):
+        new = UNIT_SPACE_RE.sub("", text)
+        if new == text:
+            break
+        text = new
+    return text
+
+
+def unit_space_count(text: str) -> int:
+    return len(text) - len(compact_units(text))
 
 
 class _Structure:
@@ -76,7 +96,9 @@ class _Structure:
             return None
         text = self.text(p).strip()
         m = CAPTION_RE.match(text)
-        return m.group(1) if m and len(text) <= 80 else None
+        if not m or len(text) > 80 or text[-1] in "。；！？.;!?":      # a sentence that ends is prose, not a caption
+            return None
+        return m.group(1)
 
     def keeps_with_next(self, p) -> bool:
         for el in [p.find("w:pPr/w:keepNext", NS)] + [s.find("w:pPr/w:keepNext", NS) for s in self.style_chain(self.style_id(p))]:
@@ -220,6 +242,7 @@ class Package(_Structure):
         sz = self.styles.find("w:docDefaults/w:rPrDefault/w:rPr/w:sz", NS)
         if sz is not None:
             self._default_sz = int(wval(sz))
+        self._ppr_default = self.styles.find("w:docDefaults/w:pPrDefault/w:pPr", NS)
         for s in self.styles.findall("w:style", NS):
             self._styles[s.get(q("styleId"))] = s
 
@@ -227,7 +250,8 @@ class Package(_Structure):
         """The style, then its basedOn ancestors; the default paragraph style when none is named."""
         if style_id is None:
             style_id = next((i for i, s in self._styles.items()
-                             if s.get(q("type")) == "paragraph" and s.get(q("default")) == "1"), None)
+                             if s.get(q("type")) == "paragraph" and (s.get(q("default")) or "").lower() in ("1", "true", "on")),
+                            None)
         seen = []
         while style_id and style_id in self._styles and style_id not in seen:
             seen.append(style_id)
@@ -247,7 +271,15 @@ class Package(_Structure):
         return wval(p.find("w:pPr/w:pStyle", NS))
 
     def text(self, p) -> str:
-        return "".join(t.text or "" for t in p.iter(q("t")))
+        """The paragraph's text. A tab or line break inside a run is a separator, not nothing: without it two text
+        pieces separated by a tab would be read as adjacent."""
+        out = []
+        for el in p.iter():
+            if el.tag == q("t"):
+                out.append(el.text or "")
+            elif el.tag in (q("tab"), q("br"), q("cr")) and el.getparent() is not None and el.getparent().tag == q("r"):
+                out.append("\t" if el.tag == q("tab") else "\n")
+        return "".join(out)
 
     def in_table(self, p) -> bool:
         return any(a.tag == q("tc") for a in p.iterancestors())
@@ -263,13 +295,25 @@ class Package(_Structure):
             n = sum(len(t.text or "") for t in r.iter(q("t")))
             if not n:
                 continue
-            sz = r.find("w:rPr/w:sz", NS)
-            size = int(wval(sz)) if sz is not None else self._style_size(p)
+            size = self._run_size(r, p)
             weights[size] = weights.get(size, 0) + n
         if weights:
             return max(weights, key=weights.get)
         mark = p.find("w:pPr/w:rPr/w:sz", NS)
         return int(wval(mark)) if mark is not None else self._style_size(p)
+
+    def _run_size(self, r, p) -> int:
+        """A run's size by Word's precedence: direct, then its character style, then the paragraph style, then the default."""
+        sz = r.find("w:rPr/w:sz", NS)
+        if sz is not None:
+            return int(wval(sz))
+        char_style = wval(r.find("w:rPr/w:rStyle", NS))
+        if char_style is not None:
+            for s in self.style_chain(char_style):
+                sz = s.find("w:rPr/w:sz", NS)
+                if sz is not None:
+                    return int(wval(sz))
+        return self._style_size(p)
 
     def _style_size(self, p) -> int:
         for s in self.style_chain(self.style_id(p)):
@@ -302,15 +346,13 @@ class Package(_Structure):
         return None
 
     def spacing(self, p) -> dict:
-        """Effective line spacing {'line': int|None, 'rule': 'auto'|'exact'|'atLeast'|None} (direct, then styles)."""
-        sources = [p.find("w:pPr/w:spacing", NS)] + [s.find("w:pPr/w:spacing", NS) for s in self.style_chain(self.style_id(p))]
-        out = {"line": None, "rule": None}
-        for sp in sources:
-            if sp is not None and sp.get(q("line")) is not None:
-                out["line"] = int(sp.get(q("line")))
-                out["rule"] = sp.get(q("lineRule")) or "auto"
-                break
-        return out
+        """Effective line spacing {'line': int|None, 'rule': 'auto'|'exact'|'atLeast'|None}. `line` and `lineRule`
+        are inherited independently (direct, then the style chain, then the document's paragraph defaults)."""
+        sources = ([p.find("w:pPr/w:spacing", NS)] + [s.find("w:pPr/w:spacing", NS) for s in self.style_chain(self.style_id(p))]
+                   + [self._ppr_default.find("w:spacing", NS) if getattr(self, "_ppr_default", None) is not None else None])
+        line = next((int(sp.get(q("line"))) for sp in sources if sp is not None and sp.get(q("line")) is not None), None)
+        rule = next((sp.get(q("lineRule")) for sp in sources if sp is not None and sp.get(q("lineRule")) is not None), None)
+        return {"line": line, "rule": (rule or "auto") if line is not None else None}
 
     def leaks_body_spacing(self, p) -> bool:
         """A fixed line pitch much taller than the text itself: the body's 28pt line spacing inherited by small text."""
@@ -422,11 +464,29 @@ def row_protection_reason(tr) -> str | None:
     return None
 
 
+def field_text_nodes(pkg: Package) -> set:
+    """Every w:t between a field's begin and end (its code and its RESULT, which may span paragraphs, as a table of
+    contents does). Word regenerates field results, so editing them is pointless and can break them."""
+    depth, inside = 0, set()
+    for el in pkg.document.iter():
+        if el.tag == q("fldChar"):
+            kind = el.get(q("fldCharType"))
+            depth = depth + 1 if kind == "begin" else max(0, depth - 1) if kind == "end" else depth
+        elif el.tag == q("t") and depth:
+            inside.add(el)
+    return inside
+
+
 def editable_text_nodes(pkg: Package):
-    """Every w:t the fixer may rewrite: not inside a tracked change. (Field codes are w:instrText, a different tag.)"""
+    """Every w:t the fixer may rewrite: text a person wrote. Not inside a tracked change, a content control, a field
+    (code or result), and not in a table-of-contents paragraph. (Field codes are w:instrText, a different tag.)"""
+    fields = field_text_nodes(pkg)
+    protected_parents = TRACKED + (q("sdt"), q("fldSimple"))
     for p in pkg.paragraphs():
+        if pkg.role(p) == "toc":
+            continue
         for t in p.iter(q("t")):
-            if t.text and not any(a.tag in TRACKED for a in t.iterancestors()):
+            if t.text and t not in fields and not any(a.tag in protected_parents for a in t.iterancestors()):
                 yield p, t
 
 
