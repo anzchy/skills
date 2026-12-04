@@ -112,7 +112,12 @@ class _Structure:
             return False
         if self.has_drawing(p) or p.find("w:pPr/w:sectPr", NS) is not None:
             return False
-        return not any(p.iter(q("bookmarkStart"), q("fldChar"), q("instrText"), q("fldSimple")))
+        # `is None`, never truthiness: an lxml element with no children is "falsy", so any(iter(...)) misses a
+        # childless <w:bookmarkStart/> and calls the paragraph a spacer.
+        carriers = ("bookmarkStart", "bookmarkEnd", "fldChar", "instrText", "fldSimple", "br", "sym", "object",
+                    "commentRangeStart", "commentRangeEnd", "commentReference", "footnoteReference", "endnoteReference",
+                    "permStart", "permEnd")
+        return next(p.iter(*[q(t) for t in carriers]), None) is None
 
     def section_of(self, el) -> dict:
         """Page size and margins (twips) of the section the element sits in: the next sectPr in document order."""

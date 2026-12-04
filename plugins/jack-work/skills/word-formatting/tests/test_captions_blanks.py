@@ -80,6 +80,15 @@ def test_two_or_more_blank_paragraphs_in_a_row_are_reported_not_removed(tmp_docx
     assert part(out).count("<w:p>") == part(src).count("<w:p>")        # nothing removed behind your back
 
 
+def test_paragraphs_that_only_hold_a_bookmark_a_field_or_a_page_break_are_not_spacers(tmp_docx):
+    bookmark = '<w:p><w:bookmarkStart w:id="1" w:name="a"/><w:bookmarkEnd w:id="1"/></w:p>'
+    field = '<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r></w:p>'
+    page_break = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+    body = para("上文。") + bookmark + bookmark + field + page_break + page_break + para("下文。")
+
+    assert finding(audit(tmp_docx(body)), "blank-paragraphs") is None
+
+
 def test_a_blank_paragraph_that_carries_a_section_break_is_not_a_spacer(tmp_docx):
     section_break = ('<w:p><w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:pPr></w:p>')
     body = para("上文。") + section_break + section_break + para("下文。")
