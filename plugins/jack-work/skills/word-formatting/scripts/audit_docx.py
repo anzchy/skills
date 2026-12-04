@@ -263,7 +263,7 @@ def text_finding(pkg, fid, severity, message, regex, fixable, *, skip_roles=("to
 
 def check_text_unit_spaces(pkg):
     found = text_finding(pkg, "text-unit-spaces", "warn",
-                         "日期、数量短语里的数字与单位之间有多余空格（如“2026年 12 月”“6500 万元”）：公文按紧凑写法去掉。"
+                         "日期、数量短语里的数字与单位之间有多余空格（如“2031年 3 月”“2800 万元”）：公文按紧凑写法去掉。"
                          "用 --text 可自动去掉同一文本片段内的空格；跨 run 的需手工改。", UNIT_SPACE_RE, True)
     if found:
         in_run = sum(len(UNIT_SPACE_RE.findall(t.text)) for _, t in editable_text_nodes(pkg))
@@ -289,7 +289,7 @@ def check_text_thousands(pkg):
 
 def check_text_range_hyphen(pkg):
     return text_finding(pkg, "text-range-hyphen", "warn",
-                        "用短横线表示起止范围（如“2026年12月-2027年12月”）：改用“至”或“—”“～”。需按文体选择，所以不自动改。",
+                        "用短横线表示起止范围（如“2031年3月-2032年3月”）：改用“至”或“—”“～”。需按文体选择，所以不自动改。",
                         RANGE_HYPHEN_RE, False)
 
 

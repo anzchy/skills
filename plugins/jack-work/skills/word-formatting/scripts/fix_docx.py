@@ -139,7 +139,7 @@ class Fixer:
             self.log("indent-missing", self.pkg.index_of(p), old, new, self.pkg.text(p))
 
     def fix_text_spaces(self):
-        """Opt-in: drop the space inside date/quantity phrases ("2026年 12 月" -> "2026年12月"), one text node at a
+        """Opt-in: drop the space inside date/quantity phrases ("2031年 3 月" -> "2031年3月"), one text node at a
         time. Tracked changes are revisions and are never edited; field codes are w:instrText, a different element."""
         for p, t in editable_text_nodes(self.pkg):
             new = UNIT_SPACE_RE.sub("", t.text)

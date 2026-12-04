@@ -8,7 +8,7 @@ from conftest import audit, finding, para, part, run_script
 
 
 def body_with_indent(first_line: int, n: int = 3) -> str:
-    return "".join(para("按测算，2026年12月至2027年12月共13个月，经营现金流入预计10,573.5万元。", first_line=first_line) for _ in range(n))
+    return "".join(para("按测算，2031年3月至2032年3月共13个月，经营现金流入预计1,234.5万元。", first_line=first_line) for _ in range(n))
 
 
 def test_a_480_twip_indent_on_16pt_text_is_reported_as_one_and_a_half_characters(tmp_docx):

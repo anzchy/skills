@@ -27,9 +27,9 @@ def wval(el, attr: str = "val"):
 CAPTION_RE = re.compile(r"^\s*([表图])\s*\d+")
 
 # A space inside a date or quantity phrase, which is the only kind the fixer may remove:
-#   number | unit        "12 月", "6500 万元"
-#   年/月/日/至 | number  "2026年 12", "12月至 2027"
-#   Chinese | number+unit "投入 6500万元"   (a bare "附件 3" is NOT matched: it may be a reference, so it is only flagged)
+#   number | unit        "12 月", "2800 万元"
+#   年/月/日/至 | number  "2031年 3", "3月至 2032"
+#   Chinese | number+unit "投入 2800万元"   (a bare "附件 3" is NOT matched: it may be a reference, so it is only flagged)
 UNIT = r"(?:年|月|日|个月|万元|亿元|元|万股|万|亿|%|％)"
 UNIT_SPACE_RE = re.compile(rf"(?<=\d) +(?={UNIT})"
                            rf"|(?<=[年月日至]) +(?=\d)"

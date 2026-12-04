@@ -17,7 +17,7 @@ def _caption(text):
     return para(text, sz=21, first_line=None, jc="center", line=None)
 
 
-MESSY = (para("按测算，共13个月。") + _caption("表1  口径") + table([["月份", "流入"], ["2026.12", "0.0"]])
+MESSY = (para("按测算，共13个月。") + _caption("表1  口径") + table([["月份", "流入"], ["2031.03", "0.0"]])
          + figure(first_line=482, line=720) + _caption("图1  逐月经营现金流"))
 
 

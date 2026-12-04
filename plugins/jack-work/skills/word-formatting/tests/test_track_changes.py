@@ -18,8 +18,8 @@ W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = {"w": W}
 q = lambda t: "{%s}%s" % (W, t)
 
-BODY = (para("按测算，共13个月，经营现金流入预计10,573.5万元。") + para("第二段。")
-        + table([["月份", "流入"], ["2026.12", "0.0"]]) + figure(first_line=482, line=720))
+BODY = (para("按测算，共13个月，经营现金流入预计1,234.5万元。") + para("第二段。")
+        + table([["月份", "流入"], ["2031.03", "0.0"]]) + figure(first_line=482, line=720))
 
 
 def root(path):
@@ -136,7 +136,7 @@ def test_a_second_tracked_pass_adds_nothing(tmp_docx, tmp_path):
 
 
 def test_text_edits_cannot_be_tracked_yet_and_say_so(tmp_docx, tmp_path):
-    res = run_script("fix_docx.py", tmp_docx(para("投入 6500 万元。")), "-o", tmp_path / "out.docx", "--track", "--text")
+    res = run_script("fix_docx.py", tmp_docx(para("投入 2800 万元。")), "-o", tmp_path / "out.docx", "--track", "--text")
 
     assert res.returncode == 2 and "track" in res.stderr and "--text" in res.stderr
     assert not (tmp_path / "out.docx").exists()

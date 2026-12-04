@@ -11,7 +11,7 @@ def text_of(path) -> str:
 
 # ---------------------------------------------------------------- spaces around numbers
 def test_spaces_inside_date_and_amount_phrases_are_reported_as_fixable(tmp_docx):
-    body = para("2026年 12 月至 2027 年 12 月，预计投入 6500 万元。")
+    body = para("2031年 3 月至 2032 年 3 月，预计投入 2800 万元。")
 
     f = finding(audit(tmp_docx(body)), "text-unit-spaces")
 
@@ -19,42 +19,42 @@ def test_spaces_inside_date_and_amount_phrases_are_reported_as_fixable(tmp_docx)
 
 
 def test_a_phrase_split_across_runs_is_counted_as_manual_not_as_fixable(tmp_docx, tmp_path):
-    # "2026年" and " 12 月" are two Word text pieces: the fixer sees one piece at a time, so it can only
-    # repair the space inside " 12 月"; the one between 年 and 12 needs a human.
-    body = para(runs=run("2026年") + run(" 12 月"))
+    # "2031年" and " 3 月" are two Word text pieces: the fixer sees one piece at a time, so it can only
+    # repair the space inside " 12 月"; the one between 年 and 3 needs a human.
+    body = para(runs=run("2031年") + run(" 3 月"))
 
     f = finding(audit(tmp_docx(body)), "text-unit-spaces")
     out = tmp_path / "out.docx"
     run_script("fix_docx.py", tmp_docx(body), "-o", out, "--text")
 
     assert f["fixable_in_run"] == 1 and f["needs_manual"] == 1 and f["count"] == 2
-    assert text_of(out) == "2026年 12月"
+    assert text_of(out) == "2031年 3月"
     again = finding(audit(out), "text-unit-spaces")
     assert again["fixable_in_run"] == 0 and again["fixable"] is False and again["needs_manual"] == 1
 
 
 def test_the_text_fix_is_opt_in(tmp_docx, tmp_path):
-    src = tmp_docx(para("预计投入 6500 万元。"))
+    src = tmp_docx(para("预计投入 2800 万元。"))
     default, with_text = tmp_path / "a.docx", tmp_path / "b.docx"
 
     run_script("fix_docx.py", src, "-o", default)
     run_script("fix_docx.py", src, "-o", with_text, "--text")
 
-    assert "6500 万元" in text_of(default)                       # layout fixes never rewrite your words
-    assert "6500万元" in text_of(with_text)
+    assert "2800 万元" in text_of(default)                       # layout fixes never rewrite your words
+    assert "2800万元" in text_of(with_text)
 
 
 def test_the_text_fix_removes_only_the_space_and_nothing_else(tmp_docx, tmp_path):
     out = tmp_path / "out.docx"
 
-    run_script("fix_docx.py", tmp_docx(para("2026年 12 月至 2027 年 12 月，预计投入 6500 万元。")), "-o", out, "--text")
+    run_script("fix_docx.py", tmp_docx(para("2031年 3 月至 2032 年 3 月，预计投入 2800 万元。")), "-o", out, "--text")
 
-    assert text_of(out) == "2026年12月至2027年12月，预计投入6500万元。"
+    assert text_of(out) == "2031年3月至2032年3月，预计投入2800万元。"
     assert finding(audit(out), "text-unit-spaces") is None
 
 
 def test_tracked_insertions_and_field_results_are_never_rewritten(tmp_docx, tmp_path):
-    tracked = '<w:p><w:ins w:id="1" w:author="a"><w:r><w:t>投入 6500 万元</w:t></w:r></w:ins></w:p>'
+    tracked = '<w:p><w:ins w:id="1" w:author="a"><w:r><w:t>投入 2800 万元</w:t></w:r></w:ins></w:p>'
     field = ('<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> PAGE 1 年 </w:instrText></w:r>'
              '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>')
     out = tmp_path / "out.docx"
@@ -62,7 +62,7 @@ def test_tracked_insertions_and_field_results_are_never_rewritten(tmp_docx, tmp_
     run_script("fix_docx.py", tmp_docx(tracked + field), "-o", out, "--text")
 
     xml = part(out)
-    assert "投入 6500 万元" in xml and "PAGE 1 年" in xml
+    assert "投入 2800 万元" in xml and "PAGE 1 年" in xml
 
 
 def test_a_space_between_chinese_and_a_digit_elsewhere_is_only_flagged(tmp_docx):
@@ -80,19 +80,19 @@ def test_the_two_spaces_after_a_caption_number_are_a_convention_not_a_finding(tm
 
 
 def test_inconsistent_thousands_separators_are_reported_only_when_both_styles_appear(tmp_docx):
-    mixed = tmp_docx(para("预计流入10,573.5万元，投入 6500万元，累计 11542.3万元。"))
-    consistent = tmp_docx(para("预计流入10,573.5万元，投入6,500万元。"))
+    mixed = tmp_docx(para("预计流入1,234.5万元，投入 2800万元，累计 31542.3万元。"))
+    consistent = tmp_docx(para("预计流入1,234.5万元，投入6,500万元。"))
 
     assert finding(audit(mixed), "text-thousands") is not None
     assert finding(audit(consistent), "text-thousands") is None
 
 
 def test_a_year_alone_is_not_a_missing_thousands_separator(tmp_docx):
-    assert finding(audit(tmp_docx(para("2026年的经营现金流入10,573.5万元。"))), "text-thousands") is None
+    assert finding(audit(tmp_docx(para("2031年的经营现金流入1,234.5万元。"))), "text-thousands") is None
 
 
 def test_a_hyphen_used_as_a_date_range_is_flagged(tmp_docx):
-    f = finding(audit(tmp_docx(para("测算区间为2026年12月-2027年12月。"))), "text-range-hyphen")
+    f = finding(audit(tmp_docx(para("测算区间为2031年3月-2032年3月。"))), "text-range-hyphen")
 
     assert f is not None and f["fixable"] is False
 

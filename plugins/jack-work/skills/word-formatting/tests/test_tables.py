@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from conftest import TEXT_WIDTH, audit, finding, para, part, run_script, table
 
-ROWS = [["月份", "经营流入", "当月净额"], ["2026.12", "0.0", "-62.7"], ["合计", "10,573.5", "-968.7"]]
+ROWS = [["月份", "经营流入", "当月净额"], ["2031.03", "0.0", "-12.5"], ["合计", "1,234.5", "-123.4"]]
 OK = dict(line=240, rule="auto")
 
 

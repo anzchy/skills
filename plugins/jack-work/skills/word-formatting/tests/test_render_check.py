@@ -12,7 +12,7 @@ from conftest import para, run_script, table
 pytest.importorskip("pymupdf")
 pytestmark = pytest.mark.skipif(shutil.which("soffice") is None, reason="LibreOffice (soffice) is not installed")
 
-LONG = "按测算，2026年12月至2027年12月共13个月，经营现金流入预计10,573.5万元，经营现金流出预计11,542.3万元，累计净流出968.7万元，" * 2
+LONG = "按测算，2031年3月至2032年3月共13个月，经营现金流入预计1,234.5万元，经营现金流出预计2,345.6万元，累计净流出123.4万元，" * 2
 
 
 def measure(path) -> dict:
@@ -38,7 +38,7 @@ def test_after_the_fix_the_same_document_measures_two_characters(tmp_docx, tmp_p
 
 
 def test_unsplit_cells_make_a_table_shorter_than_with_the_body_line_spacing_leaking_in(tmp_docx, tmp_path):
-    rows = [["月份", "流入", "净额"]] + [[f"2026.{i:02d}", "10.0", "-1.0"] for i in range(1, 13)]
+    rows = [["月份", "流入", "净额"]] + [[f"2031.{i:02d}", "10.0", "-1.0"] for i in range(1, 13)]
     src = tmp_docx(para("正文。") + table(rows))
     out = tmp_path / "fixed.docx"
 
