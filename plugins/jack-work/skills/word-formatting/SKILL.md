@@ -78,6 +78,7 @@ uv run --with pymupdf python <skill>/scripts/render_check.py 文档-排版后.do
 
 | 路径 | 作用 |
 |---|---|
+| `README.md` | 给人看的一览：在哪些方面排版、哪些没覆盖、怎么用 |
 | `scripts/audit_docx.py` | 只读审计，输出发现项（JSON 或文本） |
 | `scripts/fix_docx.py` | 白名单修复，写到新文件并记变更日志 |
 | `scripts/render_check.py` | LibreOffice 渲染并实测缩进、页数、方向 |
