@@ -13,6 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Verify in-place marketplace updates from one Git source across two test versions. (#43)
 - Validate dual-marketplace plugin IDs, source paths, versions, and skill lists before release. (#44)
 
+## [0.2.17] - 2026-12-09
+
+### Added
+
+- **jack-prompting 0.1.7** is available through the Codex marketplace with explicit `iyow` invocation, interactive selection and a verified in-place test upgrade. (#45)
+- **jack-work 0.1.10** is available through the Codex marketplace with all five shared skills. Interview notes keep the confirmation step and preserve existing text during repeat runs. (#46)
+
+### Changed
+
+- Validate marketplace IDs, paths, versions and skill lists against the actual release commit before publishing. (#44)
+
+---
+
 ## [0.2.16] - 2026-12-04
 
 ### Added
@@ -241,7 +254,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.16...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.17...HEAD
+[0.2.17]: https://github.com/anzchy/skills/compare/v0.2.16...v0.2.17
 [0.2.16]: https://github.com/anzchy/skills/compare/v0.2.15...v0.2.16
 [0.2.15]: https://github.com/anzchy/skills/compare/v0.2.14...v0.2.15
 [0.2.14]: https://github.com/anzchy/skills/compare/v0.2.13...v0.2.14
