@@ -26,7 +26,7 @@ behavior. Has two modes: **full** (default — bump → CHANGELOG → tag → pu
 GitHub release) and **`--bump-only`** (bump + local tag, then stop — no push,
 no release).
 
-> **This repo's distribution model — two channels:**
+> **This repo's distribution channels:**
 > 1. `npx skills@latest add anzchy/skills` pulls the latest `main`; tags are
 >    history only.
 > 2. `/plugin marketplace add anzchy/skills` + `/plugin install
@@ -38,9 +38,13 @@ no release).
 >    plugin's `plugin.json` `version` and the matching `marketplace.json`
 >    entry; the repo tag equals the marketplace-level `version`.
 >
-> Releasing here means: bump affected `SKILL.md` versions, bump the affected
-> plugin's `plugin.json` + `marketplace.json` version, record the CHANGELOG,
-> tag, and publish notes.
+> 3. The Codex CLI adds the same Git repository as a marketplace. Its
+>    catalog lists only plugins that passed Codex acceptance. Each listed
+>    plugin keeps the Claude manifest's plugin version in its Codex manifest
+>    and any version fields in the two market entries.
+>
+> Releasing here means: bump affected skill and plugin versions, check both
+> marketplaces, record the CHANGELOG, tag, and publish notes.
 
 ## Usage
 
@@ -64,9 +68,9 @@ This skill has two modes. Parse the argument string before Step 0:
   pre-answers Step 2, in either mode.
 - `--bump-only` is the adaptive "sync the versions, don't ship yet" entry
   point: it runs the same Step 0 analysis, applies + commits the bumps,
-  writes the CHANGELOG, and lays down a local annotated tag, then **stops** so
-  you can review and push manually later. The full mode is the only one that
-  touches the remote or GitHub.
+  writes the CHANGELOG, and creates a local annotated tag. To publish later,
+  use the gated Step 6b commands with that tag. The bump-only run ends before
+  touching the remote or GitHub.
 - Set `MODE=full` or `MODE=bump-only` from this parse and carry it forward;
   Step 6 branches on it.
 
@@ -125,7 +129,7 @@ git log ${RANGE} --no-merges --pretty='%h %s'
 | Artifact | Version source | "Owns" these paths |
 |---|---|---|
 | Repo / release | git tag + `CHANGELOG.md` heading | everything (the tag always bumps) |
-| Each plugin | `plugins/<plugin>/.claude-plugin/plugin.json` `version` **and** the matching entry in `.claude-plugin/marketplace.json` (keep them equal) | everything under `plugins/<plugin>/` |
+| Each plugin | Claude plugin manifest `version`; mirror it in the Claude market entry and, for Codex-listed plugins, the Codex manifest and market entry | everything under `plugins/<plugin>/` and that plugin's market entries |
 | Each skill | `plugins/<plugin>/skills/<name>/SKILL.md` (or a single-skill plugin's root `SKILL.md`) `version:` frontmatter | that skill's directory — `SKILL.md`, its `README.md`, and its `reference/` or `references/` dir |
 
 > Layout: every plugin lives under `plugins/<name>/` (`marketplace.json`
@@ -136,16 +140,15 @@ git log ${RANGE} --no-merges --pretty='%h %s'
 > - **Skill** `version:` frontmatter — bump only the skills that changed;
 >   respect each skill's own cadence, don't force-sync to each other.
 > - **Plugin** `plugin.json` `version` + the same plugin's `marketplace.json`
->   entry — bump by the highest change class among that plugin's skills.
->   This is the field that gates `/plugin` updates, so never skip it when a
->   skill inside the plugin changed. Also append a new skill's path to the
->   `skills` array (auto-discovery would find it, but keep the list complete).
+>   entry — apply the repository's patch-only rule to affected plugins.
+>   Codex-listed plugins share that version even when a change affects one
+>   client. Keep the validator's expected skill list in sync when a listed
+>   plugin gains or loses a skill.
 > - **Marketplace `version` in `marketplace.json` = repo tag / CHANGELOG** —
->   bump by the highest change class across all plugins; the tag is that
->   number with a `v` prefix.
+>   follow the repository's patch-only version rule and prefix the tag with `v`.
 >
-> There is no `package.json` — nothing else to track. Validate after editing:
-> `claude plugin validate . && for p in plugins/*/; do claude plugin validate $p; done`.
+> Validate the existing Claude marketplace and run the dual-marketplace
+> check in Step 0.6.
 
 **0.3 — Map commits → owning artifact.** For each changed path, attribute it to
 the narrowest owning artifact above. A commit can touch several skills. Any
@@ -197,17 +200,19 @@ publish (full) or stop locally (`--bump-only`).
   (exact string — match `version: <cur>` exactly; never reformat the
   frontmatter). This is the only version write per skill — there are no JSON
   version fields to touch.
-- If a **new** skill was added, append its path to the `skills` array in
-  `<plugin>/.claude-plugin/plugin.json` with `Edit`.
-- Bump each affected plugin's `version` in `<plugin>/.claude-plugin/plugin.json`
-  **and** in its `.claude-plugin/marketplace.json` entry (same number), then
-  run `claude plugin validate .` and `claude plugin validate ./<plugin>`.
+- Bump the Claude manifest version for each affected plugin. Mirror the
+  version in its Claude market entry and, when listed for Codex, in its Codex
+  manifest and market entry.
+- Run `claude plugin validate .` and `claude plugin validate ./plugins/<plugin>`
+  for each affected plugin. Then run `python3 scripts/validate_marketplaces.py`
+  from the repository root. Stop before committing or releasing if any
+  check fails. Fix the reported mismatch and rerun the checks.
 - Do **not** touch `CHANGELOG.md` here — Step 5.5 owns it (it will use the
   repo version confirmed in this step; it creates the file if absent).
 - Commit the bumps as their own commit:
 
 ```bash
-git add <each edited SKILL.md> <each bumped plugin.json> .claude-plugin/marketplace.json
+git add <each edited SKILL.md> <each bumped manifest and marketplace file>
 git commit -m "chore(release): bump skill versions for <repo-tag>
 
 <one line per bumped skill: name cur -> new>
@@ -218,8 +223,9 @@ Co-Authored-By: Claude <noreply@anthropic.com>"
 Carry the confirmed **repo tag** forward — Step 2 must use it, not re-ask.
 
 > Skip Step 0 entirely only if the user explicitly says "don't bump versions".
-> If no version-bearing skills changed at all, Step 0 reduces to: confirm the
-> repo tag (Step 2) and let Step 5.5 record the CHANGELOG — nothing else.
+> If no plugin or skill artifacts changed, confirm the repo tag in Step 2
+> and record the CHANGELOG in Step 5.5. A change to a Codex-only entry point
+> still affects the shared plugin version.
 
 ### Step 1: Check Current State
 
@@ -421,8 +427,14 @@ Do **not** push yet — the tag creation in Step 6 will be a separate push.
 
 **Step 6a — Local annotated tag (BOTH modes).**
 
+From the repository root, validate and tag the same commit, including
+when Step 0 was skipped. The command reads the committed marketplace and
+plugin files. A failure prevents the tag, push, and GitHub release.
+
 ```bash
-git tag -a <version> -m "Release <version>"
+RELEASE_COMMIT=$(git rev-parse --verify HEAD) &&
+python3 scripts/validate_marketplaces.py --revision "$RELEASE_COMMIT" &&
+git tag -a <version> -m "Release <version>" "$RELEASE_COMMIT"
 ```
 
 **Step 6b — Push + GitHub release (FULL mode only).**
@@ -434,11 +446,13 @@ git tag -a <version> -m "Release <version>"
 > local-only result.
 
 ```bash
-# Push branch + tag together so CHANGELOG commit and tag land atomically
-git push origin HEAD <version>
-
-# Create GitHub release
-gh release create <version> \
+# Push the validated commit and its tag together.
+RELEASE_TAG=$(git rev-parse --verify 'refs/tags/<version>^{tag}') &&
+RELEASE_COMMIT=$(git rev-parse --verify "$RELEASE_TAG^{commit}") &&
+RELEASE_BRANCH=$(git symbolic-ref --short HEAD) &&
+python3 scripts/validate_marketplaces.py --revision "$RELEASE_COMMIT" &&
+git push --atomic origin "$RELEASE_COMMIT:refs/heads/$RELEASE_BRANCH" "$RELEASE_TAG:refs/tags/<version>" &&
+gh release create <version> --verify-tag \
   --title "jack-cheng-skills <version>" \
   --notes "$(cat <<'EOF'
 <generated release notes>
@@ -465,27 +479,19 @@ EOF
 - The local annotated tag created (`<version>`) — **not pushed**
 - Commits created (version bump commit + CHANGELOG commit)
 - Whether CHANGELOG.md was created/updated
-- The exact follow-up command to ship later, e.g.:
-  `git push origin HEAD <version> && gh release create <version> ...`
-  (or "re-run `/marketplace-release <version>` in full mode")
+- The follow-up for later publication: run the gated Step 6b commands with
+  the existing annotated tag after approval. The commands validate the tagged
+  commit and publish that commit to the current branch.
 - Reminder that nothing was pushed and no GitHub release exists yet
 
 ## Options
 
-### Draft Release
-```bash
-gh release create <version> --draft --notes "..."
-```
+Apply these options to the final GitHub CLI command in Step 6b, after its
+validation and push gates:
 
-### Pre-release
-```bash
-gh release create <version> --prerelease --notes "..."
-```
-
-### With Assets
-```bash
-gh release create <version> --notes "..." ./build/*.zip
-```
+- Draft release: add `--draft`.
+- Pre-release: add `--prerelease`.
+- Release with assets: append the approved artifact paths.
 
 ## Examples
 
