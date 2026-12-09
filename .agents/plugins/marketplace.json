@@ -1,0 +1,21 @@
+{
+  "name": "jack-cheng-marketplace",
+  "interface": {
+    "displayName": "Jack Cheng Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "jack-prompting",
+      "version": "0.1.7",
+      "source": {
+        "source": "local",
+        "path": "./plugins/jack-prompting"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
