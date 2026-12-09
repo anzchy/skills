@@ -1,7 +1,7 @@
 ---
 name: mechanism-walkthrough
 argument-hint: "[the system or part to explain, and who the reader is]"
-version: 0.1.0
+version: 0.1.1
 description: Explain how a physical system or product actually works by tracing its flows and the role of one component (a sensor, valve, chip, part) inside it, and deliberately surface the unknown unknowns: the key relations and hidden assumptions a newcomer would not know to ask about. Adapts length, vocabulary and evidence density to the reader (beginner, investor or customer, engineer). Use when the user asks "how does X work", "explain the principle", "what is this component for in the whole workflow", "what am I missing about how this system works", or is preparing a technical explanation for investors, customers or non-experts about a product that sits inside a larger system. Not for code or API explanations, one-line factual questions, summaries of a document the user already has, market sizing or competitor analysis.
 ---
 
@@ -267,11 +267,14 @@ Diagrams: prefer mermaid (`flowchart LR`, `sequenceDiagram`). Put labels in quot
 
 ## Template: a finished instance
 
+Resolve bundled templates and references from the installed skill directory. Write
+deliverables to the user's working directory.
+
 `templates/lpu-gpgpu-prefill-decode.md` and `.html` are a complete, checked output of this method: a whole-machine question (how a GPU and an LPU split prefill and decode), written in Chinese for a beginner and for an investor-type reader. Treat it as the model for **shape**, not for content.
 
 - **Copy the shape:** an opening note that says what the example is and how to read the number-origin markers; a short version with one small diagram; headings that are plain questions; a comparison table of what each part does, fears and holds back; one worked set of numbers with its assumptions stated; "what people most often get wrong"; a judgement section labelled as judgement, ending in the questions to ask a vendor; and an appendix (what is general and what is specific, the arithmetic, the claim ledger saying what was and was not opened, the open items).
 - **Do not copy:** its numbers, its analogy (the encyclopedia), its mode names or its sources. They belong to that system.
-- **HTML:** `templates/build_html.py` turns the Markdown into one self-contained page (sidebar contents, tables, inline SVG, no external dependency): `python3 -I build_html.py <input.md> <output.html>`. The three `fig` functions are specific to the example and are matched to the Markdown's `mermaid` blocks in order; for a new document rewrite them (a flow-box helper and a sequence-diagram helper are there to reuse). The Markdown stays the only source; regenerate the page after every edit.
+- **HTML:** `templates/build_html.py` turns the Markdown into one self-contained page (sidebar contents, tables, inline SVG, no external dependency): `python3 -I "$SKILL_DIR/templates/build_html.py" <input.md> <output.html>` (with `SKILL_DIR` set to this skill directory). The three `fig` functions are specific to the example and are matched to the Markdown's `mermaid` blocks in order; for a new document rewrite them (a flow-box helper and a sequence-diagram helper are there to reuse). The Markdown stays the only source; regenerate the page after every edit.
 - **Check by looking:** render the page in headless Chrome and read the screenshot before delivering. The example's figures were fixed this way (clipped labels, overlapping loop frames).
 
 ## Worked example (short)

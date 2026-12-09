@@ -2,7 +2,7 @@
 name: interview-notes
 description: Incrementally sync raw interview transcripts into one consolidated Q&A memo. Strictly additive — preserves every existing entry byte-for-byte, adds only what is missing, and keeps the transcript's own wording. Reads the memo's existing entries and matches their formatting; Chinese conventions live in references/profile-zh.md. Use when the user asks to 整理 / 补充 / 扩写 / 继续 / 更新 访谈纪要, to sync a final memo with raw transcripts, or to merge an interview transcript into an existing interview memo without rewriting it.
 argument-hint: "[interviewee name — optional, defaults to asking]"
-version: 0.1.0
+version: 0.1.1
 allowed-tools:
   - Read
   - Edit
@@ -21,6 +21,12 @@ The memo is **the user's file, not a plugin artifact**. Every rule below exists 
 one guarantee cheap to verify: nothing that was in the memo before this skill ran is
 gone after it ran.
 
+Use the installed skill directory for its references and the user's working
+directory for the memo and transcripts. When a step calls for confirmation, use the
+client's interactive question tool if available (Claude Code: `AskUserQuestion`).
+Otherwise, make the confirmation question your final response for that turn.
+Continue only after the user's next reply.
+
 ## Style profile
 
 The memo's own conventions govern. `references/profile-zh.md` supplies **defaults for
@@ -32,8 +38,7 @@ is emphasized, the sub-section heading shape, and any hedge phrase already in us
 the memo and `references/profile-zh.md` disagree, **the memo wins**, and the deviation
 goes in the Phase 6 report.
 
-If the memo has fewer than two existing entries, or mixes two marker styles, **stop and
-`AskUserQuestion`**, showing the evidence you read. Do not guess — Phase 5 writes into
+If the memo has fewer than two existing entries, or mixes two marker styles, **stop and ask the user**, showing the evidence you read. Do not guess — Phase 5 writes into
 the user's own file.
 
 ## Preflight (hard-fail by default)
@@ -42,7 +47,7 @@ Run these before Step 0; abort on any failure. Print the findings as one labelle
 **before** any question is asked, so the user sees the evidence the auto-detection is
 based on.
 
-1. **Working directory readable** — `pwd && ls -la` via Bash. If cwd has no files →
+1. **Working directory readable** — `pwd && ls -la` in the shell. If cwd has no files →
    HARD FAIL: "No files found in cwd. Please cd to the project directory containing the
    memo + transcripts."
 2. **Working directory writable** — probe with `mktemp` inside the cwd and remove it via
@@ -90,7 +95,7 @@ Then, in this order:
 
 ### 0.3 Confirm
 
-One `AskUserQuestion`, two options: **use the auto-detected paths** (shown above with
+Ask one question with two options: **use the auto-detected paths** (shown above with
 sizes), or **override with explicit paths**. Nothing more — no pros/cons scaffold.
 
 Collect:
@@ -100,16 +105,18 @@ Collect:
 
 ### 0.4 Scope
 
-`$ARGUMENTS`, in full, is **exactly one interviewee name**. It is not split on spaces and
-carries no flags — English names contain spaces, and a list syntax would be ambiguous with
-them.
+The interviewee input is **one full name**, including spaces. Claude Code supplies
+the command argument (`$ARGUMENTS`). In Codex, use the interviewee named in the user's
+message or supplied alongside the skill mention. File paths and other context in
+the message are separate from the name. An unsubstituted placeholder is not a name.
 
-- `$ARGUMENTS` non-empty → scope every later phase to that person.
-- `$ARGUMENTS` empty → enumerate the memo's existing interviewee sections and offer them
-  as `AskUserQuestion` options. Never batch.
-- The name matches more than one section → `AskUserQuestion` with the matches as options.
+- When the user names one person, scope every later phase to that person.
+- When the name is absent, enumerate the memo's existing interviewee sections and
+  ask the user to choose one. When a name matches multiple sections, ask the user to
+  choose among the matches.
+- When the request names several people, ask the user to pick one before proceeding.
 
-To process a second person, invoke the skill again.
+Process another person in a separate invocation.
 
 ## Workflow
 
@@ -117,11 +124,11 @@ Follow these phases in order. Each phase has a tight deliverable — do not skip
 
 ### Phase 1 — Scope
 
-1. Confirm which interviewee to update (from `$ARGUMENTS` or the Step 0.4 question).
-2. Resolve the transcript by Glob: search `TRANSCRIPT_GLOB` for files whose name contains
+1. Confirm which interviewee to update (from the invocation or the Step 0.4 question).
+2. Resolve the transcript: search `TRANSCRIPT_GLOB` for files whose name contains
    the interviewee's name, an alternate romanization of it, or a role keyword. The
    Chinese-specific keys are in `references/profile-zh.md`.
-3. Locate the target section in the memo by `Grep`-ing for the memo's own interview
+3. Locate the target section in the memo by searching for the memo's own interview
    heading pattern (`references/profile-zh.md` §3 for Chinese memos) — **be liberal**,
    heading conventions vary.
 4. If multiple transcript files match the same interviewee, ask the user which to use.
@@ -158,7 +165,7 @@ context. **Do not write to the memo file yet.**
 
 For each candidate:
 
-1. `Grep` the current memo section for the same theme (**by keyword, not exact string**).
+1. Search the current memo section for the same theme (**by keyword, not exact string**).
    If present with equivalent content → **skip**.
 2. If the memo's answer is **thinner**/incomplete and the transcript has concrete detail
    (numbers, names, timelines) → queue as an addition under the same Q, or as a
@@ -170,7 +177,7 @@ Then write the **candidate ledger** (see § Candidate ledger) before touching th
 
 ### Phase 5 — Apply edits
 
-1. Use `Edit` with **enough surrounding context** (the preceding Q&A block) to uniquely
+1. Use a targeted edit with **enough surrounding context** (the preceding Q&A block) to uniquely
    locate the insertion point. Insert new Q&A where it logically belongs — **not** dumped
    at the end of the section.
 2. Keep wording close to the transcript. Light clean-up of filler, speech repetitions and
@@ -215,7 +222,8 @@ no version control to recover from. The guarantee below does not depend on git.
    diff "$SNAP" "$MEMO_PATH"
    ```
 
-   The output must contain **only `>` lines**. Any `<` line or `c` hunk means something
+   The diff may contain addition hunk headers and **only `>` content lines**. Any
+   `<` line or `c` hunk means something
    was deleted or altered. **Any edit that modifies an existing line is destructive** by
    this definition, even one that only appends to the end of it — every addition must be a
    whole new line.

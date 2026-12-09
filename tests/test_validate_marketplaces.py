@@ -24,7 +24,10 @@ class MarketplaceValidation(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.fixture = Path(temporary.name)
-        shutil.copytree(ROOT / "plugins/jack-prompting", self.fixture / "plugins/jack-prompting")
+        catalog = json.loads((ROOT / CODEX_MARKETPLACE).read_text(encoding="utf-8"))
+        for entry in catalog["plugins"]:
+            location = entry["source"]["path"]
+            shutil.copytree(ROOT / location, self.fixture / location)
         for relative in (CLAUDE_MARKETPLACE, CODEX_MARKETPLACE):
             destination = self.fixture / relative
             destination.parent.mkdir(parents=True)
@@ -50,7 +53,7 @@ class MarketplaceValidation(unittest.TestCase):
     def test_current_pilot_ignores_claude_only_plugins(self):
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("passed for: jack-prompting", result.stdout)
+        self.assertIn("passed for: jack-prompting, jack-work", result.stdout)
 
     def test_rejects_wrong_plugin_id(self):
         self.edit_json(CODEX_MANIFEST, lambda doc: doc.update(name="different"))
