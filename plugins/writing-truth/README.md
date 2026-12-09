@@ -2,7 +2,7 @@
 
 阅读与写作技能集，全部提炼自李笑来《写作的真相》(The Truth About Writing)。三个 skill 分别对应第一、四、五课，覆盖"钻进作者脑子 → 看逻辑骨架 → 拆修辞层"三个层次。
 
-**Status:** v0.1.0 — Claude Code plugin（在 `jack-cheng-marketplace` 下）。
+Claude Code 与 macOS 上的 Codex CLI 共用这三个 skill。
 
 ## Skills
 
@@ -24,16 +24,27 @@ rhetoric-lens         → 修辞层：具象 / 排比 / 类比 / 隐喻
 
 ## Install
 
-本插件随 `jack-cheng-marketplace` 一起分发：
+Claude Code CLI
 
+```text
+/plugin marketplace add anzchy/skills
+/plugin install writing-truth@jack-cheng-marketplace
 ```
-/plugin marketplace add <repo 路径或 anzchy/jack-cheng-skills>
-/plugin install writing-truth
+
+Codex CLI
+
+```bash
+codex plugin marketplace add anzchy/skills
+codex plugin add writing-truth@jack-cheng-marketplace
 ```
+
+开启新会话后，输入 `$writing-truth:dissect-author-mind`、
+`$writing-truth:logic-template-lens` 或 `$writing-truth:rhetoric-lens`，
+再附上文本或文件路径。已在 macOS 27.0.1、Codex CLI 0.174.0 上逐项实测。
 
 ## 依赖说明
 
-`dissect-author-mind` 的首选渲染路径会调用 `jack-html-preview` 插件（命名空间 `/jack-html-preview:jack-html-preview`）。若未安装该插件，会自动回退到"直接生成自包含 HTML"，功能不受影响。
+`dissect-author-mind` 在 Codex 直接生成自包含 HTML。Claude Code 可继续使用已安装的预览技能，缺少该技能时直接生成自包含 HTML。
 
 ## License
 
