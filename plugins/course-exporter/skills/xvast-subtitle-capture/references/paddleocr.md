@@ -1,5 +1,7 @@
 # 本地 PaddleOCR 字幕候选
 
+下文 `SKILL_DIR` 指已安装的 Xvast skill 目录，命令从用户项目目录执行。
+
 PaddleOCR 是本 Skill 的默认本地字幕候选生成器。它使用 PP-OCRv5 中文检测/识别模型和 ONNX Runtime CPU；模型下载后可断网推理，输入帧不上传到云端。全片批量默认使用 `mobile`，仅对低置信度或疑难帧使用 `server` 复核。
 
 ## 环境准备
@@ -7,7 +9,7 @@ PaddleOCR 是本 Skill 的默认本地字幕候选生成器。它使用 PP-OCRv5
 默认在调用项目的当前目录使用 `.venv/`，不向系统 Python 安装：
 
 ```bash
-.claude/skills/xvast-subtitle-capture/scripts/setup_paddleocr.sh
+"$SKILL_DIR/scripts/setup_paddleocr.sh"
 ```
 
 安装脚本会：
@@ -41,7 +43,7 @@ PaddleOCR 是本 Skill 的默认本地字幕候选生成器。它使用 PP-OCRv5
 先从每批 `frames.json` 生成按媒体时间排序的输入清单。默认只纳入 `status: valid` 的批次：
 
 ```bash
-python .claude/skills/xvast-subtitle-capture/scripts/build_paddleocr_frame_index.py \
+python "$SKILL_DIR/scripts/build_paddleocr_frame_index.py" \
   --batch-root 课程目录/.raw \
   --output-list 课程目录/.raw/paddleocr/frames.txt \
   --output-index 课程目录/.raw/paddleocr/frame-index.jsonl
@@ -58,7 +60,7 @@ python .claude/skills/xvast-subtitle-capture/scripts/build_paddleocr_frame_index
 默认 `.venv`：
 
 ```bash
-.claude/skills/xvast-subtitle-capture/scripts/paddleocr-subtitles \
+"$SKILL_DIR/scripts/paddleocr-subtitles" \
   课程目录/.raw/paddleocr/frames.txt \
   -o 课程目录/.raw/paddleocr/smoke.jsonl \
   --max-images 3 --keep-crops
@@ -95,7 +97,7 @@ python .claude/skills/xvast-subtitle-capture/scripts/build_paddleocr_frame_index
 先自动筛出 `subtitle_scores` 最低值小于 `0.70` 或执行失败的帧：
 
 ```bash
-python .claude/skills/xvast-subtitle-capture/scripts/select_paddleocr_review.py \
+python "$SKILL_DIR/scripts/select_paddleocr_review.py" \
   --ocr-results 课程目录/.raw/paddleocr/mobile-part-*.jsonl \
   --output-list 课程目录/.raw/paddleocr/server-review.txt
 ```
@@ -114,7 +116,7 @@ server 结果只有在候选非空且平均置信度达到合并阈值时自动�
 ### 5. 合并候选时间线
 
 ```bash
-python .claude/skills/xvast-subtitle-capture/scripts/merge_paddleocr_timeline.py \
+python "$SKILL_DIR/scripts/merge_paddleocr_timeline.py" \
   --frame-index 课程目录/.raw/paddleocr/frame-index.jsonl \
   --ocr-results 课程目录/.raw/paddleocr/mobile-part-*.jsonl \
   --server-review 课程目录/.raw/paddleocr/server-review.jsonl \
