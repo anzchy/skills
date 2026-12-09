@@ -12,6 +12,12 @@ configuration with no preinstalled copy of `iyow`.
 
 ## Install and invoke
 
+Before the pilot, Codex CLI 0.174.0 read the Claude marketplace on the
+repository's default branch. It listed all four Claude entries and could
+install `jack-prompting` 0.1.6 through that compatibility path. The pilot
+provides a dedicated Codex catalog with only the verified plugin and an
+explicit-invocation policy for `iyow`.
+
 | Check | Observed result |
 | --- | --- |
 | Codex install from the local checkout | The market listed exactly `jack-prompting@jack-cheng-marketplace`. Installation reported version 0.1.7. |
@@ -24,9 +30,9 @@ The Claude Code runtime probe used the installed plugin and the actual
 `claude -p` CLI with a loopback Anthropic-compatible test endpoint. The
 recorded request included the namespaced command, the one-sentence `iyow`
 workflow instruction, and the supplied prompt. The CLI completed the turn with the
-endpoint's canned response. The configured upstream model returned HTTP 429
-during the initial live attempt, so that attempt did not produce a model
-response.
+endpoint's canned response. The configured upstream returned HTTP 429 on the
+initial live attempt, a retry after the reported cooldown, and an alternate
+model on the same route. Real upstream delivery remains pending.
 
 ## Update in place
 
