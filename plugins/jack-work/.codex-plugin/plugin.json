@@ -1,0 +1,34 @@
+{
+  "name": "jack-work",
+  "version": "0.1.10",
+  "description": "Knowledge-work skills for research, investment and consulting output: interview-notes syncs raw interview transcripts into a consolidated Q&A memo additively; jc-basic-report builds a VC basic-information report as one self-contained HTML (Kami design, sidebar TOC, annotations, browser tests); expense-reimbursement turns receipts into filled reimbursement forms with rule checks; word-formatting audits and fixes the Chinese typesetting of a .docx (2-character indent, table and caption rules), report-first and on a copy; mechanism-walkthrough explains how a system or component works for a given reader (beginner, investor, engineer) and surfaces what a newcomer would not know to ask, with a finished Markdown + HTML example as its template.",
+  "author": {
+    "name": "anzchy",
+    "url": "https://github.com/anzchy"
+  },
+  "homepage": "https://github.com/anzchy/skills",
+  "repository": "https://github.com/anzchy/skills",
+  "license": "MIT",
+  "keywords": [
+    "interview",
+    "transcript",
+    "memo",
+    "notes",
+    "访谈纪要",
+    "会议纪要",
+    "due-diligence",
+    "report",
+    "html",
+    "尽调报告",
+    "reimbursement",
+    "expense",
+    "报销",
+    "word",
+    "docx",
+    "排版",
+    "mechanism",
+    "explainer",
+    "原理讲解"
+  ],
+  "skills": "./skills/"
+}

@@ -13,13 +13,16 @@ description: >-
 帮示例投资管理有限公司完成三类报销的票据整理与表单填写，并按公司规则
 （《报销检查清单》）做校验。**所有金额/标准均有出处，禁止编造。**
 
+脚本、模板、规则和清单均相对安装后的 skill 目录。用脚本的绝对路径运行，
+把用户提供的材料目录作为输入。填写文件仍直接写入材料目录。
+
 ## 0. 总流程（先预检 → 先自动后补全 → 写出 → 验收）
 
 ```
 用户给出报销材料目录
    │
    ▼  ① 附件预检（preflight.py）—— 不足则停，列出缺什么
-   ▼  ② 抽取：行程报销单走脚本；机票/酒店/餐饮发票由你(Claude)读；两路金额交叉核对
+   ▼  ② 抽取：行程报销单走脚本；机票/酒店/餐饮发票由助手读取；两路金额交叉核对
    ▼  ③ 计算：合计 / 大写(rmb_capitalize) / 餐补(meal_subsidy) / 税抵扣(tax_deduction)
    ▼  ④ 补全：生成「待补全清单」，向用户索取 B 类（事由/预算/报告要点/审批金额）
    ▼  ⑤ 写出：fill_forms.py 填官方空白模板（保留公式/打印区），用 resolve_out_path() 直接输出到材料所在目录，不建「输出/」子文件夹
@@ -29,9 +32,10 @@ description: >-
 ## 1. 附件预检（必须先做，闸门）
 
 不同报销类型所需附件不同。**处理前先运行预检，缺关键附件就停下来要材料，不要硬填。**
+将 `SKILL_DIR` 设为本 skill 的安装目录。
 
 ```bash
-python3 scripts/preflight.py <transport|travel|entertainment|auto> <材料目录>
+python3 "$SKILL_DIR/scripts/preflight.py" <transport|travel|entertainment|auto> <材料目录>
 # 退出码 0=齐全可处理；2=缺关键附件（按提示补齐再来）
 ```
 
@@ -54,7 +58,7 @@ python3 scripts/preflight.py <transport|travel|entertainment|auto> <材料目录
 3. **事由草稿（默认自动生成，仍需用户 review）**：对每笔行程的日期，用
    `extract_weekly_plan.py` 从 `~/Desktop/周计划-持续记录.xlsx`（只读，脚本
    会先拷贝到临时目录再读，绝不编辑原文件）的「周计划」sheet 取当天上午/下午/晚上
-   原文，你(Claude)据此比对行程的起止地点/时间，为每笔行程推断一条事由草稿，写入
+   原文，据此比对行程的起止地点/时间，为每笔行程推断一条事由草稿，写入
    「待补全清单.csv」；无法唯一确定的标「待确认」。**这仍是 B 类字段的草稿，不是
    最终值**——生成后必须交给用户 review/改正，不能直接采信写入正式报销单。
    与用户确认：核对/修正草稿**事由**、**行程地点的规范写法**（清理「张江|」
@@ -153,7 +157,7 @@ python3 scripts/preflight.py <transport|travel|entertainment|auto> <材料目录
 | 附件10 业务招待费开支标准 | 无模板（标准表，见 `references/rules-entertainment.md`） | — |
 | 附件11 费用支出报销需准备的单据 | 无模板（清单，见 `checklists/发给财务前检查清单.md`） | — |
 | 附件12 市内交通费清单 | `04市内交通费清单模板.xlsx`（官方版，10 列） | ⚠️ 未使用——`fill_transport_list()` 按既定约定改用非官方的`市内交通费报销清单模板.xlsx`（7 列，见 `fill_forms.py:31` 注释），04 仅作官方版本参考 |
-| 附件13 出差报告 | `07.2出差报告模板.docx` | 由你(Claude)按用户提供的正文手写，`insert_payment_screenshot.py` 不适用于此文件 |
+| 附件13 出差报告 | `07.2出差报告模板.docx` | 由助手按用户提供的正文手写，`insert_payment_screenshot.py` 不适用于此文件 |
 
 `08.1`/`06`/`02`/`09` 四个模板为本次新建（原 skill 缺失），字段/签字栏逐格对
 照 SOP 附件1-1/4/5/8 建成，尚无对应 `fill_*()` 函数与 preflight 类别——遇到

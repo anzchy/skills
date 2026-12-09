@@ -11,7 +11,16 @@ import sys
 from tempfile import TemporaryDirectory
 
 
-EXPECTED_SKILLS = {"jack-prompting": {"iyow"}}
+EXPECTED_SKILLS = {
+    "jack-prompting": {"iyow"},
+    "jack-work": {
+        "expense-reimbursement",
+        "interview-notes",
+        "jc-basic-report",
+        "mechanism-walkthrough",
+        "word-formatting",
+    },
+}
 CLAUDE_MARKETPLACE = ".claude-plugin/marketplace.json"
 CODEX_MARKETPLACE = ".agents/plugins/marketplace.json"
 PATCH_VERSION = re.compile(r"\d+\.\d+\.\d+\Z")
