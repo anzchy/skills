@@ -24,7 +24,8 @@ gone after it ran.
 Use the installed skill directory for its references and the user's working
 directory for the memo and transcripts. When a step calls for confirmation, use the
 client's interactive question tool if available (Claude Code: `AskUserQuestion`).
-Otherwise, ask in the conversation and wait for a user reply before continuing.
+Otherwise, make the confirmation question your final response for that turn.
+Continue only after the user's next reply.
 
 ## Style profile
 
