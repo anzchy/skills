@@ -23,6 +23,7 @@ explicit-invocation policy for `iyow`.
 | Codex install from the local checkout | The market listed exactly `jack-prompting@jack-cheng-marketplace`. Installation reported version 0.1.7. |
 | Codex install from a Git market | A separate configuration installed version 0.1.7 from a bare Git repository served on loopback. The CLI identified the source as Git. |
 | Codex explicit invocation | A fresh CLI session expanded `jack-prompting:iyow` from the installed 0.1.7 plugin cache. With a synthetic receipt-sorting prompt, it restated the goal and the month-end reconciliation problem. |
+| Codex skill picker | A clean install from the GitHub PR branch listed `iyow (jack-prompting)` in the `$` picker. Selecting it inserted `$jack-prompting:iyow`, expanded the installed 0.1.7 skill, and returned a restatement in the interactive CLI. |
 | Codex ordinary request | A separate fresh session gave two practical sorting and reconciliation steps. Its session record contained no `iyow` expansion. |
 | Claude Code install and slash command | A clean CLI configuration installed version 0.1.7 through the Git market. The CLI registered `/jack-prompting:iyow`. The runtime probe below verifies command expansion. |
 
