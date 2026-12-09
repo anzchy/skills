@@ -45,12 +45,13 @@ After install, start a new Claude Code session and enter
 
 ### Codex CLI on macOS
 
-The Codex marketplace offers `jack-prompting` and `jack-work`. Verified with Codex CLI 0.174.0 on macOS 27.0.1.
+The Codex marketplace offers `jack-prompting`, `jack-work`, and `writing-truth`. Verified with Codex CLI 0.174.0 on macOS 27.0.1.
 
 ```bash
 codex plugin marketplace add anzchy/skills
 codex plugin add jack-prompting@jack-cheng-marketplace
 codex plugin add jack-work@jack-cheng-marketplace
+codex plugin add writing-truth@jack-cheng-marketplace
 ```
 
 Start a new Codex session in any working directory. Type `$jack-prompting:iyow` followed by your request, or select `iyow` from the `$` picker. The skill runs on explicit invocation. See the [pilot verification notes](docs/verification/jack-prompting-codex.md) and the [jack-work invocation guide](plugins/jack-work/README.md).
@@ -124,12 +125,13 @@ MIT
 
 #### macOS 上的 Codex CLI
 
-Codex 市场提供 `jack-prompting` 和 `jack-work`。已在 macOS 27.0.1 上用 Codex CLI 0.174.0 验证。
+Codex 市场提供 `jack-prompting`、`jack-work` 和 `writing-truth`。已在 macOS 27.0.1 上用 Codex CLI 0.174.0 验证。
 
 ```bash
 codex plugin marketplace add anzchy/skills
 codex plugin add jack-prompting@jack-cheng-marketplace
 codex plugin add jack-work@jack-cheng-marketplace
+codex plugin add writing-truth@jack-cheng-marketplace
 ```
 
 在任意工作目录开启新的 Codex 会话，输入 `$jack-prompting:iyow` 加上你的请求，或从 `$` 选择器选中 `iyow`。该技能只在用户明确调用时运行。参见 [试点验证记录](docs/verification/jack-prompting-codex.md)和 [jack-work 调用说明](plugins/jack-work/README.md)。
