@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add `jack-work` 0.1.10 to the Codex CLI marketplace with shared skills, portable script paths, and interview confirmation on both clients.
 - Add the Codex CLI marketplace entry for `jack-prompting` 0.1.7, with shared `iyow` behavior, explicit invocation, and macOS installation instructions. (#42)
 - Verify in-place marketplace updates from one Git source across two test versions. (#43)
 - Validate dual-marketplace plugin IDs, source paths, versions, and skill lists before release. (#44)
