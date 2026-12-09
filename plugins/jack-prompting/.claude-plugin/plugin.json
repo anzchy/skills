@@ -1,6 +1,6 @@
 {
   "name": "jack-prompting",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Prompt-side helpers used before any code: iyow restates the user's goal and the problem behind it in your own words, so misunderstandings surface before work starts.",
   "author": {
     "name": "anzchy",

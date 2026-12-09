@@ -9,6 +9,8 @@ This applies to every version-bearing artifact, without exception:
 - each skill's `version:` frontmatter in `plugins/<plugin>/skills/<name>/SKILL.md`
 - each plugin's `version` in `plugins/<plugin>/.claude-plugin/plugin.json`
 - each plugin's entry `version` in `.claude-plugin/marketplace.json`
+- for Codex-listed plugins, the Codex manifest and market entry `version` fields,
+  mirroring the Claude plugin manifest's version
 - the marketplace-level `version` in `.claude-plugin/marketplace.json`, and the
   matching git tag / `CHANGELOG.md` heading
 
