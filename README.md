@@ -1,6 +1,6 @@
 # jack-cheng-skills
 
-A Claude Code **plugin marketplace** by [@anzchy](https://github.com/anzchy) — productivity skills for AI-assisted coding, plus reading & writing skills distilled from Li Xiaolai's 《写作的真相》.
+A **plugin marketplace** for Claude Code and Codex by [@anzchy](https://github.com/anzchy) — productivity skills for AI-assisted coding, plus reading & writing skills distilled from Li Xiaolai's 《写作的真相》.
 
 <p align="center">
   <a href="https://github.com/anzchy/skills/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/anzchy/skills?style=for-the-badge&logo=github" /></a>
@@ -24,6 +24,11 @@ Plugins are small on purpose — install only the ones you want. Skills are name
 
 ## Install
 
+### Claude Code CLI
+
+Marketplace install and slash-command compatibility were checked with Claude
+Code CLI 2.1.333 on macOS 27.0.1.
+
 ```bash
 # add this repo as a marketplace, then install the plugin(s) you want
 /plugin marketplace add anzchy/skills
@@ -34,15 +39,29 @@ Plugins are small on purpose — install only the ones you want. Skills are name
 
 Or, without the plugin system: `npx skills@latest add anzchy/skills` installs every skill as plain skills.
 
-After install, restart your Claude Code session so the new skills are picked up.
+After install, start a new Claude Code session and enter
+`/jack-prompting:iyow <request>` to invoke the skill. See the
+[CLI verification notes](docs/verification/jack-prompting-codex.md).
+
+### Codex CLI on macOS
+
+The Codex marketplace offers `jack-prompting`. Verified with Codex CLI 0.174.0 on macOS 27.0.1.
+
+```bash
+codex plugin marketplace add anzchy/skills
+codex plugin add jack-prompting@jack-cheng-marketplace
+```
+
+Start a new Codex session in any working directory. Type `$jack-prompting:iyow` followed by your request, or select `iyow` from the `$` picker. The skill runs on explicit invocation. See the [CLI verification notes](docs/verification/jack-prompting-codex.md).
 
 ## Repository structure
 
 ```
+.agents/plugins/marketplace.json  # Codex catalog
 .claude-plugin/
   marketplace.json       # marketplace manifest; metadata.pluginRoot = ./plugins
 plugins/
-  jack-prompting/        # .claude-plugin/plugin.json + skills/iyow
+  jack-prompting/        # both plugin manifests + shared skills/iyow
   songy-course-exporter/ # skills/songy-course-exporter (defaultEnabled: false)
   writing-truth/         # skills/{dissect-author-mind,logic-template-lens,rhetoric-lens} + knowledge/
   jack-work/             # skills/interview-notes, jc-basic-report, expense-reimbursement, word-formatting, mechanism-walkthrough
@@ -70,7 +89,7 @@ MIT
 
 ## 中文
 
-[@anzchy](https://github.com/anzchy) 的 Claude Code **插件市场**：AI 辅助编程的生产力技能，外加一组提炼自李笑来《写作的真相》的阅读/写作技能。
+[@anzchy](https://github.com/anzchy) 的 Claude Code 和 Codex **插件市场**：AI 辅助编程的生产力技能，外加一组提炼自李笑来《写作的真相》的阅读/写作技能。
 
 ### 插件列表
 
@@ -85,6 +104,10 @@ MIT
 
 ### 安装
 
+#### Claude Code CLI
+
+已在 macOS 27.0.1 上用 Claude Code CLI 2.1.333 检查市场安装和斜杠命令兼容性。
+
 ```bash
 /plugin marketplace add anzchy/skills
 /plugin install jack-prompting@jack-cheng-marketplace
@@ -94,4 +117,17 @@ MIT
 
 不用插件系统也可以：`npx skills@latest add anzchy/skills` 会把所有 skill 作为普通 skill 安装。
 
-安装后重启 Claude Code 会话，新技能即可生效。
+安装后开启新的 Claude Code 会话，输入 `/jack-prompting:iyow <请求>` 调用技能。
+参见 [CLI 验证记录](docs/verification/jack-prompting-codex.md)。
+
+
+#### macOS 上的 Codex CLI
+
+Codex 市场提供 `jack-prompting`。已在 macOS 27.0.1 上用 Codex CLI 0.174.0 验证。
+
+```bash
+codex plugin marketplace add anzchy/skills
+codex plugin add jack-prompting@jack-cheng-marketplace
+```
+
+在任意工作目录开启新的 Codex 会话，输入 `$jack-prompting:iyow` 加上你的请求，或从 `$` 选择器选中 `iyow`。该技能只在用户明确调用时运行。参见 [CLI 验证记录](docs/verification/jack-prompting-codex.md)。
