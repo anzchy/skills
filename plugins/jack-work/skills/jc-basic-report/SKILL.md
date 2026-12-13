@@ -1,7 +1,7 @@
 ---
 name: jc-basic-report
-description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.4 (投资要点、概念、公司概况与 BP 核验、产品形态与技术指标、产业链突破状态、赛道定位与市场竞品含国内外候选池与国产替代空间、团队、经营、估值、风险、附录含经验证的直观认知资源). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
-version: 0.1.6
+description: 'Build a VC 项目基本信息报告 (basic-information due-diligence report) as one self-contained HTML file from a company BP, optionally exported to an editable docx, following the 大纲 V 0.0.5 (投资要点、概念、公司概况与 BP 核验、技术瓶颈与指标推导、投资人播客与反证、产业链突破状态、赛道定位与市场竞品含国内外候选池与国产替代空间、团队、经营、估值、风险、附录含经验证的直观认知资源). Kami design with white/black/beige themes, A4 sheet pagination with page header and page numbers, per-report settings, data charts from JSON specs, left sidebar TOC with page numbers, highlight/underline/note annotations, and a browser test suite. Use when asked to 写/做 项目基本信息报告、尽调报告、BP 分析报告, or to rebuild/verify such a report HTML, or to 转成 Word/docx.'
+version: 0.1.7
 ---
 
 # jc-basic-report
@@ -14,7 +14,7 @@ version: 0.1.6
 
 | 路径 | 作用 |
 |---|---|
-| `references/outline.md` | 报告大纲与验收标准（V 0.0.4）。动笔前先读 |
+| `references/outline.md` | 报告大纲与验收标准（V 0.0.5）。动笔前先读 |
 | `references/design.md` | 版式规则与组件用法（从 Kami 精简），以及 Theme、Sheet 分页、Page chrome、目录页码、打印的规则 |
 | `references/charts.md` | 图表 JSON 规格与各 Theme 的图表色板 |
 | `references/docx.md` | 导出 docx：依赖、字体、样式与 CSS 的对应、页眉页码、排错 |
@@ -39,6 +39,8 @@ version: 0.1.6
 - `pdftotext -layout BP.pdf bp.txt` 取文字。
 - 图表页用 `pdftoppm -r 130 -f N -l N -png` 渲染后看图读数；横版幻灯片需要 `sips -r 90` 旋转。从图上读出的数要标注“读图约值”。
 
+读完先选出最影响投资决定的 BP 主张，注明产品、版本、场景、日期和能推翻它的观察。把这些问题交给下列研究任务，避免照着 BP 的参数表找佐证。
+
 ### 2. 查公开资料（并行子代理）
 
 BP 只是一方说法，至少派四个子代理并行查证，要求每个事实附 URL 和日期，查不到写“未找到”：
@@ -59,7 +61,14 @@ BP 只是一方说法，至少派四个子代理并行查证，要求每个事�
   - 产品形态：交付物与型号、可确认的内部组成、在系统或产线中的位置、与相邻设备怎么配合、典型场景。每个关系附来源页码；区分“目标型号已披露”与“行业典型”。
   - 资源检索：按附录 C 三类（视频与博主、学者与代表作、招股书/专利/手册的工艺图）**实际检索**，产出候选清单，不得凭模型记忆写任何标题、账号、学者或论文。找不到就如实写缺口。流程见下文「资源验证」。
 
+- **瓶颈与投资分歧**（可并入上述任务）。按 [研究与播客核验](references/diligence.md) 从客户任务推导 3–5 个胜负因素，用中英文检索国内外投资合伙人单集。把投资人观点写成可反驳的假设，回到产品、客户与同工况数据检验。记录未搜到的方向，禁止编造分歧。
+- **汇总时**按 2.3 逐条查反证，4.3 留下去重与排除依据，4.6 单独判断早期团队的可验证进展，保留 4.4 排名口径。将最能改变结论的一问放在投资要点，索证细节进附录 A。
+
 子代理的结论是输入，不是事实。关键数字回查，矛盾之处写进报告。
+
+#### 播客来源（附录 B）
+
+引用单集时按 [字段和示例](references/diligence.md#单集如何入表) 在源文件旁写 `podcasts.json`，用正文引用标记与附录 B 插入标记生成编号和链接。构建时 `scripts/podcasts.py` 离线检查人工核对结果，含预览。无引用则不加标记，保留检索缺口。见 [人形机器人片段](tests/fixtures/sample-humanoid/report.src.html) 和 [对应单集](tests/fixtures/sample-humanoid/podcasts.json)。
 
 #### 赛道定位（3.7 与第四章）
 

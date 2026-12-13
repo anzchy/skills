@@ -21,6 +21,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 from chart import palette_css, palette_declarations, render_chart  # noqa: E402  (kami chart generator, MIT)
 from settings import SettingsError, load_settings, settings_block  # noqa: E402
 from verify_resources import check_evidence, has_resources_appendix  # noqa: E402  (offline only; no network in build)
+from podcasts import render_podcasts
 from track_check import check_track  # noqa: E402  (offline structure check of the track-positioning tables)
 
 CHART_MARKER = re.compile(r"<!--CHART:([\w-]+)-->")
@@ -129,6 +130,11 @@ def evidence_errors(base: Path, html: str) -> list[str]:
 
 def build(src: Path, out: Path, draft: bool = False) -> int:
     html = src.read_text(encoding="utf-8")
+    try:
+        html = render_podcasts(src.parent, html)
+    except (OSError, ValueError) as e:
+        print(f"ERROR: 播客来源检查失败 {e}", file=sys.stderr)
+        return 1
     unfilled = sorted(set(PLACEHOLDER.findall(html)))
     if unfilled and not draft:
         print(f"ERROR: {len(unfilled)} 个占位符未填写（用 --draft 可强制生成预览）：", file=sys.stderr)

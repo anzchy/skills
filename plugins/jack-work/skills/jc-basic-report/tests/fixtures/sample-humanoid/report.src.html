@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="report-id" content="example-humanoid"><title>人形机器人 · 尽调片段</title>
+<!--JC:CSS--></head><body>
+<aside id="side" class="side" aria-label="阅读工具">
+  <div class="side-head">
+    <span class="side-title">人形机器人 · 研究示例</span>
+    <button id="side-toggle" class="side-btn" type="button" aria-controls="side" aria-expanded="true" title="收起侧栏">«</button>
+  </div>
+  <div class="side-tabs" role="tablist">
+    <button class="side-tab" type="button" role="tab" data-tab="toc" aria-selected="true">目录</button>
+    <button class="side-tab" type="button" role="tab" data-tab="ann" aria-selected="false">批注<span id="ann-count"></span></button>
+  </div>
+  <div class="side-pane" id="pane-toc" role="tabpanel"><nav class="js-toc" aria-label="报告目录"></nav></div>
+  <div class="side-pane" id="pane-ann" role="tabpanel" hidden>
+    <p class="ann-hint">选中正文即可高亮、划线或添加备注。批注只保存在本机浏览器里，换电脑或分享前请先导出。</p>
+    <div class="ann-tools">
+      <button id="ann-export" type="button">导出 JSON</button>
+      <button id="ann-import" type="button">导入</button>
+      <button id="ann-clear" type="button">清空</button>
+      <input type="file" id="ann-file" accept="application/json,.json" hidden>
+    </div>
+    <div id="ann-list"></div>
+  </div>
+</aside>
+
+<main id="report">
+<h2 id="s0">人形机器人能独立分拣易碎品吗？</h2>
+<p>教学片段。甲、乙、丙及〔S1〕至〔S3〕均为虚构，仅播客与节目资料真实。优先复测甲，跟踪海外丙，暂不采信乙的无人交付主张。三家均不足以做商业排名。</p>
+<h3>从任务推导指标</h3>
+<p>夹得太松会滑落，太紧会损坏。先看陌生物品无损自主成功率，再看每百次人工接管次数，最后看每排产小时自主合格件数。最后一项计入停机，避免只展示最快一轮。即使力传感器能外购，也要分别核验标定、控制策略和现场维护由谁完成。</p>
+<h3>候选池和比较边界</h3>
+<p>模拟检索“人形整机 × 易碎分拣 × 力控”和 humanoid × fragile picking × vision。按法人和型号合并甲的两个品牌，国内甲 A1、乙 B1 和海外丙 C1 有整机资料，单卖夹爪者仅作供应商。未披露型号的团队留在观察名单。盲区是客户自研设备及未公开试点。</p>
+<table class="compact"><thead><tr><th>整机</th><th>自主无损完成</th><th>接管</th><th>有效产出</th></tr></thead>
+<tbody>
+<tr><td>甲 A1〔S1〕</td><td>86/100</td><td>6 次/百次</td><td>43 件/小时</td></tr>
+<tr><td>丙 C1〔S2〕</td><td>78/100</td><td>10 次/百次</td><td>39 件/小时</td></tr>
+<tr><td>乙 B1〔S3〕</td><td>精选 10 段成功视频，分母未知</td><td>未披露</td><td>不可比</td></tr>
+</tbody></table>
+<p>甲、丙各排产两小时，按同一随机顺序处理同一批未参加训练的物品，各 100 次，限时 60 秒，超时、重试、损坏或接管均计失败。甲领先 8 个百分点，但单轮整机差距不能归因于力控。行业基准待核。</p>
+<h3>逐条判断</h3>
+<p>甲称已解决泛化。暂无收入，独立实验室留有版本记录和逐次日志〔S1〕，仅部分核验。若测试物曾用于调参，撤回泛化判断。若换场地后客户能复现，再上调工程评价。</p>
+<p>乙称已无人交付。视频仅支持曾完成动作〔S3〕，可能存在预设轨迹，亦可能仅为剪辑节省时长。自主性与交付均无法核验。连续录像和同步接管日志能改变前者，客户验收能改变后者，回款和复购仍需另证。</p>
+<h3>两种解释如何区分</h3>
+<p><!--PODCAST:S4--></p>
+<p><!--PODCAST:S5--></p>
+<p>两期关注点不同，未发现双方直接争论。我们的假设是甲的优势来自力反馈，竞争解释是训练样本更丰富。用同一台设备在等预算下交叉改变力反馈开关和样本多样性，分别重训并盲测多批次，记录损坏率、接管和合格件成本。若丰富样本后视觉方案也能稳定追平，调低力反馈独有壁垒的判断。</p>
+<h3>只能问创始人一次</h3>
+<p>能否现场抽取上周一个完整班次，按时间戳把每次失败、接管、停机与客户验收记录逐条对齐？另请研究员核对〔S5〕的确切发布日期与原音频。请外部专家复核测试集隔离及传感器标定。</p>
+<h2 id="sb">附录 B 数据来源</h2>
+<ol class="sources">
+<li id="S1">〔S1〕模拟甲实验室逐次记录及版本对照</li>
+<li id="S2">〔S2〕模拟丙同场测试记录</li>
+<li id="S3">〔S3〕模拟乙 BP 与剪辑视频</li>
+<!--PODCAST-SOURCES-->
+</ol></main>
+<!--JC:SCRIPTS--></body></html>
