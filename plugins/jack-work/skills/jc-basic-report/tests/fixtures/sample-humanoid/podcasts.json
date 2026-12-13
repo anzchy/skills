@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S4",
+    "show": "Training Data · Sequoia Capital",
+    "title": "Inside the Robot Data Factory: How Mecka Sensorizes Humans to Train Robots",
+    "url": "https://sequoiacap.com/podcast/inside-the-robot-data-factory-how-mecka-sensorizes-humans-to-train-robots",
+    "published": "2026-10-20",
+    "checked": "2026-12-13",
+    "interest": "红杉自办节目；双方持仓关系待核",
+    "medium": "完整文字稿",
+    "locator": "开场检索 fundamentally data-constrained；检索 How important is it to get force data",
+    "note": "主持人 Sonya Huang 判断，机器人学习受制于可用数据。她以抓蛋为例追问，视频能否充分记录施力大小？Josh Gao 提到腕部相机能提供接触时刻等间接线索。",
+    "access": "可访问",
+    "identity": "匹配",
+    "relevance": "匹配",
+    "speakers": [
+      {
+        "name": "Sonya Huang",
+        "role": "主持；发言当时职务待核"
+      },
+      {
+        "name": "Josh Gao",
+        "role": "嘉宾；Mecka 创始人兼 CEO"
+      }
+    ]
+  },
+  {
+    "id": "S5",
+    "show": "峰向标 · 小宇宙",
+    "title": "E31_祥峰投资夏志进：具身赛道创业的场景、数据与团队价值",
+    "url": "https://www.xiaoyuzhoufm.com/episode/6aec1d68e93f6662833c3302",
+    "speaker": "夏志进",
+    "role": "祥峰投资管理合伙人",
+    "published": "待核",
+    "checked": "2026-12-13",
+    "interest": "祥峰投资自办节目，嘉宾为该机构管理合伙人，涉及项目持仓待核",
+    "medium": "节目摘要",
+    "locator": "节目方时间轴 12:24、15:39、17:40",
+    "note": "《峰向标》对夏志进访谈的简介强调数据质量、获得成本与供给速度，并提及用仿真补充罕见场景。",
+    "access": "可访问",
+    "identity": "匹配",
+    "relevance": "匹配"
+  }
+]
