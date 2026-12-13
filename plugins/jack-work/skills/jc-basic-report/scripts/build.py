@@ -21,7 +21,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 from chart import palette_css, palette_declarations, render_chart  # noqa: E402  (kami chart generator, MIT)
 from settings import SettingsError, load_settings, settings_block  # noqa: E402
 from verify_resources import check_evidence, has_resources_appendix  # noqa: E402  (offline only; no network in build)
-from podcasts import render_podcasts
+from podcasts import render_podcasts  # noqa: E402
 from track_check import check_track  # noqa: E402  (offline structure check of the track-positioning tables)
 
 CHART_MARKER = re.compile(r"<!--CHART:([\w-]+)-->")
@@ -180,7 +180,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("src", type=Path)
     ap.add_argument("-o", "--out", type=Path, required=True)
-    ap.add_argument("--draft", action="store_true", help="允许未填写的占位符，仅用于预览")
+    ap.add_argument("--draft", action="store_true", help="允许未填写的占位符，跳过附录 C 与赛道结构检查；播客来源仍须通过检查，仅用于预览")
     args = ap.parse_args(argv)
     return build(args.src, args.out, draft=args.draft)
 

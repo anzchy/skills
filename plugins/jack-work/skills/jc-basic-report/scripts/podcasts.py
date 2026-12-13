@@ -11,8 +11,24 @@ from verify_resources import banned_url, sensitive_param, valid_date, parse_repo
 
 MARK = re.compile(r'<!--PODCAST:(S[1-9][0-9]*)-->')
 LIST = '<!--PODCAST-SOURCES-->'
-FIELDS = ('id url title show speaker role published checked interest medium locator '
+FIELDS = ('id url title show published checked interest medium locator '
           'note access identity relevance').split()
+
+
+def speaker_label(row):
+    """Prefer explicit person/role pairs; accept the original single-speaker schema."""
+    if 'speakers' in row:
+        people = row['speakers']
+    else:
+        people = [{'name': row.get('speaker'), 'role': row.get('role')}]
+    if not isinstance(people, list) or not people or any(
+        not isinstance(person, dict) or any(
+            not isinstance(person.get(key), str) or not person[key].strip()
+            for key in ('name', 'role')
+        ) for person in people
+    ):
+        raise ValueError('播客 speakers 须为非空数组，每人须有非空 name 和 role（旧记录可用 speaker/role）')
+    return '；'.join(f"{escape(person['name'])}（{escape(person['role'])}）" for person in people)
 
 
 def episode(row):
@@ -20,6 +36,7 @@ def episode(row):
         not isinstance(row.get(k), str) or not row[k].strip() for k in FIELDS
     ):
         raise ValueError('播客字段缺失或为空，请核对样例')
+    speakers = speaker_label(row)
     sid, url = row['id'], row['url']
     p = urlsplit(url)
     if (p.scheme != 'https' or not p.hostname or p.username is not None
@@ -32,12 +49,12 @@ def episode(row):
             not valid_date(row['published']) or row['published'] > row['checked'])):
         raise ValueError(f'{sid} 发布或核验日期错误')
     if row['medium'] not in ('原音频', '完整文字稿', '节目摘要'):
-        raise ValueError(f'{sid} 二手转述仅供检索')
+        raise ValueError(f'{sid} medium 须为 原音频/完整文字稿/节目摘要；二手转述仅供检索')
     e = {key: escape(row[key]) for key in FIELDS}
     label = '节目摘要（未核原话）' if e['medium'] == '节目摘要' else e['medium']
     note = f"{label}〔{sid}〕{e['note']}"
     source = (f'<li id="{sid}">〔{sid}〕{e["show"]} · <a href="{e["url"]}">{e["title"]}</a>'
-              f"。{e['speaker']}（{e['role']}）。发布 {e['published']}，核验 {e['checked']}。"
+              f"。{speakers}。发布 {e['published']}，核验 {e['checked']}。"
               f"{label}，{e['locator']}。投资关系 {e['interest']}。</li>")
     return note, source
 
@@ -68,7 +85,16 @@ def render_podcasts(base: Path, html: str) -> str:
         urls.add(row['url'])
     if refs != notes.keys():
         raise ValueError(f'缺少播客记录 {sorted(refs - notes.keys())}')
-    result = MARK.sub(lambda m: notes[m[1]], html).replace(LIST, '\n'.join(sources))
+    seen = set()
+
+    def cite(match):
+        sid = match[1]
+        if sid in seen:
+            return f'〔{sid}〕'
+        seen.add(sid)
+        return notes[sid]
+
+    result = MARK.sub(cite, html).replace(LIST, '\n'.join(sources))
     if not refs.issubset(parse_report(result).sources):
         raise ValueError('播客来源标记应放在附录 B 的 ol.sources 中')
     return result

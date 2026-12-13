@@ -18,7 +18,7 @@
 
 ## 投资人访谈
 
-用“赛道或任务 + 合伙人 + 投资逻辑 / 分歧 / 复盘”和英文同义词搜索节目官网、小宇宙、Apple Podcasts、Spotify、YouTube。优先长期跟踪和参与决策的合伙人。再搜相反路线、未投理由和同一人前后期观点。核实当时职务、机构投资组合、发言时间与角色。主持人的提问、嘉宾的回答和机构立场分别记录。
+用“赛道或任务 + 合伙人 + 投资逻辑 / 分歧 / 复盘”和英文同义词搜索节目官网、小宇宙、Apple Podcasts、Spotify、YouTube。优先长期跟踪和参与决策的合伙人。再搜相反路线、未投理由和同一人前后期观点。核实当时职务、机构投资组合、发言时间与角色。主持人的提问仅用于提出问题。即使主持人是投资合伙人，也只把有上下文的明确陈述归为本人判断。嘉宾回答和机构立场分别记录。若不能确认双方对同一命题持相反立场，写明还缺哪一方的哪项证据。
 
 按同一个问题并列不同人的前提、时间窗口、筛选团队的依据及可推翻判断的事实。公开材料只能支持关注点不同就写到这里。把观点转成自己的可检验假设，指定同工况对手、可观察差异、反证及一次访谈能取得的记录。公司结论须另引独立证据。
 
@@ -26,8 +26,8 @@
 
 用原始单集页逐项确认能打开、身份对应、定位内容与转述相符。逐字稿核说话人及上下文，音频核时间段。仅看节目简介时只能转述简介，标明时间轴由节目方提供。二手转述、链接失效、无法定位或身份冲突的材料留在检索记录，写明缺口。禁止把页面可打开当成内容核实。
 
-1. 在报告源旁按 [样例 JSON](../tests/fixtures/sample-humanoid/podcasts.json) 写数组，每集一条。用未占用的 S 编号。url 是持久单集直链，show 含平台，speaker 和 role 区分主持人与嘉宾，interest 写持仓或待核。published 和 checked 用 YYYY-MM-DD，发布日期不明填「待核」并在附录 A 追问。medium 选原音频、完整文字稿或节目摘要。locator 写时间段、文字稿检索词或简介段落，note 写带归属的短转述。
-2. 人工核对后才把 access、identity、relevance 分别填为「可访问」「匹配」「匹配」。正文 4.6 用 `<p><!--PODCAST:S4--></p>` 插入带证据类型和编号的转述，另起段写分析。在附录 B 的 `ol.sources` 末尾、闭合标签前放一次 `<!--PODCAST-SOURCES-->`，不要手写同号条目。无合格单集时省略两处标记和 JSON。
+1. 在报告源旁按 [样例 JSON](../tests/fixtures/sample-humanoid/podcasts.json) 写数组，每集一条。用未占用的 S 编号。url 是持久单集直链，show 含平台，speakers 是非空数组，每人一项，如 `{"name":"姓名","role":"主持人，机构及当时职务"}`。每人分别标明职务依据，不能用过往头衔推定录制时职务。旧单人记录可沿用 speaker 和 role。interest 分别说明节目出品方与发言人关系、涉及项目持仓，无法确认的逐项写待核。published 和 checked 用 YYYY-MM-DD，发布日期不明填「待核」并在附录 A 追问。medium 选原音频、完整文字稿或节目摘要。locator 写时间段、文字稿检索词或简介段落，note 写带归属的短转述。
+2. 人工核对后才把 access、identity、relevance 分别填为「可访问」「匹配」「匹配」。正文 4.6 用 `<p><!--PODCAST:S4--></p>` 插入带证据类型和编号的转述，同号后续引用仅显示编号。另起段写分析。在附录 B 的 `ol.sources` 末尾、闭合标签前放一次 `<!--PODCAST-SOURCES-->`，不要手写同号条目。无合格单集时省略两处标记和 JSON。
 3. 构建离线校验已填状态、编号、日期和链接结构，不判断真实可访问性或语义。交付前回查原文，在 HTML 和可选 Word 中核对链接、编号、归属及摘要提示。播客不充当量产一手来源，也不计入附录 C。
 
-[机器人案例](../tests/fixtures/sample-humanoid/report.src.html)仅演示局部写法。Sonya Huang 的合伙人身份见 [Italian Tech Week 2025 介绍](https://www.youtube.com/watch?v=KFVVzjFK0_s)，海外单集日期另据 [Apple 单集页](https://podcasts.apple.com/tr/podcast/inside-the-robot-data-factory-meckas-josh-gao-on/id1750736528?i=1000797235099&l=tr)，国内单集页仅见相对日期，保留待核。
+[机器人案例](../tests/fixtures/sample-humanoid/report.src.html)仅演示局部写法。Sonya Huang 的过往合伙人身份见 [Italian Tech Week 2025 介绍](https://www.youtube.com/watch?v=KFVVzjFK0_s)，海外单集日期另据 [Apple 单集页](https://podcasts.apple.com/tr/podcast/inside-the-robot-data-factory-meckas-josh-gao-on/id1750736528?i=1000797235099&l=tr)，国内单集页仅见相对日期，保留待核。[《峰向标》E22 节目介绍](https://www.xiaoyuzhoufm.com/episode/69e1ce27b977fb2c472e2ba9)确认节目由祥峰投资打造，这一关系不证明具体持仓。
