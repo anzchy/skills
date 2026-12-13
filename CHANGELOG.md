@@ -13,6 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Verify in-place marketplace updates from one Git source across two test versions. (#43)
 - Validate dual-marketplace plugin IDs, source paths, versions, and skill lists before release. (#44)
 
+## [0.2.18] - 2026-12-13
+
+### Added
+
+- **jack-work 0.1.11 · jc-basic-report 0.1.7** derives measurable technical indicators from customer tasks and failure modes. Reports now assess early-stage competitors’ research, engineering and commercial progress separately and identify evidence that could overturn a BP claim.
+- Cite investor podcast episodes in Appendix B with speaker roles, affiliations, source links and timestamps or transcript locations. HTML and Word reports distinguish investor statements, interview questions and episode summaries.
+- A humanoid robotics example pairs fictional company data with two real podcast episodes to illustrate how to test competing explanations and prioritize founder interview questions. ([#49](https://github.com/anzchy/skills/issues/49), [#50](https://github.com/anzchy/skills/pull/50))
+
+---
+
 ## [0.2.17] - 2026-12-09
 
 ### Added
@@ -254,7 +264,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.17...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.18...HEAD
+[0.2.18]: https://github.com/anzchy/skills/compare/v0.2.17...v0.2.18
 [0.2.17]: https://github.com/anzchy/skills/compare/v0.2.16...v0.2.17
 [0.2.16]: https://github.com/anzchy/skills/compare/v0.2.15...v0.2.16
 [0.2.15]: https://github.com/anzchy/skills/compare/v0.2.14...v0.2.15

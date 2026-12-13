@@ -19,7 +19,7 @@
     },
     {
       "name": "jack-work",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "source": {
         "source": "local",
         "path": "./plugins/jack-work"
