@@ -1,14 +1,14 @@
 ---
 name: xvast-subtitle-capture
-version: 0.0.1
-description: 在 Claude Code 中抓取 Xvast 已授权视频的全片烧录字幕和 PPT 页面，整理为每页 PPT 配原文字幕的 Markdown（图片平铺 assets/）。采集用附带的 Swift 工具 xvast-capture（macOS 辅助功能读取/控制播放器 + screencapture -l 截取 Xvast 窗口原始帧）。适用于“Xvast 字幕 capture”“Xvast 截图字幕”“PPT 配完整字幕”“课程图文逐字稿”；不用于仅截一张图、字幕总结或绕过 DRM。
+version: 0.0.2
+description: 抓取 Xvast 已授权视频的全片烧录字幕和 PPT 页面，整理为每页 PPT 配原文字幕的 Markdown（图片平铺 assets/）。采集用附带的 Swift 工具 xvast-capture（macOS 辅助功能读取/控制播放器 + screencapture -l 截取 Xvast 窗口原始帧）。适用于“Xvast 字幕 capture”“Xvast 截图字幕”“PPT 配完整字幕”“课程图文逐字稿”；不用于仅截一张图、字幕总结或绕过 DRM。
 ---
 
-# Xvast PPT 与完整字幕图文稿（Claude Code 版）
+# Xvast PPT 与完整字幕图文稿
 
 交付一个 Markdown 和同目录的平铺 `assets/`。每个逻辑 PPT 页只放一张视频中的实际页面截图，下接该页相关的字幕原文；所有截图以下方完整保留所选帧的烧录字幕为裁切基线，再优先保留完整 PPT。没有合格帧时回退到仍保留大部分核心内容的原图。代码、网页、独立图表和软件演示不截图，但这些时段的讲解字幕仍须保留。用户只要求创建或修改本 skill 时，不自动播放或采集视频。
 
-本 skill 是 `.agent/skills/xvast-subtitle-capture`（Codex 版）的移植：内容合同、审核规则和 Python 处理链相同，只把 Codex CUA 截图链路换成本地 Swift 工具。`.raw/*/frames.json` 结构兼容，两版采集的批次可以互相使用。
+Claude Code 和 Codex 共用随 skill 安装的 Swift 采集器、审核规则和 Python 处理链。工具和参考文档从已安装的 skill 目录读取，采集批次和正式交付写入用户项目目录。
 
 ## 采集链路
 
@@ -21,17 +21,17 @@ Xvast 窗口（chrome://playlist）
 → 人工审核后裁切到暂存 assets/
 ```
 
-已实测（Xvast 109.0.5393.0，macOS 27）：窗口截图包含真实视频画面，DRM 未把画面置黑；单帧约 90–110 ms，500 ms 间隔的实测帧距中位数为 502 ms、最大 505 ms；进度条位置与墙钟一致。
+原实现曾在 Xvast 109.0.5393.0 / macOS 27 实测到约 502 ms 的帧距中位数（目标间隔 500 ms）。每次都需重新验证当前窗口、采集权限和实际帧距。
 
 ### 前置条件
 
-- 调用 Claude Code 的终端须在“系统设置 → 隐私与安全性”中同时获得**辅助功能**和**屏幕录制**权限。`status` 报 `Accessibility permission missing`，或截图全黑/只有桌面时，停止并请用户授权。
+- 调用采集器的 macOS 终端须在“系统设置 → 隐私与安全性”中同时获得**辅助功能**和**屏幕录制**权限。`status` 报 `Accessibility permission missing`，或截图全黑/只有桌面时，停止并请用户授权。
 - Xvast 已打开 `chrome://playlist`，目标视频已选中；窗口不能最小化，也不能放在其他桌面空间里（`screencapture -l` 只能截当前屏幕上的窗口，被其他窗口遮挡没关系）。
 - 首次运行 `scripts/xvast-capture` 时会用 `swiftc -O` 编译到 `~/Library/Caches/xvast-capture/`，源码改动后自动重编。
 
 ### xvast-capture 命令
 
-下文的 `X` 指 `.claude/skills/xvast-subtitle-capture/scripts/xvast-capture`（从项目根目录运行）。每个命令都向 stdout 输出一个 JSON 对象；出错时写 stderr 并以退出码 1 结束。
+在用户项目目录运行。先把 `SKILL_DIR` 设为当前已安装的 skill 目录，再把下文的 `X` 换成 `"$SKILL_DIR/scripts/xvast-capture"`。每个命令都向 stdout 输出一个 JSON 对象；出错时写 stderr 并以退出码 1 结束。
 
 | 命令 | 用途 |
 |---|---|
@@ -63,17 +63,17 @@ Xvast 窗口（chrome://playlist）
 
 ### 目视审核
 
-Claude 用 Read 工具直接查看 `.raw/` 原始帧（2154×1898 级别的 Retina 图），完成布局、PPT 四边、字幕遮挡和裁切边界的人工审核。审核结论写进清单，不得仅凭工具输出的结构字段判定 `valid`。
+用客户端支持的图片查看工具打开 `.raw/` 原始帧（2154×1898 级别的 Retina 图），完成布局、PPT 四边、字幕遮挡和裁切边界的人工审核。审核结论写进清单，不得仅凭工具输出的结构字段判定 `valid`。
 
 ### 标准采集节奏
 
 ```bash
 X status                                             # 核对视频、时长、倍速、窗口
-X pause && X screenshot --out "$RAW/layout-001/window.png"   # 布局证据图 → Read 审核四边
+X pause && X screenshot --out "$RAW/layout-001/window.png"   # 布局证据图 → 目视审核四边
 X seek --to 0:00:00 && X play && X park-cursor       # 从 00:00 开始；等 2–3 秒控制层隐藏
 X capture --video-id "$VIDEO" --output-root "$RAW" --batch-dir preflight-001 \
   --frame-count 11 --interval-ms 500 --pause-after-capture   # 5 秒 pre-flight
-# Read 审核 pre-flight 帧 → 确认合格后在 frames.json 填写 viewport_review，并把 status 改为 valid
+# 目视审核 pre-flight 帧 → 确认合格后在 frames.json 填写 viewport_review，并把 status 改为 valid
 # 每个正式批次：回退预热（seek --by -10 → play → park-cursor → 等控制层隐藏）
 #   → 3 帧探针（--frame-count 3 --pause-after-capture）→ 审核
 #   → 再回退预热 → 主批（≤120 帧）→ 审核首/中/末帧
@@ -119,7 +119,7 @@ pre-flight 的控制层问题：00:00 之前没有可回退的已覆盖区间，
 7. 创建或修改清单时阅读 [references/manifest-schema.md](references/manifest-schema.md)，不得把未经逐事件目视确认的 OCR 候选批量标为 `verified`。
 8. 逐页写入前先用 [scripts/measure_bounds.py](scripts/measure_bounds.py) 对所选原始帧测量 `video`、`slide`、`text`、`subtitle` 四组边界（输出是目视审核的证据，不是结论；字幕范围须把输出画到图上确认）。逐页写入 `viewport_review`、`crop_review` 和具体 source 路径；确认 `subtitle_edge: verified_full`。完整无遮挡写 `image_review: complete`，局部遮挡写 `fallback_original` 和具体缺口。
 9. 在新的暂存目录运行 [scripts/crop_reviewed.py](scripts/crop_reviewed.py) 生成附件；用 [scripts/build_markdown.py](scripts/build_markdown.py) 生成文稿；用 [scripts/make_crop_audit.py](scripts/make_crop_audit.py) 生成裁切审核联系表，逐页查看。
-10. 运行 `.venv/bin/python .claude/skills/xvast-subtitle-capture/scripts/validate_capture.py --require-viewport-review --require-crop-review --require-source-assets --manifest ... --document ... --assets ... [--batch-root .raw [--batch-list batches.txt]]`；`--batch-list` 是每行一个批次目录名的文本文件，只验证本次纳入时间轴的批次（旧的 pending/无关批次不会拦住验证）。通过后先备份旧正式文件，再提升暂存文稿和附件，并重新核对正式路径下的链接。
+10. 运行 `.venv/bin/python "$SKILL_DIR/scripts/validate_capture.py" --require-viewport-review --require-crop-review --require-source-assets --manifest ... --document ... --assets ... [--batch-root .raw [--batch-list batches.txt]]`；`--batch-list` 是每行一个批次目录名的文本文件，只验证本次纳入时间轴的批次（旧的 pending/无关批次不会拦住验证）。通过后先备份旧正式文件，再提升暂存文稿和附件，并重新核对正式路径下的链接。
 
 ### 长视频推荐流程：一次连续播放 + 10 分钟分段 + 合并（已实测）
 
@@ -216,4 +216,4 @@ assets/
 
 ## 脚本测试
 
-脚本改动后在项目根目录运行 `.venv/bin/python -m pytest .claude/skills/xvast-subtitle-capture/tests`。测试一律从命令行入口运行、使用合成夹具，不调用内部函数，也不需要 Xvast；`xvast_capture.swift` 只做 `swiftc -typecheck`，真实采集与失败批次迁移需在 Xvast 上手工验证。
+脚本改动后在项目根目录运行 `.venv/bin/python -m pytest "$SKILL_DIR/tests"`。测试一律从命令行入口运行、使用合成夹具，不调用内部函数，也不需要 Xvast；`xvast_capture.swift` 只做 `swiftc -typecheck`，真实采集与失败批次迁移需在 Xvast 上手工验证。
