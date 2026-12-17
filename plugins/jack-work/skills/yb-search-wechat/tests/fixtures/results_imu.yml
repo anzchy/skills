@@ -1,0 +1,678 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "元宝" [ref=e7] [cursor=pointer]:
+            - /url: /ihome
+            - generic [ref=e8]: 
+          - search [ref=e9]:
+            - generic [ref=e10]:
+              - img [ref=e11]
+              - textbox "搜索关键词" [ref=e13]:
+                - /placeholder: 搜索
+                - text: 芯动联科 IMU
+              - button "清空" [ref=e14] [cursor=pointer]:
+                - img [ref=e15]
+              - button "语音输入" [ref=e18] [cursor=pointer]:
+                - generic [ref=e19]: 
+              - button "拍照上传" [ref=e20] [cursor=pointer]:
+                - generic [ref=e21]: 
+              - button "搜索" [ref=e22] [cursor=pointer]:
+                - generic [ref=e23]: 
+              - generic:
+                - generic:
+                  - generic: 拖拽图片添加到对话中
+        - generic [ref=e24]:
+          - link "设为默认" [ref=e25] [cursor=pointer]:
+            - /url: https://search.sogoucdn.com/searchweb/html/setdefault/index.html
+          - link "反馈" [ref=e26] [cursor=pointer]:
+            - /url: https://fankui.so.qq.com/intl/web/index/type/4?query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+          - button "登录" [ref=e28] [cursor=pointer]
+      - navigation "内容类型" [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - link "AI模式" [ref=e32] [cursor=pointer]:
+              - /url: /iaimode/search?sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&last_uuid=21a7d455-c5c5-4b68-9000-9b16947d5935&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU&search_nav=all%2Cxueshu%2Cweixin_article%2Cweixin_video%2Cpic%2Cgov%2Cmedia
+            - link "全部" [ref=e33] [cursor=pointer]:
+              - /url: /isearch?sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+            - link "学术科普" [ref=e34] [cursor=pointer]:
+              - /url: /isearch?tab=xueshu&sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+            - generic: 公众号
+            - link "视频" [ref=e35] [cursor=pointer]:
+              - /url: /isearch?tab=weixin_video&sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+            - link "图片" [ref=e36] [cursor=pointer]:
+              - /url: /ipics?sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU&keyword=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+            - link "组织机构" [ref=e37] [cursor=pointer]:
+              - /url: /isearch?tab=gov&sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+            - link "主流媒体" [ref=e38] [cursor=pointer]:
+              - /url: /isearch?tab=media&sessiontime=1796096352734&bddn=7365396038723992&brnd=8335392078941185&s_from=weixin_article&query=%E8%8A%AF%E5%8A%A8%E8%81%94%E7%A7%91+IMU
+          - generic:
+            - generic:
+              - button:
+                - generic: 中
+                - generic: EN
+    - main [ref=e39]:
+      - generic [ref=e40]:
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - article [ref=e43]:
+              - generic [ref=e44]:
+                - generic [ref=e45]:
+                  - link "好股研习所 http://mp.weixin.qq.com 2025-02-26" [ref=e46] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU4Nzg5NjAyNg==&mid=2247486056&idx=2&sn=cfa379a4abcc1037a1b86c8fc2c7ed51&chksm=fc912b18f2da06ec1d6167677235ce1d482f68cad1a2b6d04e6fc47121bd7a1ff696e1c2632d#rd
+                    - generic [ref=e50]:
+                      - generic [ref=e52]: 好股研习所
+                      - generic [ref=e53]:
+                        - generic [ref=e54]: http://mp.weixin.qq.com
+                        - generic [ref=e56]: 2025-02-26
+                  - link "芯动联科---机器人IMU芯片龙头" [ref=e57] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU4Nzg5NjAyNg==&mid=2247486056&idx=2&sn=cfa379a4abcc1037a1b86c8fc2c7ed51&chksm=fc912b18f2da06ec1d6167677235ce1d482f68cad1a2b6d04e6fc47121bd7a1ff696e1c2632d#rd
+                  - link "机器人方面:✨ 据证券时报2月24日援引产业链信息称,特斯拉给某国内测试厂商订单中IMU用量大幅增加。原本市场预期单台2-4个主控IMU,实际使用4个主控+40个消费级IMU,预测单机IMU价值量由之前的2000元提升至至少4000元。也就是说,单单特斯拉机器人IMU用量增长了十倍。目前国内大热的几家机器人方案也用到IMU,比如宇树,优必选,新智元等。 惯性导航系统(IMU)可以实时提供高精度的运..." [ref=e58] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU4Nzg5NjAyNg==&mid=2247486056&idx=2&sn=cfa379a4abcc1037a1b86c8fc2c7ed51&chksm=fc912b18f2da06ec1d6167677235ce1d482f68cad1a2b6d04e6fc47121bd7a1ff696e1c2632d#rd
+                    - paragraph [ref=e59]:
+                      - text: 机器人方面:✨ 据证券时报2月24日援引产业链信息称,特斯拉给某国内测试厂商订单中
+                      - emphasis [ref=e60]: IMU
+                      - text: 用量大幅增加。原本市场预期单台2-4个主控
+                      - emphasis [ref=e61]: IMU
+                      - text: ",实际使用4个主控+40个消费级"
+                      - emphasis [ref=e62]: IMU
+                      - text: ",预测单机IMU价值量由之前的2000元提升至至少4000元。也就是说,单单特斯拉机器人IMU用量增长了十倍。目前国内大热的几家机器人方案也用到IMU,比如宇树,优必选,新智元等。 惯性导航系统(IMU)可以实时提供高精度的运..."
+                - link [ref=e63] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzU4Nzg5NjAyNg==&mid=2247486056&idx=2&sn=cfa379a4abcc1037a1b86c8fc2c7ed51&chksm=fc912b18f2da06ec1d6167677235ce1d482f68cad1a2b6d04e6fc47121bd7a1ff696e1c2632d#rd
+          - listitem [ref=e66]:
+            - article [ref=e67]:
+              - generic [ref=e68]:
+                - generic [ref=e69]:
+                  - link "MEMS http://mp.weixin.qq.com 2025-04-27" [ref=e70] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657394529&idx=4&sn=21e6698e4b7f884d33fb4fe0109ee869&chksm=bc582ace2cc5409bbf40e0eb4f91e43deaa9d223513a6fc39745cda202c7d4eb08bd53775a5c#rd
+                    - generic [ref=e74]:
+                      - generic [ref=e76]: MEMS
+                      - generic [ref=e77]:
+                        - generic [ref=e78]: http://mp.weixin.qq.com
+                        - generic [ref=e80]: 2025-04-27
+                  - link "芯动联科:谐振式MEMS加速度计全球领先,六轴IMU芯片是竞争核心" [ref=e81] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657394529&idx=4&sn=21e6698e4b7f884d33fb4fe0109ee869&chksm=bc582ace2cc5409bbf40e0eb4f91e43deaa9d223513a6fc39745cda202c7d4eb08bd53775a5c#rd
+                  - link "芯动联科：智能驾驶领域，未来竞争的核心还是在六轴IMU芯片的竞争。" [ref=e82] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657394529&idx=4&sn=21e6698e4b7f884d33fb4fe0109ee869&chksm=bc582ace2cc5409bbf40e0eb4f91e43deaa9d223513a6fc39745cda202c7d4eb08bd53775a5c#rd
+                    - paragraph [ref=e83]:
+                      - emphasis [ref=e84]: 芯动联科
+                      - text: ：智能驾驶领域，未来竞争的核心还是在六轴
+                      - emphasis [ref=e85]: IMU芯
+                      - text: 片的竞争。
+                - link [ref=e86] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657394529&idx=4&sn=21e6698e4b7f884d33fb4fe0109ee869&chksm=bc582ace2cc5409bbf40e0eb4f91e43deaa9d223513a6fc39745cda202c7d4eb08bd53775a5c#rd
+          - listitem [ref=e89]:
+            - article [ref=e90]:
+              - generic [ref=e91]:
+                - generic [ref=e92]:
+                  - link "ximile http://mp.weixin.qq.com 2025-02-24" [ref=e93] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwNDU5MDc0MA==&mid=2247484186&idx=1&sn=a3e0ea084166d8449c83a7e9b196f8f9&chksm=c1b9c8838dc171af6b4c1da4cd89b3ca3a527a0a2f4bbd7299154ed11b69dcad676bb78cdcf8#rd
+                    - generic [ref=e97]:
+                      - generic [ref=e99]: ximile
+                      - generic [ref=e100]:
+                        - generic [ref=e101]: http://mp.weixin.qq.com
+                        - generic [ref=e103]: 2025-02-24
+                  - link "人形机器人部件IMU(惯性测量单元)之芯动联科和华测导航" [ref=e104] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwNDU5MDc0MA==&mid=2247484186&idx=1&sn=a3e0ea084166d8449c83a7e9b196f8f9&chksm=c1b9c8838dc171af6b4c1da4cd89b3ca3a527a0a2f4bbd7299154ed11b69dcad676bb78cdcf8#rd
+                  - link "突然看到一条消息(不确定真假),某公司对其最新机器人imu进行测试,imu用量增至40个左右。一般来说,一个人形机器人使用4个IMU,上面这条消息如属实,那IMU用量增10倍。学习一下IMU是啥,再看看有无短线机会玩玩。----- IMUIMU(惯性测量单元)是人形机器人中用于测量运动状态的关键部件。它通过以下传感器提供数据:加速度计:测量线性加速度。陀螺仪:测量角速度。磁力计(可选):测量磁场强..." [ref=e105] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwNDU5MDc0MA==&mid=2247484186&idx=1&sn=a3e0ea084166d8449c83a7e9b196f8f9&chksm=c1b9c8838dc171af6b4c1da4cd89b3ca3a527a0a2f4bbd7299154ed11b69dcad676bb78cdcf8#rd
+                    - paragraph [ref=e106]:
+                      - text: 突然看到一条消息(不确定真假),某公司对其最新机器人
+                      - emphasis [ref=e107]: imu
+                      - text: 进行测试,
+                      - emphasis [ref=e108]: imu
+                      - text: 用量增至40个左右。一般来说,一个人形机器人使用4个
+                      - emphasis [ref=e109]: IMU
+                      - text: ",上面这条消息如属实,那"
+                      - emphasis [ref=e110]: IMU
+                      - text: 用量增10倍。学习一下
+                      - emphasis [ref=e111]: IMU
+                      - text: 是啥,再看看有无短线机会玩玩。-----
+                      - emphasis [ref=e112]: IMUIMU
+                      - text: (惯性测量单元)是人形机器人中用于测量运
+                      - emphasis [ref=e113]: 动
+                      - text: 状态的关键部件。它通过以下传感器提供数据:加速度计:测量线性加速度。陀螺仪:测量角速度。磁力计(可选):测量磁场强...
+                - link [ref=e114] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzkwNDU5MDc0MA==&mid=2247484186&idx=1&sn=a3e0ea084166d8449c83a7e9b196f8f9&chksm=c1b9c8838dc171af6b4c1da4cd89b3ca3a527a0a2f4bbd7299154ed11b69dcad676bb78cdcf8#rd
+          - listitem [ref=e117]:
+            - article [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]:
+                  - link "韭涨财经 http://mp.weixin.qq.com 2026-10-28" [ref=e121] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzAxNjg5NjA0Mw==&mid=2247493793&idx=1&sn=b5cb07f79f4f70c897cc25e9ed1a2ba6&chksm=9a66c6c9548eb1c448e6ecedb25223af7c12be1620310f6ac1ec26ab1a76a52c2f25a7fb7c69#rd
+                    - generic [ref=e125]:
+                      - generic [ref=e127]: 韭涨财经
+                      - generic [ref=e128]:
+                        - generic [ref=e129]: http://mp.weixin.qq.com
+                        - generic [ref=e131]: 2026-10-28
+                  - link "第190期:深度分析丨芯动联科" [ref=e132] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzAxNjg5NjA0Mw==&mid=2247493793&idx=1&sn=b5cb07f79f4f70c897cc25e9ed1a2ba6&chksm=9a66c6c9548eb1c448e6ecedb25223af7c12be1620310f6ac1ec26ab1a76a52c2f25a7fb7c69#rd
+                  - link "第 190 期 · 深度分析芯动联科:营收砍掉一半,154 倍 PE 押的是那颗「姿态芯片」高性能硅基 MEMS 惯性传感器龙头,陀螺仪与加速度计同时做到导航级精度,卡位物理 AI 数采上游芯片(688582.SH)一、近期走势二、公司介绍、业务构成、经营模式芯动联科 2012 年成立于安徽蚌埠,2023 年 6 月 30 日登陆科创板,做的是高性能硅基 MEMS 惯性传感器:陀螺仪和加速度计。它..." [ref=e133] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzAxNjg5NjA0Mw==&mid=2247493793&idx=1&sn=b5cb07f79f4f70c897cc25e9ed1a2ba6&chksm=9a66c6c9548eb1c448e6ecedb25223af7c12be1620310f6ac1ec26ab1a76a52c2f25a7fb7c69#rd
+                    - paragraph [ref=e134]:
+                      - text: 第 190 期 · 深度分析
+                      - emphasis [ref=e135]: 芯动联科
+                      - text: :营收砍掉一半,154 倍 PE 押的是那颗「姿态芯片」高性能硅基 MEMS 惯性传感器龙头,陀螺仪与加速度计同时做到导航级精度,卡位物理 AI 数采上游芯片(688582.SH)一、近期走势二、公司介绍、业务构成、经营模式
+                      - emphasis [ref=e136]: 芯动联科
+                      - text: 2012 年成立于安徽蚌埠,2023 年 6 月 30 日登陆科创板,做的是高性能硅基 MEMS 惯性传感器:陀螺仪和加速度计。它...
+                - link [ref=e137] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzAxNjg5NjA0Mw==&mid=2247493793&idx=1&sn=b5cb07f79f4f70c897cc25e9ed1a2ba6&chksm=9a66c6c9548eb1c448e6ecedb25223af7c12be1620310f6ac1ec26ab1a76a52c2f25a7fb7c69#rd
+          - listitem [ref=e140]:
+            - article [ref=e141]:
+              - generic [ref=e142]:
+                - generic [ref=e143]:
+                  - link "深度价值投资者的实践指南 http://mp.weixin.qq.com 2026-07-14" [ref=e144] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg3NDkwMDAyMg==&mid=2247485309&idx=1&sn=051e3e3d296f1fdf1b02337ae4c655e5&chksm=cf21ec839eaf8115bb75f555d3d6f4a5d938bf313db2dac78496acdd550132275a71f0a1ea25#rd
+                    - generic [ref=e148]:
+                      - generic [ref=e150]: 深度价值投资者的实践指南
+                      - generic [ref=e151]:
+                        - generic [ref=e152]: http://mp.weixin.qq.com
+                        - generic [ref=e154]: 2026-07-14
+                  - link "深度研究报告:芯动联科" [ref=e155] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg3NDkwMDAyMg==&mid=2247485309&idx=1&sn=051e3e3d296f1fdf1b02337ae4c655e5&chksm=cf21ec839eaf8115bb75f555d3d6f4a5d938bf313db2dac78496acdd550132275a71f0a1ea25#rd
+                  - link "深度研究报告 · MEMS惯性传感器芯动联科(688582.SH)0.05°/h零偏稳定性突破导航级门槛三大万亿赛道开启指数级增长MEMS陀螺仪 × 谐振式加速度计 × IMU系统级集成核心摘要芯动联科是国内少数能实现高性能MEMS陀螺仪与加速度计稳定规模量产的企业。第三代MEMS陀螺仪零偏稳定性突破至0.05°/h,成功跨入\"导航级\"门槛。2025年营收5.24亿元,综合毛利率高达85.77%。..." [ref=e156] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg3NDkwMDAyMg==&mid=2247485309&idx=1&sn=051e3e3d296f1fdf1b02337ae4c655e5&chksm=cf21ec839eaf8115bb75f555d3d6f4a5d938bf313db2dac78496acdd550132275a71f0a1ea25#rd
+                    - paragraph [ref=e157]:
+                      - text: 深度研究报告 · MEMS惯性传感器
+                      - emphasis [ref=e158]: 芯动联科
+                      - text: (688582.SH)0.05°/h零偏稳定性突破导航级门槛三大万亿赛道开启指数级增长MEMS陀螺仪 × 谐振式加速度计 ×
+                      - emphasis [ref=e159]: IMU
+                      - text: 系统级集成核心摘要
+                      - emphasis [ref=e160]: 芯动联科
+                      - text: 是国内少数能实现高性能MEMS陀螺仪与加速度计稳定规模量产的企业。第三代MEMS陀螺仪零偏稳定性突破至0.05°/h,成功跨入"导航级"门槛。2025年营收5.24亿元,综合毛利率高达85.77%。...
+                - link [ref=e161] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=Mzg3NDkwMDAyMg==&mid=2247485309&idx=1&sn=051e3e3d296f1fdf1b02337ae4c655e5&chksm=cf21ec839eaf8115bb75f555d3d6f4a5d938bf313db2dac78496acdd550132275a71f0a1ea25#rd
+          - listitem [ref=e164]:
+            - article [ref=e165]:
+              - generic [ref=e166]:
+                - generic [ref=e167]:
+                  - link "MEMS http://mp.weixin.qq.com 2024-12-05" [ref=e168] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657377910&idx=6&sn=a3283429c5cf8f857cd7b17be32b3a01&chksm=bcce28f22ff7d95ad30e7e85a57b738ec5609cd19fd48f83646659a5ab28e0a5b02993bb2ad6#rd
+                    - generic [ref=e172]:
+                      - generic [ref=e174]: MEMS
+                      - generic [ref=e175]:
+                        - generic [ref=e176]: http://mp.weixin.qq.com
+                        - generic [ref=e178]: 2024-12-05
+                  - link "芯动联科讲述陀螺仪发展历程,研发车规级六轴MEMS IMU芯片" [ref=e179] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657377910&idx=6&sn=a3283429c5cf8f857cd7b17be32b3a01&chksm=bcce28f22ff7d95ad30e7e85a57b738ec5609cd19fd48f83646659a5ab28e0a5b02993bb2ad6#rd
+                  - link "芯动联科MEMS传感器芯片已达到导航级精度，主要技术指标与国际主流厂商处于同一梯队，在高性能硅基MEMS惯性传感器领域填补了国内空白。" [ref=e180] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657377910&idx=6&sn=a3283429c5cf8f857cd7b17be32b3a01&chksm=bcce28f22ff7d95ad30e7e85a57b738ec5609cd19fd48f83646659a5ab28e0a5b02993bb2ad6#rd
+                    - paragraph [ref=e181]:
+                      - emphasis [ref=e182]: 芯动联科
+                      - text: MEMS传感器
+                      - emphasis [ref=e183]: 芯
+                      - text: 片已达到导航级精度，主要技术指标与国际主流厂商处于同一梯队，在高性能硅基MEMS惯性传感器领域填补了国内空白。
+                - link [ref=e184] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657377910&idx=6&sn=a3283429c5cf8f857cd7b17be32b3a01&chksm=bcce28f22ff7d95ad30e7e85a57b738ec5609cd19fd48f83646659a5ab28e0a5b02993bb2ad6#rd
+          - listitem [ref=e187]:
+            - article [ref=e188]:
+              - generic [ref=e189]:
+                - generic [ref=e190]:
+                  - link "MEMS http://mp.weixin.qq.com 2026-04-07" [ref=e191] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657415440&idx=3&sn=92057d807fde7cb07bbcc5fd24d762ed&chksm=bc2be158605b5dd6bca50b9358d76b845263bc14f2a2fbbce3448e947d14e82ebef8fa4db508#rd
+                    - generic [ref=e195]:
+                      - generic [ref=e197]: MEMS
+                      - generic [ref=e198]:
+                        - generic [ref=e199]: http://mp.weixin.qq.com
+                        - generic [ref=e201]: 2026-04-07
+                  - link "芯动联科:单片三轴MEMS陀螺仪研发进展大,MEMS IMU有望今年推向市场" [ref=e202] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657415440&idx=3&sn=92057d807fde7cb07bbcc5fd24d762ed&chksm=bc2be158605b5dd6bca50b9358d76b845263bc14f2a2fbbce3448e947d14e82ebef8fa4db508#rd
+                  - link "芯动联科在单片三轴MEMS陀螺仪的研发上取得较大进展，产品性能验证结果良好，目前正在进一步开展可靠性验证，并对产品进行优化，以提升单片三轴MEMS陀螺仪的性能与可靠性；此外六轴MEMS IMU也在推进中，希望在今年能够把它们推向市场。" [ref=e203] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657415440&idx=3&sn=92057d807fde7cb07bbcc5fd24d762ed&chksm=bc2be158605b5dd6bca50b9358d76b845263bc14f2a2fbbce3448e947d14e82ebef8fa4db508#rd
+                    - paragraph [ref=e204]:
+                      - emphasis [ref=e205]: 芯动联科
+                      - text: 在单片三轴MEMS陀螺仪的研发上取得较大进展，产品性能验证结果良好，目前正在进一步开展可靠性验证，并对产品进行优化，以提升单片三轴MEMS陀螺仪的性能与可靠性；此外六轴MEMS
+                      - emphasis [ref=e206]: IMU
+                      - text: 也在推进中，希望在今年能够把它们推向市场。
+                - link [ref=e207] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657415440&idx=3&sn=92057d807fde7cb07bbcc5fd24d762ed&chksm=bc2be158605b5dd6bca50b9358d76b845263bc14f2a2fbbce3448e947d14e82ebef8fa4db508#rd
+          - listitem [ref=e210]:
+            - article [ref=e211]:
+              - generic [ref=e212]:
+                - generic [ref=e213]:
+                  - link "研报天天见 http://mp.weixin.qq.com 2026-10-27" [ref=e214] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY5NDM5OTY1NQ==&mid=2247484022&idx=3&sn=7f0883f2dbf489c4cc89c85ae616551c&chksm=f5b42d3b8678ee0a0d9157e9a6421ea12ad87c85da241d318b6d59d00861f1a2507e01d144c3#rd
+                    - generic [ref=e218]:
+                      - generic [ref=e220]: 研报天天见
+                      - generic [ref=e221]:
+                        - generic [ref=e222]: http://mp.weixin.qq.com
+                        - generic [ref=e224]: 2026-10-27
+                  - link "芯动联科IMU收入增长26.84%,三季度却亏损181万元:新产品何时接住老业务的下滑?" [ref=e225] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY5NDM5OTY1NQ==&mid=2247484022&idx=3&sn=7f0883f2dbf489c4cc89c85ae616551c&chksm=f5b42d3b8678ee0a0d9157e9a6421ea12ad87c85da241d318b6d59d00861f1a2507e01d144c3#rd
+                  - link "今年机器人传感器热度很高，但芯动联科最新的一份成绩单，提醒市场需要把两件事分开看。" [ref=e226] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY5NDM5OTY1NQ==&mid=2247484022&idx=3&sn=7f0883f2dbf489c4cc89c85ae616551c&chksm=f5b42d3b8678ee0a0d9157e9a6421ea12ad87c85da241d318b6d59d00861f1a2507e01d144c3#rd
+                    - paragraph [ref=e227]:
+                      - text: 今年机器人传感器热度很高，但
+                      - emphasis [ref=e228]: 芯动联科
+                      - text: 最新的一份成绩单，提醒市场需要把两件事分开看。
+                - link [ref=e229] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzY5NDM5OTY1NQ==&mid=2247484022&idx=3&sn=7f0883f2dbf489c4cc89c85ae616551c&chksm=f5b42d3b8678ee0a0d9157e9a6421ea12ad87c85da241d318b6d59d00861f1a2507e01d144c3#rd
+          - listitem [ref=e232]:
+            - article [ref=e233]:
+              - generic [ref=e234]:
+                - generic [ref=e235]:
+                  - link "传感器专家网 http://mp.weixin.qq.com 2026-04-07" [ref=e236] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU2OTc3NDUzMA==&mid=2247667057&idx=2&sn=d930c7f4409fc656a7cdf15b20b9af2e&chksm=fdf022390bf482dcfa2c81368afa8240173d51aa7ee48078493543af476642d57c5bd304f73a#rd
+                    - generic [ref=e240]:
+                      - generic [ref=e242]: 传感器专家网
+                      - generic [ref=e243]:
+                        - generic [ref=e244]: http://mp.weixin.qq.com
+                        - generic [ref=e246]: 2026-04-07
+                  - link "芯动联科获摩根士丹利等关注,将重点研发对标村田的百元级MEMS芯片,并布局低价IMU" [ref=e247] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU2OTc3NDUzMA==&mid=2247667057&idx=2&sn=d930c7f4409fc656a7cdf15b20b9af2e&chksm=fdf022390bf482dcfa2c81368afa8240173d51aa7ee48078493543af476642d57c5bd304f73a#rd
+                  - link "海量传感器知识、行业报告,请在公众号对话框回复关键词【资料下载】获取,部分资料查看《传感器专业知识资料100+,总有一份适合你~》这里👇关注我,记得点右上角菜单栏•••键👉设为星标⭐近期,A股唯一的高性能惯性传感器公司芯动联科,发布了2025年年度报告,其过去一年经营业绩亮眼,年报相关信息参看:57.93%,比茅台还赚钱!A股唯一高性能MEMS惯性传感器公司业绩公布!芯动联科于近日举行投资者关系活..." [ref=e248] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU2OTc3NDUzMA==&mid=2247667057&idx=2&sn=d930c7f4409fc656a7cdf15b20b9af2e&chksm=fdf022390bf482dcfa2c81368afa8240173d51aa7ee48078493543af476642d57c5bd304f73a#rd
+                    - paragraph [ref=e249]:
+                      - text: 海量传感器知识、行业报告,请在公众号对话框回复关键词【资料下载】获取,部分资料查看《传感器专业知识资料100+,总有一份适合你~》这里👇关注我,记得点右上角菜单栏•••键👉设为星标⭐近期,A股唯一的高性能惯性传感器公司
+                      - emphasis [ref=e250]: 芯动联科
+                      - text: ",发布了2025年年度报告,其过去一年经营业绩亮眼,年报相关信息参看:57.93%,比茅台还赚钱!A股唯一高性能MEMS惯性传感器公司业绩公布!"
+                      - emphasis [ref=e251]: 芯动联科
+                      - text: 于近日举行投资者关系活...
+                - link [ref=e252] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzU2OTc3NDUzMA==&mid=2247667057&idx=2&sn=d930c7f4409fc656a7cdf15b20b9af2e&chksm=fdf022390bf482dcfa2c81368afa8240173d51aa7ee48078493543af476642d57c5bd304f73a#rd
+          - listitem [ref=e255]:
+            - article [ref=e256]:
+              - generic [ref=e257]:
+                - generic [ref=e258]:
+                  - link "深度行研 http://mp.weixin.qq.com 2023-10-24" [ref=e259] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU2NTU5OTE4MQ==&mid=2247488293&idx=4&sn=1bb2cf2b49832f31a0a3d99bc3aec27d&chksm=fdb1564cec620e8b10df5967efe85491ed454b9a741a9dbad3691ece57ac80c0a5c77331095b#rd
+                    - generic [ref=e263]:
+                      - generic [ref=e265]: 深度行研
+                      - generic [ref=e266]:
+                        - generic [ref=e267]: http://mp.weixin.qq.com
+                        - generic [ref=e269]: 2023-10-24
+                  - link "机器人IMU&芯动联科解读纪要" [ref=e270] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU2NTU5OTE4MQ==&mid=2247488293&idx=4&sn=1bb2cf2b49832f31a0a3d99bc3aec27d&chksm=fdb1564cec620e8b10df5967efe85491ed454b9a741a9dbad3691ece57ac80c0a5c77331095b#rd
+                  - link "Q:能否简要介绍公司的业务情况和未来规划?A:公司基于半导体行业积累,在MEMS传感器领域具备核心技术,并在2018-2019年突破了高性能的MEMS陀螺仪量产。公司销售费用率在2019-2022年基本上维持稳定,销售人员需求并不是特别大。公司未来积极拓展自动驾驶领域,销售费用也将持续提升。同时,公司研发费用和管理费用基本上维持一个较高水平,主要是因为公司重视技术研发工作,并且高性能的MEMS传感..." [ref=e271] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU2NTU5OTE4MQ==&mid=2247488293&idx=4&sn=1bb2cf2b49832f31a0a3d99bc3aec27d&chksm=fdb1564cec620e8b10df5967efe85491ed454b9a741a9dbad3691ece57ac80c0a5c77331095b#rd
+                    - paragraph [ref=e272]:
+                      - text: Q:能否简要介绍公司的业务情况和未来规划?A:公司基于半导体行业积累,在MEMS传感器领域具备核心技术,并在2018-2019年突破了高性能的MEMS陀螺仪量产。公司销售费用率在2019-2022年基本上维持稳定,销售人员需求并不是特别大。公司未来积极拓展自
+                      - emphasis [ref=e273]: 动
+                      - text: 驾驶领域,销售费用也将持续提升。同时,公司研发费用和管理费用基本上维持一个较高水平,主要是因为公司重视技术研发工作,并且高性能的MEMS传感...
+                - link [ref=e274] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzU2NTU5OTE4MQ==&mid=2247488293&idx=4&sn=1bb2cf2b49832f31a0a3d99bc3aec27d&chksm=fdb1564cec620e8b10df5967efe85491ed454b9a741a9dbad3691ece57ac80c0a5c77331095b#rd
+          - listitem [ref=e277]:
+            - article [ref=e278]:
+              - generic [ref=e279]:
+                - generic [ref=e280]:
+                  - link "注会扬帆说财经 http://mp.weixin.qq.com 2024-03-21" [ref=e281] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwNzU3Mzc3OQ==&mid=2247484607&idx=2&sn=b3fced09d4e300af7e414587880eba1f&chksm=c1b2a99aef1ae60291f9a02332df18d8c6d62de5ac937b1ccae2914444e1decde300399657a3#rd
+                    - generic [ref=e285]:
+                      - generic [ref=e287]: 注会扬帆说财经
+                      - generic [ref=e288]:
+                        - generic [ref=e289]: http://mp.weixin.qq.com
+                        - generic [ref=e291]: 2024-03-21
+                  - link "IUM惯性导航上市公司芯动联科解析,拓展自动驾驶/人形机器人领域" [ref=e292] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwNzU3Mzc3OQ==&mid=2247484607&idx=2&sn=b3fced09d4e300af7e414587880eba1f&chksm=c1b2a99aef1ae60291f9a02332df18d8c6d62de5ac937b1ccae2914444e1decde300399657a3#rd
+                  - link "IMU惯导军工导航级别上市公司芯动联科介绍" [ref=e293] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwNzU3Mzc3OQ==&mid=2247484607&idx=2&sn=b3fced09d4e300af7e414587880eba1f&chksm=c1b2a99aef1ae60291f9a02332df18d8c6d62de5ac937b1ccae2914444e1decde300399657a3#rd
+                    - paragraph [ref=e294]:
+                      - emphasis [ref=e295]: IMU
+                      - text: 惯导军工导航级别上市公司
+                      - emphasis [ref=e296]: 芯动联科
+                      - text: 介绍
+                - link [ref=e297] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzkwNzU3Mzc3OQ==&mid=2247484607&idx=2&sn=b3fced09d4e300af7e414587880eba1f&chksm=c1b2a99aef1ae60291f9a02332df18d8c6d62de5ac937b1ccae2914444e1decde300399657a3#rd
+          - listitem [ref=e300]:
+            - article [ref=e301]:
+              - generic [ref=e302]:
+                - generic [ref=e303]:
+                  - link "MEMS http://mp.weixin.qq.com 2025-03-31" [ref=e304] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657390511&idx=3&sn=e132faa3b14880ab96e03bd054c83dcd&chksm=bc1f488556c7dcdc3a94d8c2f1d5a6ae1eb75d384ac1fde74b331ba9867da4528b105772696d#rd
+                    - generic [ref=e308]:
+                      - generic [ref=e310]: MEMS
+                      - generic [ref=e311]:
+                        - generic [ref=e312]: http://mp.weixin.qq.com
+                        - generic [ref=e314]: 2025-03-31
+                  - link "芯动联科:集中精力研发车用六轴IMU芯片,谐振式加速度计实现量产" [ref=e315] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657390511&idx=3&sn=e132faa3b14880ab96e03bd054c83dcd&chksm=bc1f488556c7dcdc3a94d8c2f1d5a6ae1eb75d384ac1fde74b331ba9867da4528b105772696d#rd
+                  - 'link "据麦姆斯咨询报道,近期,安徽芯动联科微系统股份有限公司(简称:芯动联科)举行投资者关系活动,公司董事会秘书林明参加交流,具体如下:1、公司概况介绍如下: 芯动联科主营业务为高性能硅基MEMS惯性传感器的研发、测试与销售,公司已形成自主知识产权的高性能MEMS惯性传感器产品体系并批量生产及应用,在MEMS惯性传感器芯片设计、MEMS工艺方案开发、封装与测试等主要环节形成了技术闭环,建立了完整的业务流..." [ref=e316] [cursor=pointer]':
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657390511&idx=3&sn=e132faa3b14880ab96e03bd054c83dcd&chksm=bc1f488556c7dcdc3a94d8c2f1d5a6ae1eb75d384ac1fde74b331ba9867da4528b105772696d#rd
+                    - paragraph [ref=e317]:
+                      - text: 据麦姆斯咨询报道,近期,安徽
+                      - emphasis [ref=e318]: 芯动联科
+                      - text: "微系统股份有限公司(简称:"
+                      - emphasis [ref=e319]: 芯动联科
+                      - text: )举行投资者关系活
+                      - emphasis [ref=e320]: 动
+                      - text: ",公司董事会秘书林明参加交流,具体如下:1、公司概况介绍如下:"
+                      - emphasis [ref=e321]: 芯
+                      - text: 动
+                      - emphasis [ref=e322]: 联科
+                      - text: 主营业务为高性能硅基MEMS惯性传感器的研发、测试与销售,公司已形成自主知识产权的高性能MEMS惯性传感器产品体系并批量生产及应用,在MEMS惯性传感器芯片设计、MEMS工艺方案开发、封装与测试等主要环节形成了技术闭环,建立了完整的业务流...
+                - link [ref=e323] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657390511&idx=3&sn=e132faa3b14880ab96e03bd054c83dcd&chksm=bc1f488556c7dcdc3a94d8c2f1d5a6ae1eb75d384ac1fde74b331ba9867da4528b105772696d#rd
+          - listitem [ref=e326]:
+            - article [ref=e327]:
+              - generic [ref=e328]:
+                - generic [ref=e329]:
+                  - link "MEMS http://mp.weixin.qq.com 2024-05-09" [ref=e330] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657357402&idx=3&sn=fa46d65a36aa94a0183a2bc3c5acd2f3&chksm=bc92c9b7a47d3775e1d03878b9ff0bf1c69fcd735cc024777842424f598b06a913846372261e#rd
+                    - generic [ref=e334]:
+                      - generic [ref=e336]: MEMS
+                      - generic [ref=e337]:
+                        - generic [ref=e338]: http://mp.weixin.qq.com
+                        - generic [ref=e340]: 2024-05-09
+                  - link "芯动联科:MEMS陀螺仪营收持续增长,去年IMU营收翻倍" [ref=e341] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657357402&idx=3&sn=fa46d65a36aa94a0183a2bc3c5acd2f3&chksm=bc92c9b7a47d3775e1d03878b9ff0bf1c69fcd735cc024777842424f598b06a913846372261e#rd
+                  - link "芯动联科MEMS传感器芯片已达到导航级精度，主要技术指标与国际主流厂商处于同一梯队，在高性能硅基MEMS惯性传感器领域填补了国内空白。" [ref=e342] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657357402&idx=3&sn=fa46d65a36aa94a0183a2bc3c5acd2f3&chksm=bc92c9b7a47d3775e1d03878b9ff0bf1c69fcd735cc024777842424f598b06a913846372261e#rd
+                    - paragraph [ref=e343]:
+                      - emphasis [ref=e344]: 芯动联科
+                      - text: MEMS传感器
+                      - emphasis [ref=e345]: 芯
+                      - text: 片已达到导航级精度，主要技术指标与国际主流厂商处于同一梯队，在高性能硅基MEMS惯性传感器领域填补了国内空白。
+                - link [ref=e346] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657357402&idx=3&sn=fa46d65a36aa94a0183a2bc3c5acd2f3&chksm=bc92c9b7a47d3775e1d03878b9ff0bf1c69fcd735cc024777842424f598b06a913846372261e#rd
+          - listitem [ref=e349]:
+            - article [ref=e350]:
+              - generic [ref=e351]:
+                - generic [ref=e352]:
+                  - link "MEMS http://mp.weixin.qq.com 2024-03-08" [ref=e353] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657350521&idx=5&sn=65ee734193c5c5323bd052de427abded&chksm=bc9ddcbb931678eff7a25de49cad0ea3f642f3308d3459f6eb058a25e2294d4f28fde3669222#rd
+                    - generic [ref=e357]:
+                      - generic [ref=e359]: MEMS
+                      - generic [ref=e360]:
+                        - generic [ref=e361]: http://mp.weixin.qq.com
+                        - generic [ref=e363]: 2024-03-08
+                  - link "芯动联科:2023年业绩高增长,继续投入MEMS IMU研发" [ref=e364] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657350521&idx=5&sn=65ee734193c5c5323bd052de427abded&chksm=bc9ddcbb931678eff7a25de49cad0ea3f642f3308d3459f6eb058a25e2294d4f28fde3669222#rd
+                  - link "芯动联科已提前布局自动驾驶中惯性导航相关技术，并开展IMU产品研发工作，携手合作伙伴推动国产惯导系统的成熟和应用，助力我国汽车产业加速迈进自动驾驶时代。" [ref=e365] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657350521&idx=5&sn=65ee734193c5c5323bd052de427abded&chksm=bc9ddcbb931678eff7a25de49cad0ea3f642f3308d3459f6eb058a25e2294d4f28fde3669222#rd
+                    - paragraph [ref=e366]:
+                      - emphasis [ref=e367]: 芯动联科
+                      - text: 已提前布局自
+                      - emphasis [ref=e368]: 动
+                      - text: 驾驶中惯性导航相关技术，并开展
+                      - emphasis [ref=e369]: IMU
+                      - text: 产品研发工作，携手合作伙伴推
+                      - emphasis [ref=e370]: 动
+                      - text: 国产惯导系统的成熟和应用，助力我国汽车产业加速迈进自动驾驶时代。
+                - link [ref=e371] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657350521&idx=5&sn=65ee734193c5c5323bd052de427abded&chksm=bc9ddcbb931678eff7a25de49cad0ea3f642f3308d3459f6eb058a25e2294d4f28fde3669222#rd
+          - listitem [ref=e374]:
+            - article [ref=e375]:
+              - generic [ref=e376]:
+                - generic [ref=e377]:
+                  - link "电子发烧友网 http://mp.weixin.qq.com 2025-09-23" [ref=e378] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY4OTA0MDQ5NQ==&mid=2247601158&idx=8&sn=3bf43aad036da68d8152bc45477b618d&chksm=f2984d13c6fe028e24ddd617f5b7a4ddc3dd20e91852dd20c6c1d036893600c269eab33ec4a5#rd
+                    - generic [ref=e382]:
+                      - generic [ref=e384]: 电子发烧友网
+                      - generic [ref=e385]:
+                        - generic [ref=e386]: http://mp.weixin.qq.com
+                        - generic [ref=e388]: 2025-09-23
+                  - link "保持平衡及运动控制:人形机器人 IMU 芯片推荐" [ref=e389] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY4OTA0MDQ5NQ==&mid=2247601158&idx=8&sn=3bf43aad036da68d8152bc45477b618d&chksm=f2984d13c6fe028e24ddd617f5b7a4ddc3dd20e91852dd20c6c1d036893600c269eab33ec4a5#rd
+                  - link "电子发烧友网综合报道，目前，人形机器人对 IMU（惯性测量单元）芯片的需求主要集中在高实时性、高精度、小尺寸、" [ref=e390] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY4OTA0MDQ5NQ==&mid=2247601158&idx=8&sn=3bf43aad036da68d8152bc45477b618d&chksm=f2984d13c6fe028e24ddd617f5b7a4ddc3dd20e91852dd20c6c1d036893600c269eab33ec4a5#rd
+                    - paragraph [ref=e391]:
+                      - text: 电子发烧友网综合报道，目前，人形机器人对
+                      - emphasis [ref=e392]: IMU
+                      - text: （惯性测量单元）
+                      - emphasis [ref=e393]: 芯
+                      - text: 片的需求主要集中在高实时性、高精度、小尺寸、
+                - link [ref=e394] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzY4OTA0MDQ5NQ==&mid=2247601158&idx=8&sn=3bf43aad036da68d8152bc45477b618d&chksm=f2984d13c6fe028e24ddd617f5b7a4ddc3dd20e91852dd20c6c1d036893600c269eab33ec4a5#rd
+          - listitem [ref=e397]:
+            - article [ref=e398]:
+              - generic [ref=e399]:
+                - generic [ref=e400]:
+                  - link "奇正投研 http://mp.weixin.qq.com 2026-10-29" [ref=e401] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY5ODI2NjQxNw==&mid=2247486364&idx=1&sn=32b0e731ebe3833aec7a12b17b3847f2&chksm=f5c49568bc7bff324a52ec4302e7d6e59cf8efee18af352ae0ad2a93846eafa2e9ccf1faf157#rd
+                    - generic [ref=e405]:
+                      - generic [ref=e407]: 奇正投研
+                      - generic [ref=e408]:
+                        - generic [ref=e409]: http://mp.weixin.qq.com
+                        - generic [ref=e411]: 2026-10-29
+                  - link "第140期|拆解上市公司:芯动联科" [ref=e412] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY5ODI2NjQxNw==&mid=2247486364&idx=1&sn=32b0e731ebe3833aec7a12b17b3847f2&chksm=f5c49568bc7bff324a52ec4302e7d6e59cf8efee18af352ae0ad2a93846eafa2e9ccf1faf157#rd
+                  - link "公司为国内高性能MEMS惯性传感器稀缺龙头，叠加六轴IMU芯片、MEMS时钟、商业航天卫星配套、低空经济适航卡位四大核心增量，以及全链条自主工艺与央企院所客户粘性，成长弹性与确定性兼具，是A股稀缺的具备导航级MEMS工艺闭环+国产替代卡位的标的。" [ref=e413] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzY5ODI2NjQxNw==&mid=2247486364&idx=1&sn=32b0e731ebe3833aec7a12b17b3847f2&chksm=f5c49568bc7bff324a52ec4302e7d6e59cf8efee18af352ae0ad2a93846eafa2e9ccf1faf157#rd
+                    - paragraph [ref=e414]:
+                      - text: 公司为国内高性能MEMS惯性传感器稀缺龙头，叠加六轴
+                      - emphasis [ref=e415]: IMU芯
+                      - text: 片、MEMS时钟、商业航天卫星配套、低空经济适航卡位四大核心增量，以及全链条自主工艺与央企院所客户粘性，成长弹性与确定性兼具，是A股稀缺的具备导航级MEMS工艺闭环+国产替代卡位的标的。
+                - link [ref=e416] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzY5ODI2NjQxNw==&mid=2247486364&idx=1&sn=32b0e731ebe3833aec7a12b17b3847f2&chksm=f5c49568bc7bff324a52ec4302e7d6e59cf8efee18af352ae0ad2a93846eafa2e9ccf1faf157#rd
+          - listitem [ref=e419]:
+            - article [ref=e420]:
+              - generic [ref=e421]:
+                - generic [ref=e422]:
+                  - link "A little IC http://mp.weixin.qq.com 2025-09-21" [ref=e423] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NDc0ODg3OQ==&mid=2247485219&idx=1&sn=5f1a6702ff5cf98ed1702838f46763b8&chksm=c29c5203379ce4930b6b4c6df97d71d0adb81c65eecf4859ca537607f5042b5db78488c4ce69#rd
+                    - generic [ref=e427]:
+                      - generic [ref=e429]: A little IC
+                      - generic [ref=e430]:
+                        - generic [ref=e431]: http://mp.weixin.qq.com
+                        - generic [ref=e433]: 2025-09-21
+                  - link "芯动联科(688582)产品线梳理" [ref=e434] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NDc0ODg3OQ==&mid=2247485219&idx=1&sn=5f1a6702ff5cf98ed1702838f46763b8&chksm=c29c5203379ce4930b6b4c6df97d71d0adb81c65eecf4859ca537607f5042b5db78488c4ce69#rd
+                  - link "芯动联科的产品线主要围绕高性能硅基MEMS惯性传感器展开,涵盖MEMS陀螺仪、MEMS加速度计、惯性测量单元(IMU)及压力传感器等核心产品,以下是详细介绍:1. MEMS陀螺仪核心功能:用于精确测量物体的角速度,是公司营收的主要来源(占比约86%)。技术优势:采用SOI体硅工艺,零偏稳定性可达≤0.05°/h(如33系列HC-L1型号),性能接近国际主流产品,兼具小型化、低成本优势。应用场景:广..." [ref=e435] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NDc0ODg3OQ==&mid=2247485219&idx=1&sn=5f1a6702ff5cf98ed1702838f46763b8&chksm=c29c5203379ce4930b6b4c6df97d71d0adb81c65eecf4859ca537607f5042b5db78488c4ce69#rd
+                    - paragraph [ref=e436]:
+                      - emphasis [ref=e437]: 芯动联科
+                      - text: 的产品线主要围绕高性能硅基MEMS惯性传感器展开,涵盖MEMS陀螺仪、MEMS加速度计、惯性测量单元(
+                      - emphasis [ref=e438]: IMU
+                      - text: )及压力传感器等核心产品,以下是详细介绍:1.
+                      - emphasis [ref=e439]
+                      - text: MEMS陀螺仪核心功能:用于精确测量物体的角速度,是公司营收的主要来源(占比约86%)。技术优势:采用SOI体硅工艺,零偏稳定性可达≤0.05°/h(如33系列HC-L1型号),性能接近国际主流产品,兼具小型化、低成本优势。应用场景:广...
+                - link [ref=e440] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NDc0ODg3OQ==&mid=2247485219&idx=1&sn=5f1a6702ff5cf98ed1702838f46763b8&chksm=c29c5203379ce4930b6b4c6df97d71d0adb81c65eecf4859ca537607f5042b5db78488c4ce69#rd
+          - listitem [ref=e443]:
+            - article [ref=e444]:
+              - generic [ref=e445]:
+                - generic [ref=e446]:
+                  - link "艳丽Talk http://mp.weixin.qq.com 2026-06-06" [ref=e447] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzAwNjExNjU3OA==&mid=2650451320&idx=1&sn=7039e1e03da0678061460c68cbf651f8&chksm=82a5fa55ec9c0b2fea6efa6b13906d5e81d72086e53a19f7c32bcb5bb389622f29e375456d90#rd
+                    - generic [ref=e451]:
+                      - generic [ref=e453]: 艳丽Talk
+                      - generic [ref=e454]:
+                        - generic [ref=e455]: http://mp.weixin.qq.com
+                        - generic [ref=e457]: 2026-06-06
+                  - link "艳丽|芯动联科" [ref=e458] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzAwNjExNjU3OA==&mid=2650451320&idx=1&sn=7039e1e03da0678061460c68cbf651f8&chksm=82a5fa55ec9c0b2fea6efa6b13906d5e81d72086e53a19f7c32bcb5bb389622f29e375456d90#rd
+                  - link "一家公司在全球最大手机市场的图像传感器供应链里，用二十年时间从无到有，做到出货量全球前列——这件事本身，就需要对技术的深度理解和在商业层面的极度耐心同时在线。" [ref=e459] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzAwNjExNjU3OA==&mid=2650451320&idx=1&sn=7039e1e03da0678061460c68cbf651f8&chksm=82a5fa55ec9c0b2fea6efa6b13906d5e81d72086e53a19f7c32bcb5bb389622f29e375456d90#rd
+                    - paragraph [ref=e460]: 一家公司在全球最大手机市场的图像传感器供应链里，用二十年时间从无到有，做到出货量全球前列——这件事本身，就需要对技术的深度理解和在商业层面的极度耐心同时在线。
+                - link [ref=e461] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzAwNjExNjU3OA==&mid=2650451320&idx=1&sn=7039e1e03da0678061460c68cbf651f8&chksm=82a5fa55ec9c0b2fea6efa6b13906d5e81d72086e53a19f7c32bcb5bb389622f29e375456d90#rd
+          - listitem [ref=e464]:
+            - article [ref=e465]:
+              - generic [ref=e466]:
+                - generic [ref=e467]:
+                  - link "胖胖的阿皮 http://mp.weixin.qq.com 2026-04-13" [ref=e468] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzYzODI4NjYxMA==&mid=2247488647&idx=1&sn=702b9a4eb5617603fa748692b4decd1b&chksm=f1b04343101e8c02ec252f6e2dd6f6b443b8fb13e508b32319565040bdb644e76951bd5cbacc#rd
+                    - generic [ref=e472]:
+                      - generic [ref=e474]: 胖胖的阿皮
+                      - generic [ref=e475]:
+                        - generic [ref=e476]: http://mp.weixin.qq.com
+                        - generic [ref=e478]: 2026-04-13
+                  - link "芯动联科(非常优秀的公司)" [ref=e479] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzYzODI4NjYxMA==&mid=2247488647&idx=1&sn=702b9a4eb5617603fa748692b4decd1b&chksm=f1b04343101e8c02ec252f6e2dd6f6b443b8fb13e508b32319565040bdb644e76951bd5cbacc#rd
+                  - link "MEMS惯性传感器因为技术的迭代，精度越来越高了，已经可以做到战术级、导航级，MEMS的导航级传感器在精度上基本已经接近光纤传感器的战术级，只不过是说在某些区域的环境适应性、稳定性、成熟度之类会差很多" [ref=e480] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzYzODI4NjYxMA==&mid=2247488647&idx=1&sn=702b9a4eb5617603fa748692b4decd1b&chksm=f1b04343101e8c02ec252f6e2dd6f6b443b8fb13e508b32319565040bdb644e76951bd5cbacc#rd
+                    - paragraph [ref=e481]: MEMS惯性传感器因为技术的迭代，精度越来越高了，已经可以做到战术级、导航级，MEMS的导航级传感器在精度上基本已经接近光纤传感器的战术级，只不过是说在某些区域的环境适应性、稳定性、成熟度之类会差很多
+                - link [ref=e482] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzYzODI4NjYxMA==&mid=2247488647&idx=1&sn=702b9a4eb5617603fa748692b4decd1b&chksm=f1b04343101e8c02ec252f6e2dd6f6b443b8fb13e508b32319565040bdb644e76951bd5cbacc#rd
+          - listitem [ref=e485]:
+            - article [ref=e486]:
+              - generic [ref=e487]:
+                - generic [ref=e488]:
+                  - link "芯动联科 http://mp.weixin.qq.com 2026-05-21" [ref=e489] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg4NTkwMDcyNA==&mid=2247483845&idx=1&sn=ff1063a518343869953c96426de3c060&chksm=ceca5ba863629cbd58092ff0486614fdf092bd499f37656e235ce7c3528550565a0747806a18#rd
+                    - generic [ref=e493]:
+                      - generic [ref=e495]: 芯动联科
+                      - generic [ref=e496]:
+                        - generic [ref=e497]: http://mp.weixin.qq.com
+                        - generic [ref=e499]: 2026-05-21
+                  - link "芯动联科推出高精度MEMS数字检波器MAX500,专为“强震B级”标准设计" [ref=e500] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg4NTkwMDcyNA==&mid=2247483845&idx=1&sn=ff1063a518343869953c96426de3c060&chksm=ceca5ba863629cbd58092ff0486614fdf092bd499f37656e235ce7c3528550565a0747806a18#rd
+                  - link "在地震监测、烈度速报、结构健康监测和工业振动测量领域,对高精度、低噪声、低功耗加速度计的需求不断提升。传统伺服式加速度计(如力平衡型传感器)性能优异,但体积大、功耗高、成本昂贵,难以兼顾大规模部署的经济性与稳定性。随着MEMS技术的成熟,微型化、高可靠性的加速度计逐步展现出替代传统方案的潜力。芯动联科此次推出的 MAX500,正是这一趋势下的具体落地。产品核心性能低噪声:0.1Hz~500Hz范围..." [ref=e501] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg4NTkwMDcyNA==&mid=2247483845&idx=1&sn=ff1063a518343869953c96426de3c060&chksm=ceca5ba863629cbd58092ff0486614fdf092bd499f37656e235ce7c3528550565a0747806a18#rd
+                    - paragraph [ref=e502]:
+                      - text: 在地震监测、烈度速报、结构健康监测和工业振
+                      - emphasis [ref=e503]: 动
+                      - text: 测量领域,对高精度、低噪声、低功耗加速度计的需求不断提升。传统伺服式加速度计(如力平衡型传感器)性能优异,但体积大、功耗高、成本昂贵,难以兼顾大规模部署的经济性与稳定性。随着MEMS技术的成熟,微型化、高可靠性的加速度计逐步展现出替代传统方案的潜力。
+                      - emphasis [ref=e504]: 芯动联科
+                      - text: 此次推出的
+                      - emphasis [ref=e505]
+                      - text: MAX500,正是这一趋势下的具体落地。产品核心性能低噪声:0.1Hz~500Hz范围...
+                - link [ref=e506] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=Mzg4NTkwMDcyNA==&mid=2247483845&idx=1&sn=ff1063a518343869953c96426de3c060&chksm=ceca5ba863629cbd58092ff0486614fdf092bd499f37656e235ce7c3528550565a0747806a18#rd
+          - listitem [ref=e509]:
+            - article [ref=e510]:
+              - generic [ref=e511]:
+                - generic [ref=e512]:
+                  - link "2099战略 http://mp.weixin.qq.com 2026-08-15" [ref=e513] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwOTMyMjc4NA==&mid=2247491026&idx=2&sn=9734579ea972df14dab32639e6ac3e5c&chksm=c0c79cddd5d1b5a4aa44de4da0e01b07eed6b3422aefe47e77e73f202ee053ce17cde3dc499e#rd
+                    - generic [ref=e517]:
+                      - generic [ref=e519]: 2099战略
+                      - generic [ref=e520]:
+                        - generic [ref=e521]: http://mp.weixin.qq.com
+                        - generic [ref=e523]: 2026-08-15
+                  - link "芯动联科|高性能硅基MEMS惯性传感器" [ref=e524] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwOTMyMjc4NA==&mid=2247491026&idx=2&sn=9734579ea972df14dab32639e6ac3e5c&chksm=c0c79cddd5d1b5a4aa44de4da0e01b07eed6b3422aefe47e77e73f202ee053ce17cde3dc499e#rd
+                  - link "85%毛利率的\"卡脖子\"冠军,一季度净利润只剩255万先说结论芯动联科(688582)是一家真正稀缺的公司:高性能硅基MEMS惯性传感器,毛利率85.77%,净利率57.93%,五年收入和利润复合增速都超过30%,国内几乎没有能量产的同等竞品。这些都是真的。但现在三个矛盾在互相打架:2026年一季度营收同比腰斩41.86%、归母净利润暴跌94.25%只剩255万元,是\"下游节奏\"而非\"需求见顶\";..." [ref=e525] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzkwOTMyMjc4NA==&mid=2247491026&idx=2&sn=9734579ea972df14dab32639e6ac3e5c&chksm=c0c79cddd5d1b5a4aa44de4da0e01b07eed6b3422aefe47e77e73f202ee053ce17cde3dc499e#rd
+                    - paragraph [ref=e526]:
+                      - text: 85%毛利率的"卡脖子"冠军,一季度净利润只剩255万先说结论
+                      - emphasis [ref=e527]: 芯动联科
+                      - text: (688582)是一家真正稀缺的公司:高性能硅基MEMS惯性传感器,毛利率85.77%,净利率57.93%,五年收入和利润复合增速都超过30%,国内几乎没有能量产的同等竞品。这些都是真的。但现在三个矛盾在互相打架:2026年一季度营收同比腰斩41.86%、归母净利润暴跌94.25%只剩255万元,是"下游节奏"而非"需求见顶";...
+                - link [ref=e528] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzkwOTMyMjc4NA==&mid=2247491026&idx=2&sn=9734579ea972df14dab32639e6ac3e5c&chksm=c0c79cddd5d1b5a4aa44de4da0e01b07eed6b3422aefe47e77e73f202ee053ce17cde3dc499e#rd
+          - listitem [ref=e531]:
+            - article [ref=e532]:
+              - generic [ref=e533]:
+                - generic [ref=e534]:
+                  - link "开学记 http://mp.weixin.qq.com 2026-10-27" [ref=e535] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg3MTY5NzQzMA==&mid=2247484329&idx=1&sn=55afc74259014ba9fd404daefe095901&chksm=cff80ae4d16a385a07017876953c4e13a4456b7443a1352f835ab5bb3ea7f80167f5861931ef#rd
+                    - generic [ref=e539]:
+                      - generic [ref=e541]: 开学记
+                      - generic [ref=e542]:
+                        - generic [ref=e543]: http://mp.weixin.qq.com
+                        - generic [ref=e545]: 2026-10-27
+                  - link "如何看芯动联科三季报?业绩承压是订单节奏扰动,研发逆势加码布局长期破局" [ref=e546] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg3MTY5NzQzMA==&mid=2247484329&idx=1&sn=55afc74259014ba9fd404daefe095901&chksm=cff80ae4d16a385a07017876953c4e13a4456b7443a1352f835ab5bb3ea7f80167f5861931ef#rd
+                  - link "当前属于研发投入阵痛期，业绩波动是商业模式特征，非基本面失效。后续重点跟踪：单片陀螺定型及批量试产、六轴 IMU 定点与车规认证落地、工业传感新品放量、标定平台带来长期成本优化。风险集中在新品迭代不及预期、低空 / 车载落地节奏延后。" [ref=e547] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzg3MTY5NzQzMA==&mid=2247484329&idx=1&sn=55afc74259014ba9fd404daefe095901&chksm=cff80ae4d16a385a07017876953c4e13a4456b7443a1352f835ab5bb3ea7f80167f5861931ef#rd
+                    - paragraph [ref=e548]:
+                      - text: 当前属于研发投入阵痛期，业绩波
+                      - emphasis [ref=e549]: 动
+                      - text: 是商业模式特征，非基本面失效。后续重点跟踪：单片陀螺定型及批量试产、六轴
+                      - emphasis [ref=e550]: IMU
+                      - text: 定点与车规认证落地、工业传感新品放量、标定平台带来长期成本优化。风险集中在新品迭代不及预期、低空
+                      - emphasis [ref=e551]
+                      - text: / 车载落地节奏延后。
+                - link [ref=e552] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=Mzg3MTY5NzQzMA==&mid=2247484329&idx=1&sn=55afc74259014ba9fd404daefe095901&chksm=cff80ae4d16a385a07017876953c4e13a4456b7443a1352f835ab5bb3ea7f80167f5861931ef#rd
+          - listitem [ref=e555]:
+            - article [ref=e556]:
+              - generic [ref=e557]:
+                - generic [ref=e558]:
+                  - link "MEMS http://mp.weixin.qq.com 2026-10-28" [ref=e559] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657428377&idx=5&sn=cec98aa3f96b17031b082a396b33c21c&chksm=bc249826f03d39bc8747196def645f11874ece9fe90c8e1850eebd826c88e464272e04de2cd0#rd
+                    - generic [ref=e563]:
+                      - generic [ref=e565]: MEMS
+                      - generic [ref=e566]:
+                        - generic [ref=e567]: http://mp.weixin.qq.com
+                        - generic [ref=e569]: 2026-10-28
+                  - link "载誉前行!芯动联科首次入选中国MEMS十强" [ref=e570] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657428377&idx=5&sn=cec98aa3f96b17031b082a396b33c21c&chksm=bc249826f03d39bc8747196def645f11874ece9fe90c8e1850eebd826c88e464272e04de2cd0#rd
+                  - link "芯动联科基于MEMS行业积累，独创的微纳结构设计，采纳先进的MEMS工艺，特有的封装方案及现代化的管理模式和完善的人才积累，融合集成电路与传统高端惯性行业，促进惯性传感器、压力传感器等传感器向智能化、微型化、易用化、本土化、IC化发展。" [ref=e571] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657428377&idx=5&sn=cec98aa3f96b17031b082a396b33c21c&chksm=bc249826f03d39bc8747196def645f11874ece9fe90c8e1850eebd826c88e464272e04de2cd0#rd
+                    - paragraph [ref=e572]:
+                      - emphasis [ref=e573]: 芯动联科
+                      - text: 基于MEMS行业积累，独创的微纳结构设计，采纳先进的MEMS工艺，特有的封装方案及现代化的管理模式和完善的人才积累，融合集成电路与传统高端惯性行业，促进惯性传感器、压力传感器等传感器向智能化、微型化、易用化、本土化、IC化发展。
+                - link [ref=e574] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MjM5NTQzNjk2MA==&mid=2657428377&idx=5&sn=cec98aa3f96b17031b082a396b33c21c&chksm=bc249826f03d39bc8747196def645f11874ece9fe90c8e1850eebd826c88e464272e04de2cd0#rd
+          - listitem [ref=e577]:
+            - article [ref=e578]:
+              - generic [ref=e579]:
+                - generic [ref=e580]:
+                  - link "kroos的投研笔记 http://mp.weixin.qq.com 2026-04-28" [ref=e581] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk3NTcyNzczMQ==&mid=2247485596&idx=1&sn=4e79f7c079017fb6ecebf80897c7e6a2&chksm=c5c5cdcd1fdd1401b5d62951a57bbc5bdf9d51dffdf03f206bb1604328465d6b95e7f268d7ec#rd
+                    - generic [ref=e585]:
+                      - generic [ref=e587]: kroos的投研笔记
+                      - generic [ref=e588]:
+                        - generic [ref=e589]: http://mp.weixin.qq.com
+                        - generic [ref=e591]: 2026-04-28
+                  - link "“卫星的神经”:芯动联科如何凭一颗“MEMS芯片”,卡位商业航天最核心的“感知器官”?" [ref=e592] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk3NTcyNzczMQ==&mid=2247485596&idx=1&sn=4e79f7c079017fb6ecebf80897c7e6a2&chksm=c5c5cdcd1fdd1401b5d62951a57bbc5bdf9d51dffdf03f206bb1604328465d6b95e7f268d7ec#rd
+                  - link "在商业航天产业链的宏大图谱中，火箭发动机、卫星平台、星座运营等“大块头”往往吸引着最多的目光。然而，有一类产" [ref=e593] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk3NTcyNzczMQ==&mid=2247485596&idx=1&sn=4e79f7c079017fb6ecebf80897c7e6a2&chksm=c5c5cdcd1fdd1401b5d62951a57bbc5bdf9d51dffdf03f206bb1604328465d6b95e7f268d7ec#rd
+                    - paragraph [ref=e594]:
+                      - text: 在商业航天产业链的宏大图谱中，火箭发
+                      - emphasis [ref=e595]: 动
+                      - text: 机、卫星平台、星座运营等“大块头”往往吸引着最多的目光。然而，有一类产
+                - link [ref=e596] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=Mzk3NTcyNzczMQ==&mid=2247485596&idx=1&sn=4e79f7c079017fb6ecebf80897c7e6a2&chksm=c5c5cdcd1fdd1401b5d62951a57bbc5bdf9d51dffdf03f206bb1604328465d6b95e7f268d7ec#rd
+          - listitem [ref=e599]:
+            - article [ref=e600]:
+              - generic [ref=e601]:
+                - generic [ref=e602]:
+                  - link "东北通信科技最前沿 http://mp.weixin.qq.com 2023-08-13" [ref=e603] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NjUzMjIwNg==&mid=2247484205&idx=4&sn=55a1c2cb94eaf384f91104036ecf1d11&chksm=c29986d61663d9f95a7a23a663a5d238491f6c163771a4a1bb536047074795a39029782877cb#rd
+                    - generic [ref=e607]:
+                      - generic [ref=e609]: 东北通信科技最前沿
+                      - generic [ref=e610]:
+                        - generic [ref=e611]: http://mp.weixin.qq.com
+                        - generic [ref=e613]: 2023-08-13
+                  - link "【东北通信】芯动联科深度研究:匠“芯”独运、国产MEMS惯性传感器领军者" [ref=e614] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NjUzMjIwNg==&mid=2247484205&idx=4&sn=55a1c2cb94eaf384f91104036ecf1d11&chksm=c29986d61663d9f95a7a23a663a5d238491f6c163771a4a1bb536047074795a39029782877cb#rd
+                  - link "核心观点惯导核心器件MEMS陀螺仪性能指标达导航级精度水平,应用领域不断拓展。目前MEMS陀螺仪是消费电子惯性器件主要技术路线,战术级高端工业领域也有应用,但导航级MEMS路线仍相对较少。公司MEMS 陀螺仪在保持低成本、小体积、可批量生产优势的前提下,精度已达到光纤陀螺仪水平。公司陀螺仪33系列HC型号零偏稳定性达到0.05°/h、标度因数精度达到90ppm、角度随机游走达到0.05°/√h,核..." [ref=e615] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NjUzMjIwNg==&mid=2247484205&idx=4&sn=55a1c2cb94eaf384f91104036ecf1d11&chksm=c29986d61663d9f95a7a23a663a5d238491f6c163771a4a1bb536047074795a39029782877cb#rd
+                    - paragraph [ref=e616]:
+                      - text: 核心观点惯导核心器件MEMS陀螺仪性能指标达导航级精度水平,应用领域不断拓展。目前MEMS陀螺仪是消费电子惯性器件主要技术路线,战术级高端工业领域也有应用,但导航级MEMS路线仍相对较少。公司MEMS
+                      - emphasis [ref=e617]
+                      - text: 陀螺仪在保持低成本、小体积、可批量生产优势的前提下,精度已达到光纤陀螺仪水平。公司陀螺仪33系列HC型号零偏稳定性达到0.05°/h、标度因数精度达到90ppm、角度随机游走达到0.05°/√h,核...
+                - link [ref=e618] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=Mzk0NjUzMjIwNg==&mid=2247484205&idx=4&sn=55a1c2cb94eaf384f91104036ecf1d11&chksm=c29986d61663d9f95a7a23a663a5d238491f6c163771a4a1bb536047074795a39029782877cb#rd
+          - listitem [ref=e621]:
+            - article [ref=e622]:
+              - generic [ref=e623]:
+                - generic [ref=e624]:
+                  - link "win链长 http://mp.weixin.qq.com 2026-06-15" [ref=e625] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzI3Nzk4MTU3Mg==&mid=2247490441&idx=1&sn=d327b1524a411fbb800c2a63a11edea7&chksm=ea23830f416b1560129437131f120d87a1b7a47da10a68bfca3056eda0ba08df3c7f68ad8690#rd
+                    - generic [ref=e629]:
+                      - generic [ref=e631]: win链长
+                      - generic [ref=e632]:
+                        - generic [ref=e633]: http://mp.weixin.qq.com
+                        - generic [ref=e635]: 2026-06-15
+                  - link "硅基MEMS惯性传感器:产业链投资逻辑,关注芯动联科" [ref=e636] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzI3Nzk4MTU3Mg==&mid=2247490441&idx=1&sn=d327b1524a411fbb800c2a63a11edea7&chksm=ea23830f416b1560129437131f120d87a1b7a47da10a68bfca3056eda0ba08df3c7f68ad8690#rd
+                  - link "本公众号专注于“产业成长趋势”投资策略,会在第一时间整理核心产业和标的物投资逻辑,并及时分享,欢迎各位看官关注和指正。产业掘金,左手成长趋势&右手周期红利一、为什么这个节点关注,驱动投资的导火索是什么?当前正是关注硅基MEMS惯性传感器的关键节点,核心逻辑可概括为“国产替代加速+下游新应用爆发+资本市场持续催化”三个维度。(一)国产替代加速,高端市场迎来破局拐点长期以来,高性能MEMS惯性传感器被..." [ref=e637] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzI3Nzk4MTU3Mg==&mid=2247490441&idx=1&sn=d327b1524a411fbb800c2a63a11edea7&chksm=ea23830f416b1560129437131f120d87a1b7a47da10a68bfca3056eda0ba08df3c7f68ad8690#rd
+                    - paragraph [ref=e638]:
+                      - text: 本公众号专注于“产业成长趋势”投资策略,会在第一时间整理核心产业和标的物投资逻辑,并及时分享,欢迎各位看官关注和指正。产业掘金,左手成长趋势&右手周期红利一、为什么这个节点关注,驱
+                      - emphasis [ref=e639]: 动
+                      - text: 投资的导火索是什么?当前正是关注硅基MEMS惯性传感器的关键节点,核心逻辑可概括为“国产替代加速+下游新应用爆发+资本市场持续催化”三个维度。(一)国产替代加速,高端市场迎来破局拐点长期以来,高性能MEMS惯性传感器被...
+                - link [ref=e640] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzI3Nzk4MTU3Mg==&mid=2247490441&idx=1&sn=d327b1524a411fbb800c2a63a11edea7&chksm=ea23830f416b1560129437131f120d87a1b7a47da10a68bfca3056eda0ba08df3c7f68ad8690#rd
+          - listitem [ref=e643]:
+            - article [ref=e644]:
+              - generic [ref=e645]:
+                - generic [ref=e646]:
+                  - link "遠行观察 http://mp.weixin.qq.com 2025-12-12" [ref=e647] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU3NDg0MDg5Nw==&mid=2247484008&idx=1&sn=a6aa90086c43802ae588c9eeb2a6d7c6&chksm=fce102874a0b7f859de7e3946200e3d4e041aa2bbc3cf4e9c7709f8ae8edbae52e5ae34cc708#rd
+                    - generic [ref=e651]:
+                      - generic [ref=e653]: 遠行观察
+                      - generic [ref=e654]:
+                        - generic [ref=e655]: http://mp.weixin.qq.com
+                        - generic [ref=e657]: 2025-12-12
+                  - link "芯动联科(688582)-国内高精度mems惯性导航芯片王者,产品在卫星、无人机、自动驾驶、人形机器人领域得到广泛应用" [ref=e658] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU3NDg0MDg5Nw==&mid=2247484008&idx=1&sn=a6aa90086c43802ae588c9eeb2a6d7c6&chksm=fce102874a0b7f859de7e3946200e3d4e041aa2bbc3cf4e9c7709f8ae8edbae52e5ae34cc708#rd
+                  - link "国内高精度mems惯性导航芯片王者，产品在卫星、无人机、自动驾驶、人形机器人领域得到广泛应用" [ref=e659] [cursor=pointer]:
+                    - /url: http://mp.weixin.qq.com/s?__biz=MzU3NDg0MDg5Nw==&mid=2247484008&idx=1&sn=a6aa90086c43802ae588c9eeb2a6d7c6&chksm=fce102874a0b7f859de7e3946200e3d4e041aa2bbc3cf4e9c7709f8ae8edbae52e5ae34cc708#rd
+                    - paragraph [ref=e660]:
+                      - text: 国内高精度mems惯性导航
+                      - emphasis [ref=e661]: 芯
+                      - text: 片王者，产品在卫星、无人机、自
+                      - emphasis [ref=e662]: 动
+                      - text: 驾驶、人形机器人领域得到广泛应用
+                - link [ref=e663] [cursor=pointer]:
+                  - /url: http://mp.weixin.qq.com/s?__biz=MzU3NDg0MDg5Nw==&mid=2247484008&idx=1&sn=a6aa90086c43802ae588c9eeb2a6d7c6&chksm=fce102874a0b7f859de7e3946200e3d4e041aa2bbc3cf4e9c7709f8ae8edbae52e5ae34cc708#rd
+        - generic [ref=e668]: 已经到底啦
+  - alert [ref=e669]
+  - generic:
+    - region "Notifications"
