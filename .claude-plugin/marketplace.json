@@ -45,7 +45,7 @@
     },
     {
       "name": "writing-truth",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Reading & writing skills from Li Xiaolai's 《写作的真相》: dissect-author-mind (L1), logic-template-lens (L4), rhetoric-lens (L5).",
       "source": "./plugins/writing-truth",
       "category": "writing",

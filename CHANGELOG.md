@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add `writing-truth` 0.1.2 to the Codex marketplace. All three skills share the existing writing workflows, and the part-of-speech annotator generates standalone HTML in Codex.
 - Add `jack-work` 0.1.10 to the Codex CLI marketplace with shared skills, portable script paths, and interview confirmation on both clients.
 - Add the Codex CLI marketplace entry for `jack-prompting` 0.1.7, with shared `iyow` behavior, explicit invocation, and macOS installation instructions. (#42)
 - Verify in-place marketplace updates from one Git source across two test versions. (#43)

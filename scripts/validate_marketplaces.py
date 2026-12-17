@@ -20,6 +20,7 @@ EXPECTED_SKILLS = {
         "mechanism-walkthrough",
         "word-formatting",
     },
+    "writing-truth": {"dissect-author-mind", "logic-template-lens", "rhetoric-lens"},
 }
 CLAUDE_MARKETPLACE = ".claude-plugin/marketplace.json"
 CODEX_MARKETPLACE = ".agents/plugins/marketplace.json"

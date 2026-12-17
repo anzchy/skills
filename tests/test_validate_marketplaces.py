@@ -53,7 +53,7 @@ class MarketplaceValidation(unittest.TestCase):
     def test_current_pilot_ignores_claude_only_plugins(self):
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("passed for: jack-prompting, jack-work", result.stdout)
+        self.assertIn("passed for: jack-prompting, jack-work, writing-truth", result.stdout)
 
     def test_rejects_wrong_plugin_id(self):
         self.edit_json(CODEX_MANIFEST, lambda doc: doc.update(name="different"))
