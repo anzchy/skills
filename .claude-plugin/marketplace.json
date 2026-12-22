@@ -13,7 +13,7 @@
     {
       "name": "jack-prompting",
       "version": "0.1.7",
-      "description": "Prompt-side helpers used before any code: iyow restates the user's goal and the problem behind it in your own words, so misunderstandings surface before work starts.",
+      "description": "Prompt-side helpers used before any code: iyow restates the user's goal and the problem behind it in your own words, so misunderstandings surface before work starts; four-questions works through a problem, a message to send or a complaint received with 是什么 / 怎么样 / 为什么 / 怎么办.",
       "source": "./plugins/jack-prompting",
       "category": "productivity",
       "keywords": [
@@ -22,7 +22,9 @@
         "restate",
         "intent",
         "提问",
-        "复述"
+        "复述",
+        "四问",
+        "非暴力沟通"
       ]
     },
     {
