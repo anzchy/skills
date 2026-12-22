@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 
 EXPECTED_SKILLS = {
-    "jack-prompting": {"iyow"},
+    "jack-prompting": {"4q", "iyow"},
     "jack-work": {
         "expense-reimbursement",
         "interview-notes",

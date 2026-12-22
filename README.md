@@ -15,7 +15,7 @@ A **plugin marketplace** for Claude Code and Codex by [@anzchy](https://github.c
 
 | Plugin | Category | What's inside |
 |--------|----------|---------------|
-| [jack-prompting](./plugins/jack-prompting) | productivity | `iyow` — restate the user's goal in your own words before any work starts |
+| [jack-prompting](./plugins/jack-prompting) | productivity | `iyow` — restate the user's goal in your own words before any work starts · `4q` — think a matter through with 是什么 / 怎么样 / 为什么 / 怎么办: analysis, news, current affairs, research, reporting up, nonviolent communication |
 | [songy-course-exporter](./plugins/songy-course-exporter) | utility | export a Songy course (personal tool, installed disabled by default) |
 | [writing-truth](./plugins/writing-truth) | writing | `dissect-author-mind` (L1) · `logic-template-lens` (L4) · `rhetoric-lens` (L5) — from 《写作的真相》 |
 | [jack-work](./plugins/jack-work) | productivity | `interview-notes` — sync raw interview transcripts into one consolidated Q&A memo, additively · `jc-basic-report` — VC basic-information report as one self-contained HTML, with TOC, annotations and browser tests · `expense-reimbursement` — receipts → filled reimbursement forms with rule checks · `word-formatting` — audit and fix the Chinese typesetting of a .docx (2-character indent, table and caption rules), report-first and on a copy · `mechanism-walkthrough` — explain how a system or part works for a given reader, surfacing what a newcomer would not know to ask |
@@ -62,7 +62,7 @@ Start a new Codex session in any working directory. Type `$jack-prompting:iyow` 
 .claude-plugin/
   marketplace.json       # marketplace manifest; metadata.pluginRoot = ./plugins
 plugins/
-  jack-prompting/        # both plugin manifests + shared skills/iyow
+  jack-prompting/        # both plugin manifests + shared skills/{iyow,4q}
   songy-course-exporter/ # skills/songy-course-exporter (defaultEnabled: false)
   writing-truth/         # skills/{dissect-author-mind,logic-template-lens,rhetoric-lens} + knowledge/
   jack-work/             # skills/interview-notes, jc-basic-report, expense-reimbursement, word-formatting, mechanism-walkthrough
@@ -96,7 +96,7 @@ MIT
 
 | 插件 | 类别 | 内含 |
 |------|------|------|
-| [jack-prompting](./plugins/jack-prompting) | 生产力 | `iyow` —— 动手前用自己的话复述用户的目标和要解决的问题 |
+| [jack-prompting](./plugins/jack-prompting) | 生产力 | `iyow` —— 动手前用自己的话复述用户的目标和要解决的问题 · `4q` —— 用「是什么、怎么样、为什么、怎么办」把事情想清楚：分析问题、读新闻、讨论时事、研究、向上级汇报、非暴力沟通 |
 | [songy-course-exporter](./plugins/songy-course-exporter) | 工具 | 导出 Songy 课程（个人工具，默认不启用） |
 | [writing-truth](./plugins/writing-truth) | 写作 | `dissect-author-mind`（第一课）、`logic-template-lens`（第四课）、`rhetoric-lens`（第五课） |
 | [jack-work](./plugins/jack-work) | 生产力 | `interview-notes` —— 把访谈原始记录增量并入一份汇总问答纪要，只增不改 · `jc-basic-report` —— 生成单文件 HTML 项目基本信息报告（侧栏目录、批注、浏览器测试） · `expense-reimbursement` —— 从票据填好报销单并按规则校验 · `word-formatting` —— 检查并修好 Word 文档的中文排版（首行缩进 2 字、表格与题注规范），先报告、改副本 · `mechanism-walkthrough` —— 按读者水平讲清一个系统或部件的运作原理，并揭示新手想不到要问的问题 |
