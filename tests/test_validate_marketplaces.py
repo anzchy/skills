@@ -101,7 +101,7 @@ class MarketplaceValidation(unittest.TestCase):
         path = self.fixture / "plugins/jack-prompting/skills/extra/SKILL.md"
         path.parent.mkdir()
         path.write_text("---\nname: extra\ndescription: Unexpected skill\n---\n")
-        self.assert_rejected("skill list mismatch (expected 4q, iyow; found extra, 4q, iyow)")
+        self.assert_rejected("skill list mismatch (expected 4q, iyow; found 4q, extra, iyow)")
 
     def tag_fixture(self, *, invalid_commit):
         (self.fixture / "scripts").mkdir()
@@ -150,7 +150,7 @@ class MarketplaceValidation(unittest.TestCase):
         (self.fixture / ".gitattributes").write_text(f"{relative} export-ignore\n")
         result, tags = self.tag_fixture(invalid_commit=False)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-        self.assertIn("skill list mismatch (expected 4q, iyow; found extra, 4q, iyow)", result.stderr)
+        self.assertIn("skill list mismatch (expected 4q, iyow; found 4q, extra, iyow)", result.stderr)
         self.assertEqual(tags, [])
 
     def test_rejects_a_separate_skill_directory(self):
