@@ -1,6 +1,6 @@
 {
   "name": "jack-cheng-marketplace",
-  "version": "0.2.18",
+  "version": "0.2.19",
   "owner": {
     "name": "anzchy",
     "url": "https://github.com/anzchy"
@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "jack-prompting",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "description": "Prompt-side helpers used before any code: iyow restates the user's goal and the problem behind it in your own words, so misunderstandings surface before work starts; 4q thinks a matter through with 是什么 / 怎么样 / 为什么 / 怎么办 (what happened, how it stands with facts and opinions labelled apart, why, what to do) for analysis, news reading, current-affairs discussion, research, reporting to a manager and nonviolent communication.",
       "source": "./plugins/jack-prompting",
       "category": "productivity",

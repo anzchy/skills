@@ -13,6 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Verify in-place marketplace updates from one Git source across two test versions. (#43)
 - Validate dual-marketplace plugin IDs, source paths, versions, and skill lists before release. (#44)
 
+## [0.2.19] - 2026-12-21
+
+### Added
+
+- **jack-prompting 0.1.8 · 4q 0.1.0** thinks a matter through with four questions: 是什么 / 怎么样 / 为什么 / 怎么办. The second question is split into labelled 【事实】 and 【观点】, and unchecked facts are marked 【事实·待核实】.
+- Scenario rules cover news reading, current-affairs discussion, research, reporting to a manager and nonviolent communication. Anything else gets the general four-question analysis.
+- Runs only when invoked: `/jack-prompting:4q` in Claude Code, `$jack-prompting:4q` in Codex. Installation and invocation were checked in Codex CLI 0.179.0; answer quality on OpenAI models has not been tested. ([#51](https://github.com/anzchy/skills/pull/51))
+
+---
+
 ## [0.2.18] - 2026-12-13
 
 ### Added
@@ -264,7 +274,8 @@ First tagged release of the skills hub (`npx skills@latest add anzchy/skills`).
 
 ---
 
-[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.18...HEAD
+[Unreleased]: https://github.com/anzchy/skills/compare/v0.2.19...HEAD
+[0.2.19]: https://github.com/anzchy/skills/compare/v0.2.18...v0.2.19
 [0.2.18]: https://github.com/anzchy/skills/compare/v0.2.17...v0.2.18
 [0.2.17]: https://github.com/anzchy/skills/compare/v0.2.16...v0.2.17
 [0.2.16]: https://github.com/anzchy/skills/compare/v0.2.15...v0.2.16
