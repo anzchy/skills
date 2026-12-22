@@ -1,135 +1,108 @@
 # jack-cheng-skills
 
-A **plugin marketplace** for Claude Code and Codex by [@anzchy](https://github.com/anzchy) — productivity skills for AI-assisted coding, plus reading & writing skills distilled from Li Xiaolai's 《写作的真相》.
-
-<p align="center">
-  <a href="https://github.com/anzchy/skills/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/anzchy/skills?style=for-the-badge&logo=github" /></a>
-  <a href="https://github.com/anzchy/skills/network/members"><img alt="Forks" src="https://img.shields.io/github/forks/anzchy/skills?style=for-the-badge&logo=github" /></a>
-  <a href="https://github.com/anzchy/skills/issues"><img alt="Issues" src="https://img.shields.io/github/issues/anzchy/skills?style=for-the-badge&logo=github" /></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" /></a>
-</p>
+[![Stars](https://img.shields.io/github/stars/anzchy/skills?style=flat&logo=github)](https://github.com/anzchy/skills/stargazers) [![Release](https://img.shields.io/github/v/release/anzchy/skills)](https://github.com/anzchy/skills/releases)
 
 **English** | [中文](#中文)
 
+Skills for thinking, writing and knowledge work, packaged as small plugins for Claude Code and Codex. Install only what you need.
+
 ## Plugins
 
-| Plugin | Category | What's inside |
-|--------|----------|---------------|
-| [jack-prompting](./plugins/jack-prompting) | productivity | `iyow` — restate the user's goal in your own words before any work starts · `4q` — think a matter through with 是什么 / 怎么样 / 为什么 / 怎么办: analysis, news, current affairs, research, reporting up, nonviolent communication |
-| [songy-course-exporter](./plugins/songy-course-exporter) | utility | export a Songy course (personal tool, installed disabled by default) |
-| [writing-truth](./plugins/writing-truth) | writing | `dissect-author-mind` (L1) · `logic-template-lens` (L4) · `rhetoric-lens` (L5) — from 《写作的真相》 |
-| [jack-work](./plugins/jack-work) | productivity | `interview-notes` — sync raw interview transcripts into one consolidated Q&A memo, additively · `jc-basic-report` — VC basic-information report as one self-contained HTML, with TOC, annotations and browser tests · `expense-reimbursement` — receipts → filled reimbursement forms with rule checks · `word-formatting` — audit and fix the Chinese typesetting of a .docx (2-character indent, table and caption rules), report-first and on a copy · `mechanism-walkthrough` — explain how a system or part works for a given reader, surfacing what a newcomer would not know to ask |
+| Plugin | Skills | Clients |
+|---|---|---|
+| [jack-prompting](./plugins/jack-prompting) | `4q`: think a matter through in four questions, keeping facts and opinions apart<br>`iyow`: restate your goal before work starts | Claude Code, Codex |
+| [jack-work](./plugins/jack-work) | `interview-notes`: merge transcripts into one memo, only ever adding<br>`jc-basic-report`: VC basic-information report as a single HTML file<br>`expense-reimbursement`: receipts to filled claim forms<br>`word-formatting`: audit and fix Chinese typesetting in Word<br>`mechanism-walkthrough`: explain how a system works, for a given reader | Claude Code, Codex |
+| [writing-truth](./plugins/writing-truth) | `dissect-author-mind`, `logic-template-lens`, `rhetoric-lens`: reading and writing methods from Li Xiaolai's 《写作的真相》 | Claude Code |
+| [course-exporter](./plugins/course-exporter) | `songy-course-exporter`, `xvast-subtitle-capture`: save online courses as local notes. Disabled by default | Claude Code |
 
-Plugins are small on purpose — install only the ones you want. Skills are namespaced as `/<plugin>:<skill>`, e.g. `/jack-prompting:iyow`, `/writing-truth:rhetoric-lens`.
+## Install and update
 
-## Install
+The examples use `jack-prompting`; substitute any plugin above. Skills update together with their plugin. Start a new session after either step.
 
-### Claude Code CLI
-
-Marketplace install and slash-command compatibility were checked with Claude
-Code CLI 2.1.333 on macOS 27.0.1.
+**Claude Code**: call a skill with `/jack-prompting:4q <request>`.
 
 ```bash
-# add this repo as a marketplace, then install the plugin(s) you want
+# install
 /plugin marketplace add anzchy/skills
 /plugin install jack-prompting@jack-cheng-marketplace
-/plugin install writing-truth@jack-cheng-marketplace
-/plugin install jack-work@jack-cheng-marketplace
+# update
+/plugin marketplace update jack-cheng-marketplace
+/plugin update jack-prompting@jack-cheng-marketplace
 ```
 
-Or, without the plugin system: `npx skills@latest add anzchy/skills` installs every skill as plain skills.
-
-After install, start a new Claude Code session and enter
-`/jack-prompting:iyow <request>` to invoke the skill. See the
-[CLI verification notes](docs/verification/jack-prompting-codex.md).
-
-### Codex CLI on macOS
-
-The Codex marketplace offers `jack-prompting` and `jack-work`. Verified with Codex CLI 0.174.0 on macOS 27.0.1.
+**Codex CLI**: call a skill with `$jack-prompting:4q <request>`, or pick it from the `$` menu.
 
 ```bash
+# install
 codex plugin marketplace add anzchy/skills
 codex plugin add jack-prompting@jack-cheng-marketplace
-codex plugin add jack-work@jack-cheng-marketplace
+# update: also updates every plugin installed from this marketplace
+codex plugin marketplace upgrade jack-cheng-marketplace
 ```
 
-Start a new Codex session in any working directory. Type `$jack-prompting:iyow` followed by your request, or select `iyow` from the `$` picker. The skill runs on explicit invocation. See the [pilot verification notes](docs/verification/jack-prompting-codex.md) and the [jack-work invocation guide](plugins/jack-work/README.md).
+**Skills only, without the plugin system**
 
-## Repository structure
-
-```
-.agents/plugins/marketplace.json  # Codex catalog
-.claude-plugin/
-  marketplace.json       # marketplace manifest; metadata.pluginRoot = ./plugins
-plugins/
-  jack-prompting/        # both plugin manifests + shared skills/{iyow,4q}
-  songy-course-exporter/ # skills/songy-course-exporter (defaultEnabled: false)
-  writing-truth/         # skills/{dissect-author-mind,logic-template-lens,rhetoric-lens} + knowledge/
-  jack-work/             # skills/interview-notes, jc-basic-report, expense-reimbursement, word-formatting, mechanism-walkthrough
-docs/                    # planning docs and reference texts (not installed)
-CHANGELOG.md
+```bash
+npx skills@latest add anzchy/skills/plugins/jack-prompting   # install
+npx skills@latest update 4q                                  # update one skill; omit the name for all
 ```
 
-## Design
+## Contributing
 
-- **One plugin per install intent.** A plugin is the smallest unit a user can enable, so each plugin groups skills someone would want together and nothing else. A personal tool (`songy-course-exporter`) ships as its own plugin, disabled by default.
-- **Skills are auto-discovered** from each plugin's `skills/` directory (recursively); `plugin.json` carries `name`, `version` and metadata only.
-- **Three version layers**, bumped independently: each skill's `version:` frontmatter, each plugin's `plugin.json` `version` (mirrored in `marketplace.json` — this is what gates `/plugin` updates), and the marketplace `version` / repo tag.
+- **Layout**: each plugin lives in `plugins/<plugin>/`, with its skills in `skills/<skill>/SKILL.md`.
+- **New plugin**: add `.claude-plugin/plugin.json` and an entry in `.claude-plugin/marketplace.json`. For Codex, also add `.codex-plugin/plugin.json`, an entry in `.agents/plugins/marketplace.json`, and the skill list in `scripts/validate_marketplaces.py`.
+- **Versions**: new skills and plugins start at `0.1.0`; every later bump adds `0.0.1`. Users receive an update only when the plugin version changes.
+- **Check, then release**: run `claude plugin validate .` and `python3 scripts/validate_marketplaces.py`, then `/marketplace-release`.
 
-## Adding a new plugin
+See the [changelog](./CHANGELOG.md) and the Codex test notes for [jack-prompting](docs/verification/jack-prompting-codex.md) and [jack-work](docs/verification/jack-work-codex.md).
 
-1. Create `plugins/<plugin-name>/.claude-plugin/plugin.json` (`name`, `version: 0.1.0`, `description`) and a `skills/<skill>/SKILL.md` (or put a single `SKILL.md` at the plugin root).
-2. Append the plugin to `.claude-plugin/marketplace.json` with `source: ./plugins/<plugin-name>` and the same `version`.
-3. `claude plugin validate . && claude plugin validate ./plugins/<plugin-name>`, then release with `/marketplace-release`.
-
-## License
-
-MIT
+MIT License.
 
 ---
 
 ## 中文
 
-[@anzchy](https://github.com/anzchy) 的 Claude Code 和 Codex **插件市场**：AI 辅助编程的生产力技能，外加一组提炼自李笑来《写作的真相》的阅读/写作技能。
+一组用于思考、写作与知识工作的技能，拆成小插件，供 Claude Code 和 Codex 使用。各取所需，不必全装。
 
-### 插件列表
+### 插件
 
-| 插件 | 类别 | 内含 |
-|------|------|------|
-| [jack-prompting](./plugins/jack-prompting) | 生产力 | `iyow` —— 动手前用自己的话复述用户的目标和要解决的问题 · `4q` —— 用「是什么、怎么样、为什么、怎么办」把事情想清楚：分析问题、读新闻、讨论时事、研究、向上级汇报、非暴力沟通 |
-| [songy-course-exporter](./plugins/songy-course-exporter) | 工具 | 导出 Songy 课程（个人工具，默认不启用） |
-| [writing-truth](./plugins/writing-truth) | 写作 | `dissect-author-mind`（第一课）、`logic-template-lens`（第四课）、`rhetoric-lens`（第五课） |
-| [jack-work](./plugins/jack-work) | 生产力 | `interview-notes` —— 把访谈原始记录增量并入一份汇总问答纪要，只增不改 · `jc-basic-report` —— 生成单文件 HTML 项目基本信息报告（侧栏目录、批注、浏览器测试） · `expense-reimbursement` —— 从票据填好报销单并按规则校验 · `word-formatting` —— 检查并修好 Word 文档的中文排版（首行缩进 2 字、表格与题注规范），先报告、改副本 · `mechanism-walkthrough` —— 按读者水平讲清一个系统或部件的运作原理，并揭示新手想不到要问的问题 |
+| 插件 | 技能 | 适用 |
+|---|---|---|
+| [jack-prompting](./plugins/jack-prompting) | `4q`：四问理清一件事，事实与观点分明<br>`iyow`：动手之前，先复述你的目标 | Claude Code、Codex |
+| [jack-work](./plugins/jack-work) | `interview-notes`：访谈原稿并入纪要，只增不改<br>`jc-basic-report`：生成单文件 HTML 项目基本信息报告<br>`expense-reimbursement`：依票据填好报销单<br>`word-formatting`：检查并修正 Word 中文排版<br>`mechanism-walkthrough`：因人而异，讲清系统如何运作 | Claude Code、Codex |
+| [writing-truth](./plugins/writing-truth) | `dissect-author-mind`、`logic-template-lens`、`rhetoric-lens`：取法李笑来《写作的真相》的读写技能 | Claude Code |
+| [course-exporter](./plugins/course-exporter) | `songy-course-exporter`、`xvast-subtitle-capture`：把网课存为本地笔记，默认不启用 | Claude Code |
 
-插件刻意拆得很小，只装你需要的。skill 以 `/<插件>:<skill>` 调用，如 `/jack-prompting:iyow`、`/writing-truth:rhetoric-lens`。
+### 安装与更新
 
-### 安装
+下文以 `jack-prompting` 为例，换成所需插件名即可。技能随插件一同更新。安装或更新后，请开启新会话。
 
-#### Claude Code CLI
-
-已在 macOS 27.0.1 上用 Claude Code CLI 2.1.333 检查市场安装和斜杠命令兼容性。
+**Claude Code**：以 `/jack-prompting:4q <内容>` 调用技能。
 
 ```bash
+# 安装
 /plugin marketplace add anzchy/skills
 /plugin install jack-prompting@jack-cheng-marketplace
-/plugin install writing-truth@jack-cheng-marketplace
-/plugin install jack-work@jack-cheng-marketplace
+# 更新
+/plugin marketplace update jack-cheng-marketplace
+/plugin update jack-prompting@jack-cheng-marketplace
 ```
 
-不用插件系统也可以：`npx skills@latest add anzchy/skills` 会把所有 skill 作为普通 skill 安装。
-
-安装后开启新的 Claude Code 会话，输入 `/jack-prompting:iyow <请求>` 调用技能。
-参见 [试点验证记录](docs/verification/jack-prompting-codex.md)和 [jack-work 调用说明](plugins/jack-work/README.md)。
-
-
-#### macOS 上的 Codex CLI
-
-Codex 市场提供 `jack-prompting` 和 `jack-work`。已在 macOS 27.0.1 上用 Codex CLI 0.174.0 验证。
+**Codex CLI**：以 `$jack-prompting:4q <内容>` 调用技能，或从 `$` 菜单中选取。
 
 ```bash
+# 安装
 codex plugin marketplace add anzchy/skills
 codex plugin add jack-prompting@jack-cheng-marketplace
-codex plugin add jack-work@jack-cheng-marketplace
+# 更新：已从此市场安装的插件，一并更新
+codex plugin marketplace upgrade jack-cheng-marketplace
 ```
 
-在任意工作目录开启新的 Codex 会话，输入 `$jack-prompting:iyow` 加上你的请求，或从 `$` 选择器选中 `iyow`。该技能只在用户明确调用时运行。参见 [试点验证记录](docs/verification/jack-prompting-codex.md)和 [jack-work 调用说明](plugins/jack-work/README.md)。
+**只装技能，不用插件系统**
+
+```bash
+npx skills@latest add anzchy/skills/plugins/jack-prompting   # 安装
+npx skills@latest update 4q                                  # 更新单项技能；省略名称则全部更新
+```
+
+目录结构、版本规则与发布步骤，见 [Contributing](#contributing)。采用 MIT 许可。
