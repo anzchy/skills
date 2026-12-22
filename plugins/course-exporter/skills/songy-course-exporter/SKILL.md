@@ -7,6 +7,9 @@ description: Export a Songy web course from a provided course URL or the current
 
 Export one `webapp.songy.info` course into a folder containing one merged MP3 and one Markdown notes file.
 
+Resolve the bundled scripts from the installed skill directory. Set `SKILL_DIR`
+to that directory for the commands below.
+
 ## Inputs
 
 Accept either:
@@ -33,11 +36,24 @@ Extract `course_id` from the URL. Prefer observed API responses over OCR or rend
 
 Use the tab's CDP capability after reading its documentation:
 
-1. Enable network observation.
+1. Enable network observation in the selected browser.
 2. Record the event cursor.
 3. Reload the course page only when the required responses are not already observable.
 4. Find the successful JSON responses for the exact endpoints.
 5. Read their bodies with `Network.getResponseBody`.
+
+For a Playwright CLI session attached to the selected signed-in browser, select
+the course details tab and run this command while its page is loaded. The helper
+starts both response listeners before reloading, and returns only the two bodies.
+
+```bash
+playwright-cli -s=<session> --raw run-code --filename "$SKILL_DIR/scripts/capture_songy_responses.js"
+```
+
+Save the `course` and `contents` values as separate JSON files in a temporary
+directory. If the selected browser has no supported response-body access,
+identify the missing integration. If it is signed out or lacks course access,
+ask the user to resolve that in the selected browser before continuing.
 
 Reject responses for a different course ID. Save the two response bodies only to a temporary directory. Never save request headers or authentication material.
 
@@ -46,7 +62,7 @@ Reject responses for a different course ID. Save the two response bodies only to
 Run the bundled script, resolving its path relative to this `SKILL.md`:
 
 ```bash
-python3 scripts/export_songy_course.py \
+python3 "$SKILL_DIR/scripts/export_songy_course.py" \
   --course-json <temporary-course-json> \
   --contents-json <temporary-contents-json> \
   --output-root <output-directory>

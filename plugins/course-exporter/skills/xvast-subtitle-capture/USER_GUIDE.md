@@ -1,8 +1,8 @@
 # xvast-subtitle-capture 用户指南
 
-把 Xvast 播放器里的课程视频，整理成「每页 PPT 配原文字幕」的 Markdown 图文稿。本指南按实际操作顺序写：每一步给命令、验收标准、常见问题。规则细节以 `SKILL.md`、`AGENTS.md`、`references/` 为准，本文是操作手册。
+把 Xvast 播放器里的课程视频，整理成「每页 PPT 配原文字幕」的 Markdown 图文稿。本指南按实际操作顺序写：每一步给命令、验收标准、常见问题。规则细节以已安装 skill 的 `SKILL.md` 和 `references/` 为准，本文是操作手册。
 
-约定：以下命令都在**项目根目录**运行；`S=.claude/skills/xvast-subtitle-capture/scripts`，`X=$S/xvast-capture`；`V="视频在播放列表里的完整文件名.mp4"`；`D=视频目录`（如 `凌烟阁2合集`）；`RAW=$PWD/$D/.raw`。Python 一律 `.venv/bin/python`。
+约定：以下命令都在**项目根目录**运行；先将 `SKILL_DIR` 设为当前已安装的 skill 目录，再设 `S="$SKILL_DIR/scripts"`、`X="$S/xvast-capture"`；`V="视频在播放列表里的完整文件名.mp4"`；`D=视频目录`（如 `凌烟阁2合集`）；`RAW=$PWD/$D/.raw`。Python 一律 `.venv/bin/python`。
 
 ---
 
@@ -54,7 +54,7 @@ $S/setup_paddleocr.sh                       # 装固定版本依赖，下载 mob
 
 ### 1.4 跑一遍测试（改过脚本时）
 ```bash
-.venv/bin/python -m pytest .claude/skills/xvast-subtitle-capture/tests
+.venv/bin/python -m pytest "$SKILL_DIR/tests"
 ```
 
 ### 1.5 百度 OCR 密钥（只有用百度时）
@@ -232,7 +232,7 @@ printf '%s\n' main-001 main-002 … > "$RAW/batches.txt"   # 一行一个批次�
 | PaddleOCR **server** | 本地 CPU | 比 mobile 准，`recheck_events_with_server.py` 每个事件代表帧重跑 | 慢；仍会错（实测出过「牛币」「官万」「左石」） | 全量第二遍；与 mobile 不一致的事件优先看（实测约 46% 事件不一致） |
 | **百度 OCR**（accurate_basic） | 云端（上传字幕条裁切图） | 独立的第三方引擎 | **有每日请求上限**（实测约 330 次后报 `17: Open api daily request limit reached`）；上传图片到云端；用量超免费额度需用户在控制台确认 | 可选；先 `--dry-run` 看张数；额度用完就停，不要依赖它做全量 |
 | **Apple Vision**（`vision_ocr.m`） | 本地 macOS | 免费，离线，333 条约 20 秒；与 mobile/server 错误模式不同，适合作第三方 | 只能系统决定 CPU/GPU；会混入状态栏词（China、Notes、Comments）、日期轴刻度等杂字，需清洗 | 推荐的第三方，六段全跑 |
-| **目视校对** | 人 / Claude Read | 唯一能确认原文的方式 | 慢 | 不一致、含「呃/呢」、含字母数字的事件必须做 |
+| **目视校对** | 人工 / 客户端图片查看工具 | 唯一能确认原文的方式 | 慢 | 不一致、含「呃/呢」、含字母数字的事件必须做 |
 
 **推荐组合：mobile + server + Apple Vision，三路比较；百度仅当额度够且用户同意时补充。**
 
