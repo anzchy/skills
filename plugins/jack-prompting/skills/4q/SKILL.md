@@ -1,11 +1,11 @@
 ---
-name: four-questions
-description: "用「是什么、怎么样、为什么、怎么办」四问拆解一个问题、改写一段要说的话，或听懂对方的一句指责。Use for /four-questions."
+name: 4q
+description: "用「是什么、怎么样、为什么、怎么办」四问拆解一个问题、改写一段要说的话，或听懂对方的一句指责。Use for /4q."
 disable-model-invocation: true
 version: 0.1.0
 ---
 
-# four-questions
+# 4q
 
 把用户给的内容按四问依次过一遍：**是什么 → 怎么样 → 为什么 → 怎么办**。用用户的语言回答。
 
